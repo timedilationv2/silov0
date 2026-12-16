@@ -1251,3 +1251,6 @@ dialog p {
   #toggle-nav[aria-expanded="true"]::after { content: " ▴"; }
   .workspace-app .site-header nav { justify-content: space-between; gap: 8px; }
 }
+#health {font-size:.87rem;overflow-wrap:anywhere}
+#health summary {cursor:pointer;padding-block:8px}
+#health-results {max-height:13rem;overflow:auto}

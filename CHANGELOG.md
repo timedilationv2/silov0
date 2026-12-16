@@ -37,3 +37,7 @@
 - Replaced the oversized logo illustration with a live review, example corrections and a reset action. Corrections apply only to the original sample.
 - Added a direct import entry point, three-step overview, guided template exercise and six expandable FAQs.
 - Standardized the header across nine pages and kept it accessible while reading longer guides.
+
+## Unreleased · Markdown readiness
+
+Added interactive local assessments, audience walkthroughs, profile overrides, comparison points, JSON export, saved homepage standards, collection summaries and Markdown history comparisons. IndexedDB and native file formats remain unchanged.

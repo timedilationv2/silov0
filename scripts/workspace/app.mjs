@@ -1,3 +1,4 @@
+import { health } from "./collection.mjs";
 import { requestedFormat } from "../launch.mjs";
 import { openStore } from "./storage.mjs";
 import { showHistory } from "./history.mjs";
@@ -16,7 +17,7 @@ import {
 } from "./model.mjs";
 import { templates } from "./templates.mjs";
 import { renderMarkdown, exportHTML } from "./markdown.mjs";
-import { reviewDocument } from "./quality.mjs";
+import { assess } from "./readiness.mjs";
 import { mountEditor, sanitizeVisual } from "./editors.mjs";
 import { validateSource } from "./validation.mjs";
 
@@ -98,7 +99,37 @@ function uniqueTitle(base) {
   while (titles.has(title)) title = `${base.slice(0, 175)} (${n++})`;
   return title;
 }
+$("health").ontoggle = () => {
+  if (!$("health").open) return;
+  const filter = $("collection-filter").value;
+  const report = health(
+    documents
+      .map((d) => (d.id === active?.id ? active : d))
+      .filter((d) => !filter || d.collection === filter),
+  );
+  $("health-results").replaceChildren(
+    node(
+      "p",
+      report.rows.length +
+        " Markdown · " +
+        report.skipped +
+        " other formats excluded",
+    ),
+    ...report.rows.map((r) =>
+      node(
+        "p",
+        r.title +
+          " · " +
+          (r.score === null
+            ? "Unscored"
+            : r.score + "% passed · " + r.count + " findings"),
+      ),
+    ),
+    node("p", report.terms),
+  );
+};
 function renderNavigation() {
+  $("health").open = false;
   const all = documents.map((d) => (d.id === active?.id ? active : d)),
     query = $("search-docs").value.toLowerCase(),
     filter = $("collection-filter").value;
@@ -249,8 +280,20 @@ async function renderContent() {
     scope;
   if (doc.format === "markdown") {
     $("preview").replaceChildren(renderMarkdown(doc.content));
-    findings = reviewDocument(doc);
-    scope = "Markdown structural review; not factual verification";
+    const report = assess(doc.content);
+    findings = report.findings;
+    if (!doc.title.trim())
+      findings.unshift({
+        severity: "error",
+        line: 0,
+        message: "Missing document title",
+      });
+    scope =
+      "Markdown · " +
+      (report.score === null
+        ? "Unscored"
+        : report.score + "% of applicable rules passed") +
+      " · execution untested";
   } else if (doc.format === "visual") {
     scope = "Visual document checks; not factual verification";
     const parsed = new DOMParser().parseFromString(
@@ -306,6 +349,15 @@ async function renderContent() {
         node(
           "span",
           `Line ${f.line}, column ${f.column || 1}${f.explanation ? " · " + f.explanation : ""}`,
+        ),
+      );
+    if (f.category)
+      b.append(
+        node(
+          "span",
+          [f.category, f.confidence, f.evidence, f.impact, f.correction].join(
+            " · ",
+          ),
         ),
       );
     b.onclick = () => {
@@ -455,7 +507,8 @@ async function operation(task) {
 const smallScreen = matchMedia("(max-width: 760px)");
 function closeMobileNav() {
   $("sidebar").classList.remove("is-open");
-  if (smallScreen.matches) $("toggle-nav").setAttribute("aria-expanded", "false");
+  if (smallScreen.matches)
+    $("toggle-nav").setAttribute("aria-expanded", "false");
   else $("toggle-nav").removeAttribute("aria-expanded");
 }
 async function openDocument(id) {
@@ -998,30 +1051,42 @@ panel();
 init();
 
 // Dismiss document options predictably without changing editor selection.
-$("show-history").onclick = () => operation(async () => {
-  documentMenu.open = false;
-  documentMenu.querySelector("summary").focus();
-  await showHistory(async () => {
-    if (!(await flush())) throw new Error("Save the current draft before viewing history.");
-    return store.history(active.id);
-  }, async (snapshot) => {
-    documents = await store.list();
-    if (documents.length >= MAX_DOCUMENTS) throw new Error("Document limit reached.");
-    const copy = await store.save({
-      ...snapshot,
-      id: crypto.randomUUID(),
-      title: uniqueTitle(displayTitle(snapshot).slice(0, 160) + " (revision " + snapshot.revision + ")"),
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      revision: 0,
-    });
-    documents.push(copy);
-    $("search-docs").value = "";
-    $("collection-filter").value = "";
-    setActive(copy);
-    notice("Restored as a new copy. The original is unchanged.");
+$("show-history").onclick = () =>
+  operation(async () => {
+    documentMenu.open = false;
+    documentMenu.querySelector("summary").focus();
+    await showHistory(
+      async () => {
+        if (!(await flush()))
+          throw new Error("Save the current draft before viewing history.");
+        return store.history(active.id);
+      },
+      async (snapshot) => {
+        documents = await store.list();
+        if (documents.length >= MAX_DOCUMENTS)
+          throw new Error("Document limit reached.");
+        const copy = await store.save({
+          ...snapshot,
+          id: crypto.randomUUID(),
+          title: uniqueTitle(
+            displayTitle(snapshot).slice(0, 160) +
+              " (revision " +
+              snapshot.revision +
+              ")",
+          ),
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+          revision: 0,
+        });
+        documents.push(copy);
+        $("search-docs").value = "";
+        $("collection-filter").value = "";
+        setActive(copy);
+        notice("Restored as a new copy. The original is unchanged.");
+      },
+      active,
+    );
   });
-});
 const documentMenu = $("document-menu");
 document.addEventListener("pointerdown", (event) => {
   if (documentMenu.open && !documentMenu.contains(event.target))

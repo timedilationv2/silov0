@@ -12,6 +12,8 @@ History stays in the same browser profile and origin. Backup format v2 contains 
 
 ## Overview review
 
-The overview loads scripts/trial.mjs and calls the same pure reviewDocument function as the workspace. The sample is limited to 4,000 characters. Results use textContent and line selection. This path never opens IndexedDB or sends drafts to the sample API. Literata and DM Sans ship separately from the generated vendor bundles.
+Home and the workspace use scripts/workspace/readiness.mjs. It combines Marked structural findings from quality.mjs, fenced example checks from technical.mjs and English language and procedure patterns. The pure assess function returns evidence, line numbers, rule IDs, category scores and a walkthrough. collection.mjs compares saved content without modifying records. See [scoring](docs/READINESS.md).
+
+scripts/trial.mjs renders text through DOM nodes, selects source lines and exports JSON via a local Blob. Only explicitly saved homepage rules enter localStorage. No new database version, server or runtime dependency is required. Rules run synchronously, so large collections should move to a worker before expanding the analysis.
 
 New document on Home opens a native format picker. My documents opens the library and editor. Guides and Examples use page-specific topic lists. The import URL opens the local file chooser dialog and clears the launch parameter. A file selection runs through the existing import path. The workspace accepts a validated new format parameter, clears it from the URL and opens the normal template picker. This action never commits a document without confirmation.

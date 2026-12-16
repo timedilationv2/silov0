@@ -7,7 +7,7 @@
       name="description"
       content="Write technical guides in your browser, check their structure and export Markdown, HTML, XML or DITA files."
     />
-    <title>SiloV — Technical documentation editor</title>
+    <title>SiloV — Documentation intelligence</title>
     <link rel="icon" href="assets/silov.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
     <script src="scripts/site.js" defer></script>
@@ -31,22 +31,22 @@
     <main id="main" tabindex="-1">
       <section id="overview" aria-labelledby="purpose">
         <div class="home-intro">
-          <p class="eyebrow">Technical documentation editor</p>
-          <h1 id="purpose">Write and review technical guides.</h1>
-          <p class="lead">Turn notes into step-by-step instructions, API references and troubleshooting guides. SiloV checks your draft for issues like unfinished text and broken section links before you export it.</p>
+          <p class="eyebrow">Documentation intelligence</p>
+          <h1 id="purpose">Will your documentation actually work?</h1>
+          <p class="lead">Find missing steps, hidden assumptions and unclear instructions before your readers do.</p>
           <div class="actions">
-            <button class="primary launch-button" popovertarget="launch-picker"><span aria-hidden="true">+</span> New document</button>
-            <a class="button" href="workspace.html?import=1">Import a file</a>
+            <button class="primary" id="analyze">Analyze a document</button>
+            <button id="example">Try a live example</button>
           </div>
-          <p class="returning">Already started? <a href="workspace.html">Open my documents</a></p>
+          <p class="returning"><a href="workspace.html">Open workspace</a> · <a href="#report">Reports</a> · <a href="#standards">Standards</a> · <a href="#reader">Reader simulation</a></p>
         </div>
         <section id="try-review" hidden aria-labelledby="demo-heading">
           <div class="demo-heading">
-            <h2 id="demo-heading">Try a live review</h2>
+            <h2 id="demo-heading">Analyze Markdown</h2>
             <button id="trial-reset" type="button">Reset</button>
           </div>
-          <label for="trial-source">Example draft · Markdown</label>
-          <textarea id="trial-source" maxlength="4000" spellcheck="false" rows="7"># Local preview
+          <label for="trial-source">Paste or edit a draft · reviewed locally</label>
+          <textarea id="trial-source"  spellcheck="false" rows="7"># Local preview
 
 ## Start the server
 
@@ -57,11 +57,45 @@ TODO
             <strong id="trial-status" role="status"></strong>
             <button id="trial-fix" type="button">Apply example fixes</button>
           </div>
-          <ul id="trial-findings"></ul>
-          <p class="demo-note">Select an issue to edit the line. This example resets on reload.</p>
+
+          <p class="demo-note">Drafts here reset on reload. No uploads or command execution.</p>
         </section>
       </section>
 
+      <section id="report" aria-labelledby="report-title">
+        <div class="report-head">
+          <h2 id="report-title">Readiness report</h2>
+          <button id="baseline">Save comparison point</button>
+          <button id="download">Export JSON</button>
+        </div>
+        <details id="standards"><summary>Standards &amp; scoring</summary>
+          <p>Score = percentage of applicable rule types with no findings, rounded to the nearest integer. Each rule counts once, even for repeated issues. Untested areas are excluded. A high score cannot establish factual accuracy or predict task success.</p>
+          <label>Document type <select id="profile"></select></label>
+          <label>Sentence limit in words <select id="limit"><option>20</option><option selected>30</option><option>40</option></select></label>
+          <label>Preferred terms, one replacement per line <textarea id="terms" placeholder="log in=sign in" maxlength="1000"></textarea></label>
+          <button id="save-standard">Save standards on this device</button> <span id="saved" role="status"></span><p id="rules"></p>
+        </details>
+        <div class="report-grid">
+          <div>
+            <strong aria-label="Applicable rules passed" id="score"></strong>
+            <p id="coverage"></p>
+            <div id="metrics"></div>
+            <p>Technical execution · Untested</p>
+          </div>
+          <div><h3 id="count"></h3><div id="trial-findings"></div></div>
+        </div>
+      </section>
+      <section id="reader">
+        <h2>Reader simulation</h2>
+        <p>Walk through numbered steps using assumed knowledge. This is a text analysis only.</p>
+        <label>Audience <select id="audience"></select></label>
+        <label id="custom" hidden>Assumed knowledge <input id="knowledge" placeholder="e.g. shell commands"></label>
+        <div id="walk"></div>
+      </section>
+      <div class="actions">
+        <button class="launch-button" popovertarget="launch-picker">New document</button>
+        <a class="button" href="workspace.html?import=1">Import a file</a>
+      </div>
       <section class="steps" id="how-it-works" aria-labelledby="start-heading">
         <h2 id="start-heading">Your first document</h2>
         <ol>
@@ -103,7 +137,7 @@ TODO
           </details>
           <details>
             <summary>Does SiloV verify technical accuracy?</summary>
-            <p>No. Its checks cover structure and formatting. For example, Markdown review can flag a link to a missing heading. You still need to verify facts, commands and steps against your sources.</p>
+            <p>No. It checks structure and flags possible gaps in instructions. For example, Markdown review can flag a link to a missing heading. You still need to verify facts, commands and steps against your sources.</p>
           </details>
           <details>
             <summary>Can I recover an earlier draft?</summary>

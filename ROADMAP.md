@@ -23,3 +23,11 @@ The live review example and format shortcuts are ready for evaluation. Track tim
 ## First-visit evaluation
 
 Observe whether new writers can explain the review limits, import a file, use the walkthrough and retrieve a saved draft. Include a small-screen session. Use the results to prioritize changes to document organization.
+
+## Readiness milestone · 2026-12-16
+
+Implemented local Markdown analysis, issue navigation, score and coverage, reader prompts, ten basic profile presets, homepage rules and JSON reports, revision comparisons and an initial collection summary.
+
+Next, make results more dependable with source spans for nested Markdown, labeled examples of misleading steps, per-step knowledge tracking and richer profile expectations. Add explicit request and response schema comparison and versioned project dictionaries. Move collection analysis off the UI thread. Current checks are English heuristics, collection terminology covers one phrase pair, and execution is untested.
+
+Later opportunities include local OpenAPI parsing, a CI adapter, optional consent-based provider calls, authenticated GitHub reviews and shared projects. Isolate any future execution runner from pasted documents.

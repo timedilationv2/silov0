@@ -156,3 +156,7 @@ See [docs/TESTING.md](docs/TESTING.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE
 ## Deployment
 
 GitHub Pages is configured for `main:/`. `_config.yml` excludes the backend, tests, manifests, and configuration from the generated static site. No writable API is deployed. `learn.html`, sample fragments, and former landing-page section links retain compatibility paths. Publishing this restructuring and verifying the live deployment are separate from local implementation and testing.
+
+## Documentation readiness
+
+Paste Markdown on Home or try the service connection example. Expand findings to inspect evidence and edit a line. Use Standards to configure the profile, preferred terms and sentence length. Reports include source excerpts. Keep exports private. The workspace uses default checks for Markdown, revision comparisons and collection health. No API key or server-side analysis is required. See [audit, scoring and test instructions](docs/READINESS.md). Run npm test at the root and separately in backend.
