@@ -21,3 +21,9 @@
 - Added local Literata and DM Sans typefaces, revised spacing, a bottom launcher and motion that respects reduced-motion preferences.
 - The launcher opens the template picker for the selected format without creating a file.
 - Create → Motion effects allows a local on or off override. System follows the device preference.
+
+## Unreleased — navigation and controls
+
+- Standardized Home, My documents, Examples and Help across nine routes. Moved format selection to New document on Home and motion preferences to the footer.
+- Exposed import, title search and collection filtering in the document list. Backup and restore now have a dedicated menu.
+- Reduced button rounding, removed high-gloss bands and heavy shadows, and softened press motion.

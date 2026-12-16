@@ -452,12 +452,18 @@ async function operation(task) {
     $("delete").disabled = false;
   }
 }
+const smallScreen = matchMedia("(max-width: 760px)");
 function closeMobileNav() {
   $("sidebar").classList.remove("is-open");
-  $("toggle-nav").setAttribute("aria-expanded", "false");
+  if (smallScreen.matches) $("toggle-nav").setAttribute("aria-expanded", "false");
+  else $("toggle-nav").removeAttribute("aria-expanded");
 }
 async function openDocument(id) {
-  if (id === active?.id) return;
+  if (id === active?.id) {
+    closeMobileNav();
+    $("doc-title").focus();
+    return;
+  }
   if (!(await flush())) return;
   documents = await store.list();
   const doc = documents.find((d) => d.id === id);
@@ -705,6 +711,10 @@ async function init() {
     setActive(documents.find((d) => d.id === last) || documents[0] || null);
     clearError();
     const format = requestedFormat();
+    if (!format && smallScreen.matches) {
+      $("sidebar").classList.add("is-open");
+      $("toggle-nav").setAttribute("aria-expanded", "true");
+    }
     if (format) {
       $("new-format").value = format;
       $("welcome-create").click();
@@ -912,7 +922,15 @@ $("save-copy").onclick = () =>
     clearError();
     notice("Saved a new copy; the other version was not overwritten.");
   });
-$("toggle-nav").onclick = () => {
+smallScreen.addEventListener("change", closeMobileNav);
+closeMobileNav();
+$("toggle-nav").onclick = (event) => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  if (!smallScreen.matches) {
+    $("search-docs").focus();
+    return;
+  }
   const open = $("sidebar").classList.toggle("is-open");
   $("toggle-nav").setAttribute("aria-expanded", String(open));
 };

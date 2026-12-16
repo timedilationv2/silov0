@@ -18,64 +18,44 @@
     <header class="site-header">
       <a class="site-brand" href="index.html">SiloV</a>
       <nav aria-label="Main navigation">
-        <a href="index.html">Overview</a><a href="workspace.html">Workspace</a
-        ><a href="documentation.html" aria-current="page">Documentation</a
-        ><a href="https://github.com/timedilationv2/silov0">GitHub</a>
+        <a href="index.html">Home</a>
+        <a href="workspace.html">My documents</a>
+        <a href="samples.html">Examples</a>
+        <a href="using-workspace.html" aria-current="page">Help</a>
       </nav>
       <button id="theme" type="button" aria-label="Switch theme">Theme</button>
     </header>
     <div class="docs-layout">
       <aside class="docs-sidebar" aria-label="Documentation navigation">
         <details class="docs-navigation" open>
-          <summary>Browse documentation</summary>
+          <summary>Browse topics</summary>
           <nav aria-label="Documentation topics">
-            <p class="nav-group">Start here</p>
-            <a href="index.html">Overview</a>
-            <a href="documentation.html">Documentation hub</a>
-            <p class="nav-group">Writing workspace</p>
-            <a href="using-workspace.html" aria-current="page"
-              >Workspace guide</a
-            >
-            <a href="using-workspace.html#formats">Editors and formats</a>
-            <a href="using-workspace.html#backups">Export and recovery</a>
-            <p class="nav-group">Writing examples</p>
-            <a href="samples.html">All writing examples</a>
-            <a href="samples.html#local-preview">Tutorial</a>
-            <a href="samples.html#filter-posts">API reference</a>
-            <a href="samples.html#unauthorized-write">Troubleshooting</a>
-            <a href="samples.html#markdown-export">How-to guide</a>
-            <p class="nav-group">Development</p>
-            <a href="running.html">Run locally</a>
+            <p class="nav-group">On this page</p>
+            <a href="#create">Create and edit</a>
+            <a href="#formats">Choose a format</a>
+            <a href="#templates">Use a template</a>
+            <a href="#review">Review a document</a>
+            <a href="#backups">Export and recovery</a>
+            <p class="nav-group">More help</p>
+            <a href="documentation.html">All guides</a>
+            <a href="running.html">Local setup</a>
             <a href="api.html">Local API</a>
-            <a href="history.html">Project background</a>
+            <a href="history.html">Project history</a>
           </nav>
         </details>
-        <a class="rail-workspace" href="workspace.html">Open workspace</a>
       </aside>
       <main id="main" class="content" tabindex="-1">
-        <p class="breadcrumb">
-          <a href="documentation.html">Documentation</a> / Using the workspace
-        </p>
-        <h1>Using the workspace</h1>
+        <h1>Workspace help</h1>
         <p class="lead">
           Author visual HTML documents, Markdown, XML, and a documented subset
           of DITA 1.3 topics. Everything saves locally in this browser; the
           sample API is separate.
         </p>
-        <nav class="page-index" aria-label="On this page">
-          <a href="#create">Create and edit</a
-          ><a href="#formats">Editors and formats</a
-          ><a href="#templates">Worked templates</a
-          ><a href="#review">Validation scope</a
-          ><a href="#backups">Storage and backups</a>
-        </nav>
         <section id="create">
           <h2>Create and edit documents</h2>
           <ol>
             <li>
-              Choose <strong>New document</strong> in the sidebar, or
-              <strong>Create a document</strong> in the empty workspace. On
-              mobile, open <strong>Documents</strong> to reach the library.
+              Choose <strong>New document</strong> on Home. To open a saved draft or import a file, go to <a href="workspace.html">My documents</a>. On small screens, tap My documents again to show or hide the list.
             </li>
             <li>
               Choose the document type, then a blank document or worked
@@ -101,8 +81,7 @@
             actions; SiloV does not publish authored documents.
           </p>
           <p>
-            Undo and redo use each editor's own history; history is per open
-            document and is not retained across reload. Ctrl/Cmd+S saves locally
+            Undo and redo last for the editing session. To recover one of the last 20 saved versions, choose <strong>More actions → Revision history → Restore as copy</strong>. Ctrl/Cmd+S saves locally
             and Ctrl/Cmd+F opens find/replace. Formatting shortcuts include
             Ctrl/Cmd+B and I in visual/Markdown modes, U in visual mode, and K
             for a Markdown link. Native source editors use Tab to indent and
@@ -377,12 +356,12 @@
               files, not rendered publications.
             </li>
             <li>
-              <strong>Document options</strong> contains collection assignment,
+              <strong>More actions</strong> contains collection assignment,
               source copy, appropriate reading-HTML export, original-import
               download, and deletion.
             </li>
             <li>
-              <strong>Library options → Download JSON backup</strong> saves
+              <strong>Backup and restore → Download JSON backup</strong> saves
               every format, schema selection, template reference, source, and
               retained import original in a version 2 backup.
             </li>

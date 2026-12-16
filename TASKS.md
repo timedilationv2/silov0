@@ -21,3 +21,9 @@
 - [ ] Conduct the comprehension and editing sessions in docs/DESIGN.md before making usability claims.
 
 - [x] Test the overview format links, preservation of unrelated URL state and handling of unknown formats.
+
+## Navigation and controls
+
+- [x] Consolidate navigation, simplify guide links and expose document import.
+- [x] Verify primary links, topic anchors and the visibility of library actions.
+- [ ] Observe first-time visitors creating a draft, importing a file and finding a previous revision without coaching.

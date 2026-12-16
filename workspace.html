@@ -12,7 +12,7 @@
       content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self'; img-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <meta name="referrer" content="no-referrer" />
-    <title>Workspace — SiloV</title>
+    <title>My documents — SiloV</title>
     <link rel="icon" href="assets/silov.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="workspace.css" />
@@ -22,26 +22,19 @@
   <body class="workspace-app">
     <a class="skip-link" href="#workspace">Skip to editor</a>
     <header class="site-header">
-      <button
-        id="toggle-nav"
-        class="mobile-only"
-        aria-controls="sidebar"
-        aria-expanded="false"
-      >
-        Documents</button
-      ><a class="site-brand" href="index.html">SiloV</a>
+      <a class="site-brand" href="index.html">SiloV</a>
       <nav aria-label="Main navigation">
-        <a href="index.html">Overview</a
-        ><a href="workspace.html" aria-current="page">Workspace</a
-        ><a href="documentation.html">Documentation</a
-        ><a href="https://github.com/timedilationv2/silov0">GitHub</a>
+        <a href="index.html">Home</a>
+        <a href="workspace.html" aria-current="page" id="toggle-nav" aria-label="My documents" aria-controls="sidebar">My documents</a>
+        <a href="samples.html">Examples</a>
+        <a href="using-workspace.html">Help</a>
       </nav>
       <button id="theme">Theme</button>
     </header>
     <div class="privacy-note">
-      <strong>Local document library</strong
-      ><span>Saved in this browser. No sync or automatic publishing.</span>
-      <a href="using-workspace.html#backups">Backup and recovery</a>
+      <strong>Local storage</strong
+      ><span>Documents save in this browser only.</span>
+      <a href="using-workspace.html#backups">Backup guide</a>
     </div>
     <div id="notice" role="status" aria-live="polite"></div>
     <div id="error" class="error-banner" role="alert" hidden>
@@ -55,10 +48,11 @@
     <div class="app-layout">
       <aside id="sidebar" class="sidebar" aria-label="Document navigation">
         <div class="sidebar-heading">
-          <h2>Your documents</h2>
+          <h2>My documents</h2>
           <span id="document-count">0</span>
         </div>
         <button id="new-document" class="primary" disabled>New document</button
+        ><button id="import">Import document…</button
         ><label for="search-docs">Search titles</label
         ><input
           id="search-docs"
@@ -66,15 +60,13 @@
           autocomplete="off"
           placeholder="Find a document…"
         />
+        <label for="collection-filter">Collection</label>
+        <select id="collection-filter"><option value="">All collections</option></select>
         <div id="document-list" class="document-list">
           Opening document library…
         </div>
         <details id="library-menu" class="secondary-menu">
-          <summary>Library options</summary>
-          <label for="collection-filter">Collection</label
-          ><select id="collection-filter">
-            <option value="">All collections</option></select
-          ><button id="import">Import document…</button
+          <summary>Backup and restore</summary
           ><button id="backup">Download JSON backup</button
           ><button id="restore">Restore backup…</button>
         </details>
@@ -86,7 +78,7 @@
       <main id="workspace" class="workspace" tabindex="-1" data-view="split">
         <section id="welcome" class="welcome">
           <p class="eyebrow">Writing workspace</p>
-          <h1>Create your first document</h1>
+          <h1>Start a document</h1>
           <p>
             Choose a format to start blank or adapt a worked template.
           </p>
@@ -116,8 +108,7 @@
             Create a document
           </button>
           <p>
-            Your existing documents remain in the sidebar. Nothing is added or
-            published automatically.
+            Already have a file? Choose Import document under My documents.
           </p>
           <a href="using-workspace.html"
             >Editor capabilities and format limits</a
@@ -166,7 +157,7 @@
               Document panel</button
             ><button id="export-md">Download document</button>
             <details id="document-menu" class="secondary-menu">
-              <summary>Document options</summary>
+              <summary>More actions</summary>
               <div class="menu-content">
                 <label for="doc-collection"
                   >Collection<input

@@ -26,11 +26,11 @@ Run short sessions with technical writers and hiring reviewers. Ask for a descri
 
 ## Documentation
 
-A shared topic rail separates workspace operation, writing examples, and development material. Current-page states identify location, and a persistent workspace link makes the primary tool easy to reach. On small screens a native disclosure keeps all destinations available without putting the full navigation above every article.
+Home, My documents, Examples and Help stay in the same order on every page. The current destination is underlined. Topic links are specific to the open guide. On small screens a native disclosure keeps all destinations available without putting the full navigation above every article.
 
 The article column has a readable maximum width. Local page indexes identify section destinations; tables scroll inside labeled keyboard-accessible regions. Search and topic filtering share a compact control area. Existing explanatory and storage information receives note and warning treatments so readers can distinguish operating constraints from ordinary prose. Technical examples, route names, fragments, legacy redirects, and search behavior remain intact.
 
-The overview now explains the four authoring formats directly and gives access to the workspace and guide. Implementation details remain in the documentation rather than being added to authoring workflows.
+Home offers New document and My documents. The format picker explains each editor. The Markdown demo is marked as temporary. Project setup lives in a collapsed developer section. Motion settings live in the footer.
 
 ## Writing workspace
 
@@ -40,7 +40,7 @@ The title, document format, and save status establish document context. History/
 
 Document options overlay the toolbar instead of changing the editor position. Outside pointer activation dismisses the menu; Escape closes it and returns focus to its summary. All original actions, IDs, dialogs, and keyboard shortcuts remain available.
 
-Desktop Markdown split view retains parallel panes. Below 1001 pixels the panes stack to preserve useful line lengths beside the library. On phones the library remains behind the existing Documents control, formatting scrolls horizontally, and the assistance panel moves below the editor. No view preference is rewritten to achieve the responsive layout.
+Desktop Markdown split view retains parallel panes. Below 1001 pixels the panes stack to preserve useful line lengths beside the library. On phones My documents toggles the library, formatting scrolls horizontally, and the assistance panel moves below the editor. No view preference is rewritten to achieve the responsive layout.
 
 ## Preserved contracts
 

@@ -7,7 +7,7 @@
       name="description"
       content="Overview — SiloV writing workspace and documentation."
     />
-    <title>Overview — SiloV</title>
+    <title>Home — SiloV</title>
     <link rel="icon" href="assets/silov.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
     <script src="scripts/site.js" defer></script>
@@ -15,53 +15,26 @@
     <script type="module" src="scripts/motion.mjs"></script>
   </head>
   <body class="overview-page">
-    <div class="page-scroll">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <a class="site-brand" href="index.html">SiloV</a>
       <nav aria-label="Main navigation">
-        <a href="index.html" aria-current="page">Overview</a
-        ><a href="workspace.html">Workspace</a
-        ><a href="documentation.html">Documentation</a
-        ><a href="https://github.com/timedilationv2/silov0">GitHub</a>
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="workspace.html">My documents</a>
+        <a href="samples.html">Examples</a>
+        <a href="using-workspace.html">Help</a>
       </nav>
       <button id="theme" type="button" aria-label="Switch theme">Theme</button>
     </header>
-    <div class="docs-layout">
-      <aside class="docs-sidebar" aria-label="Documentation navigation">
-        <details class="docs-navigation" open>
-          <summary>Browse documentation</summary>
-          <nav aria-label="Documentation topics">
-            <p class="nav-group">Start here</p>
-            <a href="index.html" aria-current="page">Overview</a>
-            <a href="documentation.html">Documentation hub</a>
-            <p class="nav-group">Writing workspace</p>
-            <a href="using-workspace.html">Workspace guide</a>
-            <a href="using-workspace.html#formats">Editors and formats</a>
-            <a href="using-workspace.html#backups">Export and recovery</a>
-            <p class="nav-group">Writing examples</p>
-            <a href="samples.html">All writing examples</a>
-            <a href="samples.html#local-preview">Tutorial</a>
-            <a href="samples.html#filter-posts">API reference</a>
-            <a href="samples.html#unauthorized-write">Troubleshooting</a>
-            <a href="samples.html#markdown-export">How-to guide</a>
-            <p class="nav-group">Development</p>
-            <a href="running.html">Run locally</a>
-            <a href="api.html">Local API</a>
-            <a href="history.html">Project background</a>
-          </nav>
-        </details>
-        <a class="rail-workspace" href="workspace.html">Open workspace</a>
-      </aside>
       <main id="main" class="content" tabindex="-1">
         <section id="overview" class="intro">
           <div>
             <p class="eyebrow">Technical writing workspace</p>
             <h1>Write the docs.<br><span>Check the details.</span></h1>
-            <p class="lead">Write in Markdown, visual HTML, XML or DITA. Review the structure, revisit earlier drafts and export from your local library.</p>
+            <p class="lead">Start a new document or open My documents to import a file and continue your work. Everything saves in this browser.</p>
             <div class="actions">
-              <a class="button primary" href="workspace.html">Open workspace</a>
-              <a class="button" href="samples.html">Writing samples</a>
+              <button class="primary launch-button" popovertarget="launch-picker"><span aria-hidden="true">+</span> New document</button>
+              <a class="button" href="workspace.html">My documents</a>
             </div>
           </div>
           <div class="aqua" aria-hidden="true">
@@ -70,9 +43,9 @@
           <div class="stack" aria-hidden="true"><img src="assets/silov.svg" alt="" width="240" height="240"></div>
         </section>
         <section id="try-review" hidden>
-          <p class="eyebrow">Live Markdown review</p>
-          <h2>Try a structural check</h2>
-          <p>Replace TODO with a step or change the heading levels. This scratchpad stays in memory and clears on reload.</p>
+          <p class="eyebrow">Interactive example</p>
+          <h2>Try Markdown review</h2>
+          <p>Select a finding to jump to the line, then edit the sample to fix it. This example resets on reload.</p>
           <div class="review-grid">
             <label>Markdown sample<textarea id="trial-source" maxlength="4000" spellcheck="false" rows="7"># Local preview
 
@@ -88,7 +61,9 @@ TODO
             </div>
           </div>
         </section>
-        <section>
+        <details class="project-details">
+          <summary>For developers · Project structure and local setup</summary>
+          <section>
           <h2>How SiloV is organized</h2>
           <dl class="component-list">
             <dt>Writing workspace</dt>
@@ -210,33 +185,27 @@ python3 -m http.server 8000 --bind 127.0.0.1</code></pre>
             >
           </p>
         </section>
+        </details>
       </main>
-    </div>
     <footer class="site-footer">
-      <span>SiloV · Writing workspace and documentation</span
-      ><a href="https://github.com/timedilationv2/silov0">Source on GitHub</a>
-    </footer>
-    </div>
-    <nav class="launch-bar" aria-label="Quick actions">
-      <button type="button" popovertarget="launch-picker" aria-label="Create a document" class="launch-button">
-        <span aria-hidden="true">+</span> Create
-      </button>
-      <a href="#try-review">Try review</a>
-      <a href="workspace.html">Library</a>
-    </nav>
-    <section id="launch-picker" popover aria-label="Choose a document format">
-      <h2>What are you writing?</h2>
-      <a href="workspace.html?new=markdown"><b aria-hidden="true">M↓</b>Markdown</a>
-      <a href="workspace.html?new=visual"><b aria-hidden="true">Aa</b>Visual HTML</a>
-      <a href="workspace.html?new=xml"><b aria-hidden="true">&lt;/&gt;</b>XML</a>
-      <a href="workspace.html?new=dita"><b aria-hidden="true">¶</b>DITA topic</a>
-      <label for="motion-setting">Motion effects
+            <label for="motion-setting">Motion effects
         <select id="motion-setting">
           <option value="system">System</option>
           <option value="on">On</option>
           <option value="off">Off</option>
         </select>
       </label>
+      <a href="documentation.html">All guides</a>
+      <a href="https://github.com/timedilationv2/silov0">Source on GitHub</a>
+    </footer>
+    <section id="launch-picker" popover aria-label="Choose a document format">
+      <button class="close-picker" popovertarget="launch-picker" popovertargetaction="hide" aria-label="Close format picker">×</button>
+      <h2>Choose a format</h2>
+      <a href="workspace.html?new=markdown"><b aria-hidden="true">M↓</b><span>Markdown<small>Write with live preview</small></span></a>
+      <a href="workspace.html?new=visual"><b aria-hidden="true">Aa</b><span>Visual HTML<small>Format text with a toolbar</small></span></a>
+      <a href="workspace.html?new=xml"><b aria-hidden="true">&lt;/&gt;</b><span>XML<small>Edit and validate source</small></span></a>
+      <a href="workspace.html?new=dita"><b aria-hidden="true">¶</b><span>DITA topic<small>Write structured topics</small></span></a>
+
     </section>
   </body>
 </html>

@@ -33,6 +33,7 @@ test("semantic text and primary action colors meet 4.5:1 in both themes", () => 
     for (const bg of ["bg","surface","raised","editor","accent-soft"])
       for (const fg of ["text","muted","accent","violet","error","warning"]) check(fg,bg);
     check("accent-ink","accent");
+    check("action-ink","action");
   }
 });
 
@@ -52,4 +53,34 @@ test("launcher consumes only known formats and preserves unrelated URL state", (
     assert.equal(requestedFormat(page), null);
   }
   assert.equal(requestedFormat({location: {href: "https://example.org/?new=unsupported"}}), null);
+});
+
+test("all site pages expose the same four destinations and valid topic anchors", () => {
+  const destinations = [
+    ["index.html", "Home"], ["workspace.html", "My documents"],
+    ["samples.html", "Examples"], ["using-workspace.html", "Help"],
+  ];
+  for (const file of [...destinations.map(([url]) => url), "api.html",
+    "documentation.html", "learn.html", "running.html", "history.html"]) {
+    const html = read(file);
+    const nav = html.match(/<nav aria-label="Main navigation">([\s\S]*?)<\/nav>/)[1];
+    const links = [...nav.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
+    assert.deepEqual(links.map(([, href, name]) => [href, name]), destinations, file);
+    assert.equal(links.filter(([tag]) => tag.includes("aria-current")).length, 1);
+    for (const [, ref] of html.matchAll(/<a\s+href="([^"]+)"/g)) {
+      if (ref.includes(":")) continue;
+      const [path, anchor] = ref.split("#");
+      const page = path.split("?")[0] || file;
+      if (anchor && page.endsWith(".html"))
+        assert.ok(read(page).includes('id="' + anchor + '"'), file + " → " + ref);
+    }
+  }
+});
+
+test("import and collection filtering are reachable outside backup options", () => {
+  const sidebar = read("workspace.html").split('<aside id="sidebar"')[1].split("</aside>")[0];
+  const visible = sidebar.split("<details")[0];
+  assert.match(visible, /id="import"/);
+  assert.match(visible, /id="collection-filter"/);
+  assert.match(visible, /id="search-docs"/);
 });
