@@ -21,7 +21,9 @@ function luminance(hex) {
 }
 
 test("semantic text and primary action colors meet 4.5:1 in both themes", () => {
-  for (const block of read("styles.css").match(/:root[^{]*\{[^}]+\}/g)) {
+  const themes = read("styles.css").match(/:root(?:\[data-theme="dark"\])?\s*\{[^}]+\}/g);
+  assert.equal(themes.length, 2);
+  for (const block of themes) {
     const colors = Object.fromEntries([...block.matchAll(/--([\w-]+): #([\da-f]{6});/gi)]
       .map(([, key, hex]) => [key, luminance(hex)]));
     function check(a,b) {
@@ -32,4 +34,22 @@ test("semantic text and primary action colors meet 4.5:1 in both themes", () => 
       for (const fg of ["text","muted","accent","violet","error","warning"]) check(fg,bg);
     check("accent-ink","accent");
   }
+});
+
+import { requestedFormat } from "../scripts/launch.mjs";
+import { FORMATS } from "../scripts/workspace/model.mjs";
+
+test("launcher consumes only known formats and preserves unrelated URL state", () => {
+  const html = read("index.html");
+  for (const format of FORMATS) {
+    assert.ok(html.includes('href="workspace.html?new=' + format + '"'));
+    const page = {
+      location: { href: "https://example.org/workspace.html?x=1&new=" + format + "#workspace" },
+      history: { replaceState(_, title, url) { page.location.href = url.href; } },
+    };
+    assert.equal(requestedFormat(page), format);
+    assert.equal(page.location.href, "https://example.org/workspace.html?x=1#workspace");
+    assert.equal(requestedFormat(page), null);
+  }
+  assert.equal(requestedFormat({location: {href: "https://example.org/?new=unsupported"}}), null);
 });

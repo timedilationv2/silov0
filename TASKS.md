@@ -19,3 +19,5 @@
 - [x] Exercise finding selection, correction, reset, template entry and split preview in the in-app browser.
 - [x] Add automated checks for semantic text contrast and the overview sample.
 - [ ] Conduct the comprehension and editing sessions in docs/DESIGN.md before making usability claims.
+
+- [x] Test the overview format links, preservation of unrelated URL state and handling of unknown formats.

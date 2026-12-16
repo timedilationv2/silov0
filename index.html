@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -8,11 +8,14 @@
       content="Overview — SiloV writing workspace and documentation."
     />
     <title>Overview — SiloV</title>
+    <link rel="icon" href="assets/silov.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
     <script src="scripts/site.js" defer></script>
     <script type="module" src="scripts/trial.mjs"></script>
+    <script type="module" src="scripts/motion.mjs"></script>
   </head>
-  <body>
+  <body class="overview-page">
+    <div class="page-scroll">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <a class="site-brand" href="index.html">SiloV</a>
@@ -55,38 +58,16 @@
           <div>
             <p class="eyebrow">Technical writing workspace</p>
             <h1>Write the docs.<br><span>Check the details.</span></h1>
-            <p class="lead">Draft in Markdown, visual HTML, XML or DITA. Review structure, recover earlier edits and export your work from one local library.</p>
+            <p class="lead">Write in Markdown, visual HTML, XML or DITA. Review the structure, revisit earlier drafts and export from your local library.</p>
             <div class="actions">
-              <a class="button primary" href="workspace.html">Open workspace ↗</a>
+              <a class="button primary" href="workspace.html">Open workspace</a>
               <a class="button" href="samples.html">Writing samples</a>
             </div>
           </div>
-          <svg class="stack" viewBox="0 0 380 340" aria-hidden="true" fill="none">
-            <defs>
-              <pattern id="grid" width="40" height="22" patternUnits="userSpaceOnUse">
-                <path d="M0 0L40 22M40 0L0 22" stroke="currentColor" opacity=".13"/>
-              </pattern>
-              <linearGradient id="sheet" x2="1" y2="1">
-                <stop stop-color="currentColor" stop-opacity=".25"/>
-                <stop offset="1" stop-color="currentColor" stop-opacity=".04"/>
-              </linearGradient>
-              <g id="page" stroke="currentColor" stroke-linejoin="round">
-                <path d="M50 100L190 23 330 100V108L190 185 50 108Z" fill="var(--bg)"/>
-                <path d="M50 100L190 23 330 100 190 177Z" fill="url(#sheet)"/>
-                <path d="M190 177V185M72 119L111 140" stroke-width="3"/>
-              </g>
-            </defs>
-            <path fill="url(#grid)" d="M0 0H380V340H0Z"/>
-            <use href="#page" y="126" style="color:var(--violet)"/>
-            <use href="#page" y="63"/>
-            <path d="M50 100V226M330 100V226M190 177V303" stroke="currentColor" stroke-dasharray="3 5"/>
-            <use href="#page"/>
-            <g transform="matrix(1 .55 -1 .55 190 42)" fill="currentColor">
-              <path d="M0 0H49V9H0ZM0 22H99V26H0ZM0 34H78V38H0ZM0 46H94V50H0ZM0 69H65V73H0ZM0 81H56V85H0ZM0 93H68V97H0Z"/>
-              <path d="M85 78L96 89 116 63" fill="none" stroke="currentColor" stroke-width="7"/>
-            </g>
-            <path d="M14 34V14H34M346 326H366V306" stroke="currentColor" stroke-width="2"/>
-          </svg>
+          <div class="aqua" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </div>
+          <div class="stack" aria-hidden="true"><img src="assets/silov.svg" alt="" width="240" height="240"></div>
         </section>
         <section id="try-review" hidden>
           <p class="eyebrow">Live Markdown review</p>
@@ -235,5 +216,27 @@ python3 -m http.server 8000 --bind 127.0.0.1</code></pre>
       <span>SiloV · Writing workspace and documentation</span
       ><a href="https://github.com/timedilationv2/silov0">Source on GitHub</a>
     </footer>
+    </div>
+    <nav class="launch-bar" aria-label="Quick actions">
+      <button type="button" popovertarget="launch-picker" aria-label="Create a document" class="launch-button">
+        <span aria-hidden="true">+</span> Create
+      </button>
+      <a href="#try-review">Try review</a>
+      <a href="workspace.html">Library</a>
+    </nav>
+    <section id="launch-picker" popover aria-label="Choose a document format">
+      <h2>What are you writing?</h2>
+      <a href="workspace.html?new=markdown"><b aria-hidden="true">M↓</b>Markdown</a>
+      <a href="workspace.html?new=visual"><b aria-hidden="true">Aa</b>Visual HTML</a>
+      <a href="workspace.html?new=xml"><b aria-hidden="true">&lt;/&gt;</b>XML</a>
+      <a href="workspace.html?new=dita"><b aria-hidden="true">¶</b>DITA topic</a>
+      <label for="motion-setting">Motion effects
+        <select id="motion-setting">
+          <option value="system">System</option>
+          <option value="on">On</option>
+          <option value="off">Off</option>
+        </select>
+      </label>
+    </section>
   </body>
 </html>

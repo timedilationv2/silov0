@@ -1153,11 +1153,11 @@ dialog p {
 
 /* Keep high-saturation accents outside the reading and editing surfaces. */
 [data-theme="dark"] .cm-editor {
-  --syntax-keyword: #92decf;
-  --syntax-string: #d1baff;
+  --syntax-keyword: #9ccaff;
+  --syntax-string: #f1c684;
   --syntax-comment: #a3b4cb;
 }
-.workspace-app .site-brand { font-family: var(--display); }
+
 .workspace-app .privacy-note { background: var(--bg); }
 .privacy-note strong::before, #save-status::before {
   content: "";
@@ -1193,7 +1193,7 @@ dialog p {
   background: var(--bg);
   border-radius: 6px;
 }
-.format-guide button { background: none; color: var(--accent); padding: 0; font: 650 1.1rem var(--display); border: 0; min-height: 32px; }
+.format-guide button { background: none; color: var(--accent); padding: 0; font: 650 1.1rem var(--ui); border: 0; min-height: 32px; }
 .format-guide button::after { position: absolute; inset: 0; content: "↗"; text-align: right; padding: 19px; }
 .format-guide > div:has(button:enabled:hover, button:focus-visible) { border-color: var(--accent); }
 .format-guide dd { margin-top: 6px; }
@@ -1212,3 +1212,51 @@ dialog p {
   background: var(--accent-soft);
   color: var(--accent);
 }
+.workspace:has(.welcome:not([hidden])) {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.workspace:has(.welcome:not([hidden]))::before { inset: 0; }
+.welcome {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 22px;
+  background: linear-gradient(125deg, var(--surface), color-mix(in srgb, var(--surface) 72%, transparent));
+  backdrop-filter: blur(18px);
+  box-shadow: inset 0 1px 2px #ffffff4a, 0 15px 50px #020f251c;
+}
+.welcome::before, .welcome::after { z-index: -1; pointer-events: none; }
+.welcome::before { width: 22%; right: -4%; top: -4%; }
+.welcome::after { width: 6%; right: 20%; top: 4%; opacity: .7; }
+.welcome .format-guide > div {
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  box-shadow: inset 0 1px #ffffff1c;
+}
+@media (max-width: 760px) {
+  .welcome::before, .welcome::after { opacity: .24; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .welcome, .welcome .format-guide > div { background: var(--surface); backdrop-filter: none; }
+}
+
+/* Typeset reading panes independently of code and toolbar labels. */
+.workspace-app #doc-title { font-size: 1.12rem; font-weight: 550; line-height: 1.45; }
+.workspace-app :is(.markdown-body, .ProseMirror) {
+  font-family: var(--display);
+  font-size: 1rem;
+  line-height: 1.8;
+  background: var(--editor);
+}
+.workspace-app :is(.markdown-body,.ProseMirror) :is(h1,h2,h3) {
+  line-height: 1.3;
+  letter-spacing: -.035em;
+  font-weight: 600;
+}
+.workspace-app .markdown-body h1 { font-size: 1.55rem; margin-top: .25em; }
+.workspace-app .sidebar-heading h2 { font-size: 1.03rem; letter-spacing: -.02em; }
+.workspace-app .document-item { padding-block: 12px; border-radius: 9px; }
+.workspace-app .document-item strong { font-size: .9rem; line-height: 1.4; }
+#document-menu .menu-content { transform-origin: 90% top; border-radius: 16px; }

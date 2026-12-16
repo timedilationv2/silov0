@@ -1,3 +1,4 @@
+import { requestedFormat } from "../launch.mjs";
 import { openStore } from "./storage.mjs";
 import { showHistory } from "./history.mjs";
 import {
@@ -703,6 +704,11 @@ async function init() {
     const last = preferences.get("active");
     setActive(documents.find((d) => d.id === last) || documents[0] || null);
     clearError();
+    const format = requestedFormat();
+    if (format) {
+      $("new-format").value = format;
+      $("welcome-create").click();
+    }
   } catch (error) {
     store = null;
     $("document-list").textContent =
@@ -961,7 +967,7 @@ $("preview").onclick = (event) => {
     }
   }
 };
-setTheme(preferences.get("theme", "dark"));
+setTheme(preferences.get("theme", "light"));
 setView(preferences.get("view", "split"));
 panel();
 init();

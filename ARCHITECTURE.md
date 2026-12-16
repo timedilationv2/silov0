@@ -12,4 +12,6 @@ History stays in the same browser profile and origin. Backup format v2 contains 
 
 ## Overview review
 
-The overview loads scripts/trial.mjs and calls the same pure reviewDocument function as the workspace. The sample is limited to 4,000 characters. Results use textContent and line selection. This path never opens IndexedDB or sends drafts to the sample API. Space Grotesk ships separately from the generated vendor bundles.
+The overview loads scripts/trial.mjs and calls the same pure reviewDocument function as the workspace. The sample is limited to 4,000 characters. Results use textContent and line selection. This path never opens IndexedDB or sends drafts to the sample API. Literata and DM Sans ship separately from the generated vendor bundles.
+
+The overview taskbar opens a native popover. The workspace accepts a validated new format parameter, clears it from the URL and opens the normal template picker. This action never commits a document without confirmation.

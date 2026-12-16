@@ -12,3 +12,12 @@
 - Added a dark default while respecting saved theme choices, a light palette, locally hosted display type, and an original layered document illustration.
 - Added a temporary live Markdown review on the overview. Select a finding to jump to its source line.
 - Added direct authoring format shortcuts and improved focus and active line visibility.
+
+- Added water-like highlights, softly fading blue clouds and bubble artwork. Reduced-transparency mode keeps workspace panels opaque.
+
+## Unreleased — paper and cobalt
+
+- Replaced the angular mark with a hand-drawn glass S. New profiles start in the light theme. Saved preferences still apply.
+- Added local Literata and DM Sans typefaces, revised spacing, a bottom launcher and motion that respects reduced-motion preferences.
+- The launcher opens the template picker for the selected format without creating a file.
+- Create → Motion effects allows a local on or off override. System follows the device preference.
