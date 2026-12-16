@@ -1,7 +1,8 @@
 :root {
   color-scheme: light;
+  --mark: url("assets/silov.svg#day");
   --radius: 6px;
-  --violet: #594b3e;
+  --violet: #22685e;
   --display: "Literata", Georgia, serif;
   --ui: "DM Sans", system-ui, sans-serif;
   --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
@@ -11,19 +12,19 @@
   --space-4: 16px;
   --space-6: 24px;
   --space-8: 32px;
-  --accent-soft: #ddeaff;
-  --focus: #174dbb;
-  --bg: #f3f1eb;
-  --surface: #fffdf8;
-  --raised: #eae8e3;
-  --text: #181e2a;
-  --muted: #4c5565;
-  --border: #c9cbd0;
-  --accent: #174dbb;
-  --accent-ink: #fffdf8;
-  --action: #315a92;
+  --accent-soft: #eceaff;
+  --focus: #5947ba;
+  --bg: #f5f6fa;
+  --surface: #ffffff;
+  --raised: #eff0f6;
+  --text: #1b1b2f;
+  --muted: #53576b;
+  --border: #d8dae6;
+  --accent: #5947ba;
+  --accent-ink: #ffffff;
+  --action: #24243a;
   --action-ink: #ffffff;
-  --editor: #fffdf8;
+  --editor: #ffffff;
   --error: #a32420;
   --warning: #775000;
   --shadow: #172b421a;
@@ -35,20 +36,21 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --violet: #f1c684;
-  --accent-soft: #233a5e;
-  --focus: #ffd596;
-  --bg: #10151e;
-  --surface: #181f2c;
-  --raised: #222d40;
-  --text: #f7f3e9;
-  --muted: #b8c3d6;
-  --border: #41516c;
-  --accent: #9ccaff;
-  --accent-ink: #0b2047;
-  --action: #b6cde9;
-  --action-ink: #13263c;
-  --editor: #151c28;
+  --mark: url("assets/silov.svg#night");
+  --violet: #86dfce;
+  --accent-soft: #343151;
+  --focus: #d6caff;
+  --bg: #101118;
+  --surface: #191a25;
+  --raised: #232533;
+  --text: #f9f9ff;
+  --muted: #bfc2d4;
+  --border: #43465e;
+  --accent: #c1b6ff;
+  --accent-ink: #171427;
+  --action: #f2f1ff;
+  --action-ink: #212135;
+  --editor: #14151f;
   --error: #ff97ac;
   --warning: #ffc777;
   --shadow: #0004;
@@ -541,11 +543,9 @@ body:has(.docs-layout) {
 }
 .site-brand::before {
   content: "";
-  width: 17px;
-  height: 20px;
-  border: 2px solid var(--accent);
-  border-left-width: 5px;
-  border-radius: 2px;
+  width: 32px;
+  height: 32px;
+  background: var(--mark) center/contain no-repeat;
 }
 .site-header nav a {
   padding-block: 9px;
@@ -816,14 +816,7 @@ dialog h2 {
   font-display: swap;
 }
 .content :is(h1,h2), .welcome h1, dialog h2 { font-family: var(--display); font-weight: 550; }
-.site-brand, .workspace-app .site-brand { font: 750 1.55rem/1.2 var(--ui); letter-spacing: -.045em; }
-.site-brand::before {
-  width: 36px;
-  height: 36px;
-  border: none;
-  background: url("assets/silov.svg") center/contain no-repeat;
-  filter: drop-shadow(0 2px 2px #04276938);
-}
+.site-brand, .workspace-app .site-brand { font: 690 1.45rem/1.2 var(--ui); letter-spacing: -.04em; }
 .site-header nav a[aria-current="page"] { text-decoration-thickness: 2px; }
 .primary { font-weight: 700; }
 .primary:enabled:hover, a.primary:hover { filter: brightness(1.05); }
@@ -855,7 +848,12 @@ dialog h2 {
 #overview .lead { max-width: 48ch; }
 #overview .actions { margin-bottom: 0; }
 .stack { width: 100%; aspect-ratio: 1.05; display: grid; place-items: center; }
-.stack img { width: 68%; height: auto; filter: drop-shadow(0 20px 16px #04297844); }
+.stack::before {
+  content: "";
+  width: 44%;
+  aspect-ratio: 1;
+  background: var(--mark) center/contain no-repeat;
+}
 #try-review { padding: clamp(16px, 2vw, 32px); background: var(--bg); border: 1px solid var(--border); border-radius: 12px; }
 #try-review h2 { margin: 0; font-size: 1.65rem; }
 #try-review p:not(.eyebrow) { color: var(--muted); margin-block: .5rem 1.5rem; }
@@ -907,9 +905,7 @@ dialog h2 {
 
 /* Water and glass are confined to the chrome and illustration. */
 .site-header {
-  background: linear-gradient(180deg, #ffffff1a, transparent 52%, #2770ff09),
-    radial-gradient(ellipse at 75% 0%, #569cff24, transparent 60%), var(--surface);
-  box-shadow: inset 0 1px #ffffff57, inset 0 -1px #8aefff24;
+  background: linear-gradient(115deg, #a99cff0c, transparent 55%, #6fdac816), var(--surface);
 }
 #overview { position: relative; isolation: isolate; background: none; }
 #overview::before, .workspace:has(.welcome:not([hidden]))::before {
@@ -919,12 +915,12 @@ dialog h2 {
   pointer-events: none;
   inset: -6% -3% -12% 16%;
   background:
-    radial-gradient(ellipse 26% 17% at 74% 63%, #b5ffff69, transparent),
-    radial-gradient(ellipse 21% 24% at 90% 52%, #9ddaff63, transparent),
-    radial-gradient(ellipse 26% 18% at 55% 68%, #b6c6ff59, transparent),
-    radial-gradient(ellipse 35% 48% at 62% 40%, #307ef56b, transparent),
-    radial-gradient(ellipse 37% 30% at 76% 73%, #ffc36a80, transparent),
-    radial-gradient(ellipse 30% 33% at 77% 30%, #85abff72, transparent);
+    radial-gradient(ellipse 26% 17% at 74% 63%, #fffcf56b, transparent),
+    radial-gradient(ellipse 21% 24% at 90% 52%, #65e0c87a, transparent),
+    radial-gradient(ellipse 26% 18% at 55% 68%, #ffaba25e, transparent),
+    radial-gradient(ellipse 35% 48% at 62% 40%, #9f89ff75, transparent),
+    radial-gradient(ellipse 37% 30% at 76% 73%, #ffaf9e75, transparent),
+    radial-gradient(ellipse 30% 33% at 77% 30%, #9be7ed60, transparent);
   filter: blur(16px);
 }
 .aqua {
@@ -942,11 +938,11 @@ dialog h2 {
   background:
     radial-gradient(ellipse 24% 9% at 47% 9%, #fff9, transparent),
     radial-gradient(ellipse 9% 17% at 12% 33%, #fff7, transparent),
-    radial-gradient(ellipse 29% 12% at 50% 93%, #91caff99, transparent),
-    radial-gradient(circle at 50% 47%, transparent 48%, #64bdff24 66%, #d9ffff97 70%, transparent 71%),
-    linear-gradient(155deg, #d9fcff38, #7cedff05 48%, #7877ff2e);
+    radial-gradient(ellipse 29% 12% at 50% 93%, #ccb9ff8a, transparent),
+    radial-gradient(circle at 50% 47%, transparent 48%, #a192ff24 66%, #ffffffa1 70%, transparent 71%),
+    linear-gradient(155deg, #ffffff42, #ffffff0c 48%, #b0a0ff1c);
   transform: rotate(-28deg);
-  box-shadow: inset 1px 2px 4px #eaffff96, inset -3px -6px 14px #63ceff47, 0 12px 44px #00c9ff1a;
+  box-shadow: inset 1px 2px 4px #eaffff96, inset -3px -6px 14px #9885fb40, 0 12px 44px #8b75db15;
 }
 .aqua::before { width: 92%; top: 50%; left: 4%; translate: 0 -50%; }
 .aqua i:nth-child(1) { width: 16%; top: 13%; left: -6%; }
@@ -985,10 +981,10 @@ button.primary, a.button.primary {
   background-color: var(--action);
   background-image: linear-gradient(#ffffff0d, #00000008);
   color: var(--action-ink);
-  border-color: #305381;
+  border-color: #1c1c33;
 }
 :root[data-theme="dark"] :is(button.primary, a.button.primary) {
-  border-color: #9fb8d6;
+  border-color: #c9c7df;
 }
 .site-header nav a[aria-current="page"] { font-weight: 650; text-underline-offset: 7px; }
 .site-header #theme { color: var(--muted); font-size: .8rem; min-height: 34px; }
@@ -1071,11 +1067,11 @@ button.primary, a.button.primary {
   #launch-picker:popover-open, dialog[open], #document-menu[open] .menu-content {
     animation: rise 260ms cubic-bezier(.2,.78,.28,1);
   }
-  :is(button,.button,#launch-picker a,.site-brand::before,.launch-button span,.stack img,.aqua i) {
+  :is(button,.button,#launch-picker a,.launch-button span,.aqua i), .site-brand::before, .stack::before {
     transition: transform 230ms cubic-bezier(.2,1.45,.45,1), box-shadow 180ms, background-color 160ms;
   }
   .site-brand:hover::before { transform: rotate(-12deg) scale(1.08); }
-  .stack:hover img { transform: translateY(-6px) rotate(7deg); }
+  .stack:hover::before { transform: translateY(-6px) rotate(7deg); }
   #overview:has(.stack:hover) .aqua i:nth-child(odd) { transform: translate(-5px,-8px) rotate(-16deg); }
   #overview:has(.stack:hover) .aqua i:nth-child(even) { transform: translate(4px,6px) rotate(-36deg); }
   body:has(#launch-picker:popover-open) .launch-button span { transform: rotate(45deg); }

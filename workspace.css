@@ -617,8 +617,8 @@ dialog p {
 }
 
 .cm-editor {
-  --syntax-keyword: #235caa;
-  --syntax-string: #974d2a;
+  --syntax-keyword: var(--accent);
+  --syntax-string: var(--violet);
   --syntax-comment: #636d66;
 }
 [data-theme="dark"] .cm-editor {
@@ -1153,8 +1153,8 @@ dialog p {
 
 /* Keep high-saturation accents outside the reading and editing surfaces. */
 [data-theme="dark"] .cm-editor {
-  --syntax-keyword: #9ccaff;
-  --syntax-string: #f1c684;
+  --syntax-keyword: var(--accent);
+  --syntax-string: var(--violet);
   --syntax-comment: #a3b4cb;
 }
 

@@ -12,7 +12,7 @@ Let an evaluator see the product's value in one edit. The overview runs the same
 
 - [Young et al. on context and threat](https://pubmed.ncbi.nlm.nih.gov/22132869/) and [Wolfe and Horowitz on visual search](https://pubmed.ncbi.nlm.nih.gov/36711068/) suggest that context and goals matter when interpreting attention. Reserve alarming colors for problems and keep the reading surface quiet. Applying these findings to writing software is a design hypothesis.
 - [Ryan and Deci on motivation](https://pubmed.ncbi.nlm.nih.gov/11392867/) describe autonomy and competence. Let writers choose a format directly, inspect findings and recover drafts. [Schultz on reward prediction](https://pubmed.ncbi.nlm.nih.gov/27069377/) gives no basis for promising that a color or interaction produces a dopamine response in SiloV.
-- [Elliot and Maier on color psychology](https://pubmed.ncbi.nlm.nih.gov/23808916/) discuss the meaning of color in context. Warm paper, ink and cobalt are branding choices. Check semantic text against the [WCAG contrast criterion](https://www.w3.org/TR/WCAG22/#contrast-minimum). Text labels carry status independently of hue.
+- [Elliot and Maier on color psychology](https://pubmed.ncbi.nlm.nih.gov/23808916/) discuss the meaning of color in context. The two leaves of an open book form the V in SiloV. White and ink surfaces carry the text. Lavender and mint highlight navigation and metadata, with peach confined to the decorative glass. Check semantic text against the [WCAG contrast criterion](https://www.w3.org/TR/WCAG22/#contrast-minimum). Text labels carry status independently of hue.
 
 ### Evaluation before release
 
@@ -20,7 +20,7 @@ Run short sessions with technical writers and hiring reviewers. Ask for a descri
 
 ## Shared system
 
-- `styles.css` owns typography, spacing tokens, semantic colors, radius, controls, focus, dialogs, tables, code, and documentation layout. Light and dark tokens retain the existing theme preference key. Ice blue in dark mode and cobalt in paper mode identify links, selection, and primary actions; error and warning colors retain their separate meanings.
+- `styles.css` owns typography, spacing tokens, semantic colors, radius, controls, focus, dialogs, tables, code, and documentation layout. Light and dark tokens retain the existing theme preference key. Lavender and violet identify links and selection. Primary buttons use near-white on dark surfaces and ink on light surfaces; error and warning colors retain their separate meanings.
 - Literata and DM Sans Latin variable from Fontsource 5.3.1 ship locally under the SIL OFL in assets/fonts. Literata sets the headings and reading panes. DM Sans handles controls and navigation. Monospaced source uses the existing editor typography. Controls use restrained six-pixel corners; borders separate functional areas without decorative elevation.
 - Focus outlines and native semantics remain. Optional navigation preferences never touch document storage. Static documentation topic links remain usable without JavaScript; the mobile menu progressively collapses when scripting is available.
 

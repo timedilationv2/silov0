@@ -27,3 +27,7 @@
 - Standardized Home, My documents, Examples and Help across nine routes. Moved format selection to New document on Home and motion preferences to the footer.
 - Exposed import, title search and collection filtering in the document list. Backup and restore now have a dedicated menu.
 - Reduced button rounding, removed high-gloss bands and heavy shadows, and softened press motion.
+
+## Unreleased — open book mark
+
+- Replaced the glossy S with a two-page V in the header, browser icon and home illustration. Added white and charcoal surfaces with violet, mint and peach accents.
