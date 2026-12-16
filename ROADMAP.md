@@ -19,3 +19,7 @@ The controller mixes editor lifecycle, persistence, dialogs and navigation. List
 ## Design checkpoint before project migration
 
 The live review example and format shortcuts are ready for evaluation. Track time to first successful correction and understanding of review limits. See [research and test plan](docs/DESIGN.md).
+
+## First-visit evaluation
+
+Observe whether new writers can explain the review limits, import a file, use the walkthrough and retrieve a saved draft. Include a small-screen session. Use the results to prioritize changes to document organization.

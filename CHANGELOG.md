@@ -31,3 +31,9 @@
 ## Unreleased — open book mark
 
 - Replaced the glossy S with a two-page V in the header, browser icon and home illustration. Added white and charcoal surfaces with violet, mint and peach accents.
+
+## Unreleased — first visit
+
+- Replaced the oversized logo illustration with a live review, example corrections and a reset action. Corrections apply only to the original sample.
+- Added a direct import entry point, three-step overview, guided template exercise and six expandable FAQs.
+- Standardized the header across nine pages and kept it accessible while reading longer guides.

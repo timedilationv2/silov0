@@ -1212,36 +1212,19 @@ dialog p {
   background: var(--accent-soft);
   color: var(--accent);
 }
-.workspace:has(.welcome:not([hidden])) {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-}
-.workspace:has(.welcome:not([hidden]))::before { inset: 0; }
-.welcome {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+.workspace-app .welcome {
+  max-width: 780px;
+  border: 1px solid var(--border);
   border-radius: 12px;
-  background: linear-gradient(125deg, var(--surface), color-mix(in srgb, var(--surface) 72%, transparent));
-  backdrop-filter: blur(18px);
-  box-shadow: inset 0 1px 2px #ffffff4a, 0 15px 50px #020f251c;
+  background: var(--surface);
+  box-shadow: 0 4px 16px #181c3008;
 }
-.welcome::before, .welcome::after { z-index: -1; pointer-events: none; }
-.welcome::before { width: 22%; right: -4%; top: -4%; }
-.welcome::after { width: 6%; right: 20%; top: 4%; opacity: .7; }
-.welcome .format-guide > div {
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--bg) 85%, transparent);
-  box-shadow: inset 0 1px #ffffff1c;
+.workspace-app .welcome .format-guide > div { background: var(--bg); }
+.workspace-app .site-header { min-height: 64px; padding-inline: 20px; }
+@media (max-width: 800px) {
+  .workspace-app .site-header { padding-inline: 5%; gap: 8px; }
+  .workspace-app .site-header nav a { font-size: clamp(.75rem, 3.55vw, .9rem); }
 }
-@media (max-width: 760px) {
-  .welcome::before, .welcome::after { opacity: .24; }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .welcome, .welcome .format-guide > div { background: var(--surface); backdrop-filter: none; }
-}
-
 /* Typeset reading panes independently of code and toolbar labels. */
 .workspace-app #doc-title { font-size: 1.12rem; font-weight: 550; line-height: 1.45; }
 .workspace-app :is(.markdown-body, .ProseMirror) {

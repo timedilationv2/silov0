@@ -27,3 +27,9 @@
 - [x] Consolidate navigation, simplify guide links and expose document import.
 - [x] Verify primary links, topic anchors and the visibility of library actions.
 - [ ] Observe first-time visitors creating a draft, importing a file and finding a previous revision without coaching.
+
+## First visit
+
+- [x] Add a working sample, guided first document, import shortcut and linked FAQs.
+- [x] Check primary navigation and mobile layout.
+- [ ] Measure first-time comprehension and task completion with visitors.

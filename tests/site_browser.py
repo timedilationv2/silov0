@@ -23,8 +23,8 @@ with sync_playwright() as p:
         response = page.goto(urljoin(base, filename))
         assert response.status == 200, filename
         nav = page.get_by_role('navigation', name='Main navigation')
-        assert nav.locator('a').all_text_contents() == ['Home', 'My documents', 'Examples', 'Help']
-        assert nav.locator('a').evaluate_all('(nodes) => nodes.map(n => n.getAttribute("href"))') == ['index.html', 'workspace.html', 'samples.html', 'using-workspace.html']
+        assert nav.locator('a').all_text_contents() == ['Home', 'My documents', 'Guides', 'Examples', 'FAQ']
+        assert nav.locator('a').evaluate_all('(nodes) => nodes.map(n => n.getAttribute("href"))') == ['index.html', 'workspace.html', 'using-workspace.html', 'samples.html', 'index.html#faq']
         for width in [320, 390, 768, 1440]:
             page.set_viewport_size({'width': width, 'height': 1000})
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (filename, width)
@@ -42,6 +42,19 @@ with sync_playwright() as p:
         fragment = unquote(urlparse(checker.url).fragment)
         if fragment:
             assert checker.locator('[id]').evaluate_all('(els, id) => els.some(el => el.id === id)', fragment), link
+    checker.set_viewport_size({'width': 320, 'height': 700})
+    checker.goto(urljoin(base, 'index.html#faq'))
+    expect(checker.locator('#faq-heading')).to_be_in_viewport()
+    expect(checker.get_by_role('link', name='FAQ', exact=True)).to_have_attribute('aria-current', 'location')
+    checker.get_by_text('Where are my documents saved?', exact=True).click()
+    expect(checker.get_by_text('Clearing site data or closing', exact=False)).to_be_visible()
+    checker.goto(urljoin(base, 'index.html'))
+    checker.click('#trial-fix')
+    expect(checker.locator('#trial-status')).to_contain_text('No structural findings')
+    checker.click('#trial-reset')
+    expect(checker.locator('#trial-status')).to_have_text('2 issues')
+    checker.locator('#trial-source').fill('# My own draft')
+    expect(checker.locator('#trial-fix')).to_be_hidden()
     checker.close()
     for old, target in [('index.html#live-demo', 'documentation.html#live-demo'),
                         ('index.html#samples', 'documentation.html#live-demo'),

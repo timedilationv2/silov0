@@ -34,6 +34,18 @@ class WorkspaceTests(unittest.TestCase):
         self.page=self.context.new_page();self.page.set_default_timeout(7000);self.errors=[]
         self.page.on('pageerror',lambda e:self.errors.append(str(e)))
         self.page.goto(self.base);expect(self.page.locator('#new-document')).to_be_enabled()
+    def test_direct_import(self):
+        self.page.goto(self.base+'?import=1')
+        expect(self.page.locator('#import-dialog')).to_be_visible()
+        expect(self.page).to_have_url(self.base)
+        with self.page.expect_file_chooser() as chooser:
+            self.page.click('#choose-file')
+        chooser.value.set_files({'name':'Walkthrough.md','mimeType':'text/markdown','buffer':b'# First draft'})
+        expect(self.page.locator('#doc-title')).to_have_value('Walkthrough')
+        self.assertEqual(self.source(), '# First draft')
+        self.page.reload()
+        expect(self.page.locator('#import-dialog')).to_be_hidden()
+
     def tearDown(self):
         self.assertEqual(self.errors,[]);self.context.close()
     def create(self,format='markdown',template='blank'):
@@ -198,7 +210,7 @@ class WorkspaceTests(unittest.TestCase):
         page.evaluate('''async doc=>{const db=await new Promise(resolve=>{const r=indexedDB.open('silov0-workspace',1);r.onupgradeneeded=()=>r.result.createObjectStore('documents',{keyPath:'id'});r.onsuccess=()=>resolve(r.result)});await new Promise(resolve=>{const t=db.transaction('documents','readwrite');t.objectStore('documents').put(doc);t.oncomplete=resolve});db.close();localStorage.setItem('silov0-active',doc.id)}''',legacy)
         page.goto(self.base);expect(page.locator('#doc-title')).to_have_value(legacy['title']);expect(page.locator('#document-format')).to_contain_text('Markdown')
         raw=page.evaluate('''async()=>{const db=await new Promise(resolve=>{const r=indexedDB.open('silov0-workspace');r.onsuccess=()=>resolve(r.result)});const get=name=>new Promise(resolve=>{const r=db.transaction(name).objectStore(name).get('existing-v1');r.onsuccess=()=>resolve(r.result)});const results=[await get('documents'),await get('legacy-v1')];db.close();return results}''')
-        self.assertEqual(raw,[legacy,legacy]);page.get_by_role('navigation',name='Main navigation').get_by_text('Help',exact=True).click();page.get_by_role('navigation',name='Main navigation').get_by_text('My documents',exact=True).click();expect(page.locator('#doc-title')).to_have_value(legacy['title']);context.close()
+        self.assertEqual(raw,[legacy,legacy]);page.get_by_role('navigation',name='Main navigation').get_by_text('Guides',exact=True).click();page.get_by_role('navigation',name='Main navigation').get_by_text('My documents',exact=True).click();expect(page.locator('#doc-title')).to_have_value(legacy['title']);context.close()
 
     def test_all_formats_backup_restore_and_legacy_backup(self):
         for format,tid in [('visual','sop'),('markdown','api'),('xml','xml-manifest'),('dita','dita-task')]:self.create(format,tid)

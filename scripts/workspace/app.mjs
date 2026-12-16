@@ -715,7 +715,12 @@ async function init() {
       $("sidebar").classList.add("is-open");
       $("toggle-nav").setAttribute("aria-expanded", "true");
     }
-    if (format) {
+    const url = new URL(location.href);
+    if (url.searchParams.get("import") === "1") {
+      url.searchParams.delete("import");
+      history.replaceState(history.state, "", url);
+      $("import-dialog").showModal();
+    } else if (format) {
       $("new-format").value = format;
       $("welcome-create").click();
     }
@@ -886,10 +891,12 @@ $("copy").onclick = async () => {
     );
   }
 };
-$("import").onclick = () => $("import-file").click();
+$("choose-file").onclick = $("import").onclick = () => $("import-file").click();
 $("restore").onclick = () => $("restore-file").click();
 $("import-file").onchange = (e) => {
   const file = e.target.files[0];
+  if (!file) return;
+  $("import-dialog").close();
   e.target.value = "";
   operation(() => importDocument(file));
 };

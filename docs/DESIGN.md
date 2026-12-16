@@ -26,11 +26,11 @@ Run short sessions with technical writers and hiring reviewers. Ask for a descri
 
 ## Documentation
 
-Home, My documents, Examples and Help stay in the same order on every page. The current destination is underlined. Topic links are specific to the open guide. On small screens a native disclosure keeps all destinations available without putting the full navigation above every article.
+Home, My documents, Guides, Examples and FAQ stay in the same order on every page. The current destination is underlined. Topic links are specific to the open guide. On small screens a native disclosure keeps all destinations available without putting the full navigation above every article.
 
 The article column has a readable maximum width. Local page indexes identify section destinations; tables scroll inside labeled keyboard-accessible regions. Search and topic filtering share a compact control area. Existing explanatory and storage information receives note and warning treatments so readers can distinguish operating constraints from ordinary prose. Technical examples, route names, fragments, legacy redirects, and search behavior remain intact.
 
-Home offers New document and My documents. The format picker explains each editor. The Markdown demo is marked as temporary. Project setup lives in a collapsed developer section. Motion settings live in the footer.
+Home offers New document, Import a file and Open my documents. A working review sample and a three-step walkthrough show what the editor does. The FAQ explains file limits, local storage and recovery. The format picker explains each editor. The Markdown demo is marked as temporary. Project setup lives in a collapsed developer section. Motion settings live in the footer.
 
 ## Writing workspace
 

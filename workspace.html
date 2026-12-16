@@ -26,8 +26,9 @@
       <nav aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="workspace.html" aria-current="page" id="toggle-nav" aria-label="My documents" aria-controls="sidebar">My documents</a>
+        <a href="using-workspace.html">Guides</a>
         <a href="samples.html">Examples</a>
-        <a href="using-workspace.html">Help</a>
+        <a href="index.html#faq">FAQ</a>
       </nav>
       <button id="theme">Theme</button>
     </header>
@@ -383,6 +384,15 @@
         <button id="cancel-image">Cancel</button
         ><button id="insert-image">Insert image</button>
       </div>
+    </dialog>
+    <dialog id="import-dialog" aria-labelledby="import-title">
+      <h2 id="import-title">Import a file</h2>
+      <p>Choose a Markdown, text, HTML, XML or DITA file. SiloV saves a separate copy in this browser.</p>
+      <p>UTF-8 · Up to 2 MB and one million characters</p>
+      <form method="dialog" class="dialog-actions">
+        <button>Cancel</button>
+        <button type="button" id="choose-file" class="primary">Choose file…</button>
+      </form>
     </dialog>
     <input
       id="import-file"

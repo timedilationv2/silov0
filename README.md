@@ -34,7 +34,7 @@ cd silov0
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open `http://localhost:8000/`, then choose New document, My documents, Examples or Help. Use HTTP rather than `file://`. Keep credentials outside the served directory. Stop the server with Ctrl+C.
+Open `http://localhost:8000/`, then choose New document, Import a file or My documents. Guides, Examples and FAQ provide help. Use HTTP rather than `file://`. Keep credentials outside the served directory. Stop the server with Ctrl+C.
 
 ## Repository structure
 

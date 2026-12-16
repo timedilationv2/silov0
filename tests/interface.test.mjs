@@ -55,12 +55,12 @@ test("launcher consumes only known formats and preserves unrelated URL state", (
   assert.equal(requestedFormat({location: {href: "https://example.org/?new=unsupported"}}), null);
 });
 
-test("all site pages expose the same four destinations and valid topic anchors", () => {
+test("all site pages expose the same five destinations and valid topic anchors", () => {
   const destinations = [
     ["index.html", "Home"], ["workspace.html", "My documents"],
-    ["samples.html", "Examples"], ["using-workspace.html", "Help"],
+    ["using-workspace.html", "Guides"], ["samples.html", "Examples"], ["index.html#faq", "FAQ"],
   ];
-  for (const file of [...destinations.map(([url]) => url), "api.html",
+  for (const file of [...destinations.filter(([url]) => !url.includes("#")).map(([url]) => url), "api.html",
     "documentation.html", "learn.html", "running.html", "history.html"]) {
     const html = read(file);
     const nav = html.match(/<nav aria-label="Main navigation">([\s\S]*?)<\/nav>/)[1];

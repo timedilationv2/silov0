@@ -61,3 +61,26 @@ if (topicNavigation) {
   sizeNavigation();
   narrow.addEventListener("change", sizeNavigation);
 }
+
+// The FAQ shares the home page, including on direct visits and browser Back.
+const faq = document.getElementById("faq");
+if (faq) {
+  const mainNav = document.querySelector('[aria-label="Main navigation"]');
+  const homeLink = mainNav.querySelector('[href="index.html"]');
+  const faqLink = mainNav.querySelector('[href="index.html#faq"]');
+  const selectSection = () => {
+    const readingFAQ = location.hash === "#faq";
+    (readingFAQ ? homeLink : faqLink).removeAttribute("aria-current");
+    (readingFAQ ? faqLink : homeLink).setAttribute("aria-current", readingFAQ ? "location" : "page");
+  };
+  selectSection();
+  window.addEventListener("hashchange", selectSection);
+}
+
+// Wait for the live example and local typefaces before positioning a direct FAQ visit.
+if (faq && location.hash === "#faq") {
+  addEventListener("load", async () => {
+    await document.fonts.ready;
+    if (location.hash === "#faq") faq.scrollIntoView();
+  }, { once: true });
+}

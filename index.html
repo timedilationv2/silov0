@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="Overview — SiloV writing workspace and documentation."
+      content="Write technical guides in your browser, check their structure and export Markdown, HTML, XML or DITA files."
     />
-    <title>Home — SiloV</title>
+    <title>SiloV — Technical documentation editor</title>
     <link rel="icon" href="assets/silov.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
     <script src="scripts/site.js" defer></script>
+    <link rel="stylesheet" href="home.css" />
     <script type="module" src="scripts/trial.mjs"></script>
     <script type="module" src="scripts/motion.mjs"></script>
   </head>
@@ -21,46 +22,99 @@
       <nav aria-label="Main navigation">
         <a href="index.html" aria-current="page">Home</a>
         <a href="workspace.html">My documents</a>
+        <a href="using-workspace.html">Guides</a>
         <a href="samples.html">Examples</a>
-        <a href="using-workspace.html">Help</a>
+        <a href="index.html#faq">FAQ</a>
       </nav>
       <button id="theme" type="button" aria-label="Switch theme">Theme</button>
     </header>
-      <main id="main" class="content" tabindex="-1">
-        <section id="overview" class="intro">
-          <div>
-            <p class="eyebrow">Technical writing workspace</p>
-            <h1>Write the docs.<br><span>Check the details.</span></h1>
-            <p class="lead">Start a new document or open My documents to import a file and continue your work. Everything saves in this browser.</p>
-            <div class="actions">
-              <button class="primary launch-button" popovertarget="launch-picker"><span aria-hidden="true">+</span> New document</button>
-              <a class="button" href="workspace.html">My documents</a>
-            </div>
+    <main id="main" tabindex="-1">
+      <section id="overview" aria-labelledby="purpose">
+        <div class="home-intro">
+          <p class="eyebrow">Technical documentation editor</p>
+          <h1 id="purpose">Write and review technical guides.</h1>
+          <p class="lead">Turn notes into step-by-step instructions, API references and troubleshooting guides. SiloV checks your draft for issues like unfinished text and broken section links before you export it.</p>
+          <div class="actions">
+            <button class="primary launch-button" popovertarget="launch-picker"><span aria-hidden="true">+</span> New document</button>
+            <a class="button" href="workspace.html?import=1">Import a file</a>
           </div>
-          <div class="aqua" aria-hidden="true">
-            <i></i><i></i><i></i><i></i>
+          <p class="returning">Already started? <a href="workspace.html">Open my documents</a></p>
+        </div>
+        <section id="try-review" hidden aria-labelledby="demo-heading">
+          <div class="demo-heading">
+            <h2 id="demo-heading">Try a live review</h2>
+            <button id="trial-reset" type="button">Reset</button>
           </div>
-          <div class="stack" aria-hidden="true"></div>
-        </section>
-        <section id="try-review" hidden>
-          <p class="eyebrow">Interactive example</p>
-          <h2>Try Markdown review</h2>
-          <p>Select a finding to jump to the line, then edit the sample to fix it. This example resets on reload.</p>
-          <div class="review-grid">
-            <label>Markdown sample<textarea id="trial-source" maxlength="4000" spellcheck="false" rows="7"># Local preview
+          <label for="trial-source">Example draft · Markdown</label>
+          <textarea id="trial-source" maxlength="4000" spellcheck="false" rows="7"># Local preview
 
 ## Start the server
 
 TODO
 
-[Back to setup](#setup)</textarea></label>
-            <div>
-              <strong id="trial-status" role="status"></strong>
-              <ul id="trial-findings"></ul>
-              <button id="trial-reset" type="button">Reset example</button>
-            </div>
+[Back to setup](#setup)</textarea>
+          <div class="review-summary">
+            <strong id="trial-status" role="status"></strong>
+            <button id="trial-fix" type="button">Apply example fixes</button>
           </div>
+          <ul id="trial-findings"></ul>
+          <p class="demo-note">Select an issue to edit the line. This example resets on reload.</p>
         </section>
+      </section>
+
+      <section class="steps" id="how-it-works" aria-labelledby="start-heading">
+        <h2 id="start-heading">Your first document</h2>
+        <ol>
+          <li>
+            <h3>Start a draft</h3>
+            <p>Pick Visual HTML for a familiar formatting toolbar, or Markdown for a side-by-side preview. Paste your notes or start with a template.</p>
+            <a href="using-workspace.html#formats">Compare formats</a>
+          </li>
+          <li>
+            <h3>Check the structure</h3>
+            <p>In the document panel, select <strong>Validation findings</strong>. In Markdown, select a finding to see the line that needs attention.</p>
+            <a href="using-workspace.html#review">See what gets checked</a>
+          </li>
+          <li>
+            <h3>Save and share</h3>
+            <p>Your draft saves in this browser. Use <strong>Download</strong> to keep a file on your computer or send a copy to a colleague.</p>
+            <a href="using-workspace.html#backups">Export or back up</a>
+          </li>
+        </ol>
+      </section>
+
+      <section id="faq" aria-labelledby="faq-heading" tabindex="-1">
+        <div>
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <a href="using-workspace.html">Read the full guide</a>
+        </div>
+        <div class="answers">
+          <details>
+            <summary>What can I use SiloV for?</summary>
+            <p>Use SiloV to write a procedure, explain an API or document a fix. You can start from an example template, edit the content and download the result. <a href="samples.html">Read finished examples</a> to see the kinds of documents you can create.</p>
+          </details>
+          <details>
+            <summary>Which files can I import?</summary>
+            <p>Choose <a href="workspace.html?import=1">Import a file</a> for UTF-8 .md, .txt, .html, .xml or .dita files up to 2 MB and one million characters. Plain text opens as Markdown. For Word or PDF content, copy the text into a new document.</p>
+          </details>
+          <details>
+            <summary>Where are my documents saved?</summary>
+            <p>Open <a href="workspace.html">My documents</a> in the same browser profile on this site. No account is required. Drafts stay on this device. Clearing site data or closing a private session can erase them.</p>
+          </details>
+          <details>
+            <summary>Does SiloV verify technical accuracy?</summary>
+            <p>No. Its checks cover structure and formatting. For example, Markdown review can flag a link to a missing heading. You still need to verify facts, commands and steps against your sources.</p>
+          </details>
+          <details>
+            <summary>Can I recover an earlier draft?</summary>
+            <p>Open the document and choose <strong>More actions → Revision history</strong>. Select a previous save and choose <strong>Restore as copy</strong>. SiloV keeps up to 20 previous saves per document. Deleting a document removes its history.</p>
+          </details>
+          <details>
+            <summary>How do I move my work to another browser?</summary>
+            <p>In <strong>My documents</strong>, open <strong>Backup and restore</strong> and download a JSON backup. In the other browser, choose <strong>Restore backup</strong>. This creates copies of the latest saved documents. Revision history stays in the original browser.</p>
+          </details>
+        </div>
+      </section>
         <details class="project-details">
           <summary>For developers · Project structure and local setup</summary>
           <section>
@@ -186,23 +240,23 @@ python3 -m http.server 8000 --bind 127.0.0.1</code></pre>
           </p>
         </section>
         </details>
-      </main>
+    </main>
     <footer class="site-footer">
-            <label for="motion-setting">Motion effects
+      <label for="motion-setting">Motion effects
         <select id="motion-setting">
           <option value="system">System</option>
           <option value="on">On</option>
           <option value="off">Off</option>
         </select>
       </label>
-      <a href="documentation.html">All guides</a>
+      <a href="documentation.html">Developer resources</a>
       <a href="https://github.com/timedilationv2/silov0">Source on GitHub</a>
     </footer>
     <section id="launch-picker" popover aria-label="Choose a document format">
       <button class="close-picker" popovertarget="launch-picker" popovertargetaction="hide" aria-label="Close format picker">×</button>
-      <h2>Choose a format</h2>
-      <a href="workspace.html?new=markdown"><b aria-hidden="true">M↓</b><span>Markdown<small>Write with live preview</small></span></a>
-      <a href="workspace.html?new=visual"><b aria-hidden="true">Aa</b><span>Visual HTML<small>Format text with a toolbar</small></span></a>
+      <h2>Start a document</h2>
+      <a href="workspace.html?new=markdown"><b aria-hidden="true">M↓</b><span>Markdown<small>Write with side-by-side preview</small></span></a>
+      <a href="workspace.html?new=visual"><b aria-hidden="true">Aa</b><span>Visual HTML<small>Use a familiar toolbar</small></span></a>
       <a href="workspace.html?new=xml"><b aria-hidden="true">&lt;/&gt;</b><span>XML<small>Edit and validate source</small></span></a>
       <a href="workspace.html?new=dita"><b aria-hidden="true">¶</b><span>DITA topic<small>Write structured topics</small></span></a>
 
