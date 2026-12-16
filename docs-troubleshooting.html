@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Troubleshoot a draft — SiloV</title>
+<meta name="description" content="Start with the symptom you can see. If you have unsaved changes, preserve the text before reloading or switching tabs.">
+<link rel="icon" href="assets/silov.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="library.css">
+<script defer src="scripts/site.js"></script><script defer src="scripts/library.js"></script>
+</head><body class="library docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+      <a class="site-brand" href="index.html">SiloV</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="workspace.html">My documents</a>
+        <a href="docs.html" aria-current="page">Docs</a>
+        <a href="samples.html">Examples</a>
+        <a href="blog.html">Blog</a>
+        <a href="index.html#faq">FAQ</a>
+      </nav>
+      <button id="theme" type="button" aria-label="Switch theme">Theme</button>
+    </header>
+<div class="shelf">
+<aside><a class="shelf-title" href="docs.html">Documentation</a>
+<details open class="topics"><summary>Browse guides</summary>
+<nav aria-label="Documentation topics"><strong>Start here</strong>
+ <a href="docs-first-review.html">Run your first review</a><strong>Write and edit</strong>
+ <a href="docs-workspace.html">Write and reopen a guide</a>
+ <a href="docs-reader.html">Walk through a procedure</a><strong>Review</strong>
+ <a href="docs-scoring.html">Interpret a readiness report</a><strong>Manage documents</strong>
+ <a href="docs-recovery.html">Back up and recover documents</a>
+ <a href="docs-troubleshooting.html" aria-current="page">Troubleshoot a draft</a><strong>More</strong><a href="using-workspace.html">Workspace guide</a><a href="running.html">Local setup</a><a href="api.html">Local API</a><a href="documentation.html">Developer resources</a></nav></details></aside>
+<main id="main" tabindex="-1">
+<div class="kicker"><a href="docs.html">Documentation</a> / Troubleshooting · 06</div>
+<h1>Troubleshoot a draft</h1>
+<details class="mobile-toc"><summary>On this page</summary><a href="#a-document-appears-to-be-missing">A document appears to be missing</a><a href="#a-save-fails">A save fails</a><a href="#the-reader-walkthrough-is-empty">The reader walkthrough is empty</a><a href="#import-rejects-a-json-file">Import rejects a JSON file</a><a href="#a-link-fails-in-preview">A link fails in preview</a></details>
+<article><p>Start with the symptom you can see. If you have unsaved changes, preserve the text before reloading or switching tabs.</p>
+<h2 id="a-document-appears-to-be-missing"><a href="#a-document-appears-to-be-missing">A document appears to be missing</a></h2>
+<ol>
+<li>Clear <strong>Search titles</strong> and select <strong>All collections</strong>.</li>
+<li>Check that you&#39;re using the same browser profile and site address. A local preview and the public site have separate libraries.</li>
+<li>Check whether the draft was only in the homepage analyzer. Home doesn&#39;t save drafts in the workspace.</li>
+<li>If site data was cleared, look for a <a href="docs-recovery.html">JSON backup</a>. Revision history lives in the same browser storage as the document.</li>
+</ol>
+<h2 id="a-save-fails"><a href="#a-save-fails">A save fails</a></h2>
+<p>Use <strong>Download current document</strong> in the recovery message before closing the tab. If another tab changed the document, keep your version as a separate copy and compare both versions. If browser storage is unavailable, check the site&#39;s storage permissions and available space before retrying.</p>
+<h2 id="the-reader-walkthrough-is-empty"><a href="#the-reader-walkthrough-is-empty">The reader walkthrough is empty</a></h2>
+<p>Use numbered Markdown steps at the start of separate lines. A bullet list, a paragraph or an example inside a fenced code block won&#39;t produce the same walkthrough. Try the <a href="docs-reader.html">audience exercise</a> to isolate the formatting issue.</p>
+<h2 id="import-rejects-a-json-file"><a href="#import-rejects-a-json-file">Import rejects a JSON file</a></h2>
+<p>Check which control produced the file. A report from Home cannot rebuild a library. For a workspace backup, use <strong>Restore backup</strong> instead of <strong>Import document</strong>. Backups are limited to 10 MB and the library holds up to 500 documents.</p>
+<h2 id="a-link-fails-in-preview"><a href="#a-link-fails-in-preview">A link fails in preview</a></h2>
+<p>Check the heading text and the fragment after the number sign. For a heading named “Start the server”, try <code>[Start](#start-the-server)</code>. Use <strong>Preview</strong> to follow the link and confirm that it lands at the intended section.</p>
+</article>
+<a class="source" hidden download="troubleshooting.md">Download Markdown ↓</a>
+<script type="application/json" id="markdown">"# Troubleshoot a draft\n\nStart with the symptom you can see. If you have unsaved changes, preserve the text before reloading or switching tabs.\n\n## A document appears to be missing\n\n1. Clear **Search titles** and select **All collections**.\n2. Check that you're using the same browser profile and site address. A local preview and the public site have separate libraries.\n3. Check whether the draft was only in the homepage analyzer. Home doesn't save drafts in the workspace.\n4. If site data was cleared, look for a [JSON backup](recovery.md). Revision history lives in the same browser storage as the document.\n\n## A save fails\n\nUse **Download current document** in the recovery message before closing the tab. If another tab changed the document, keep your version as a separate copy and compare both versions. If browser storage is unavailable, check the site's storage permissions and available space before retrying.\n\n## The reader walkthrough is empty\n\nUse numbered Markdown steps at the start of separate lines. A bullet list, a paragraph or an example inside a fenced code block won't produce the same walkthrough. Try the [audience exercise](reader.md) to isolate the formatting issue.\n\n## Import rejects a JSON file\n\nCheck which control produced the file. A report from Home cannot rebuild a library. For a workspace backup, use **Restore backup** instead of **Import document**. Backups are limited to 10 MB and the library holds up to 500 documents.\n\n## A link fails in preview\n\nCheck the heading text and the fragment after the number sign. For a heading named “Start the server”, try `[Start](#start-the-server)`. Use **Preview** to follow the link and confirm that it lands at the intended section.\n"</script>
+<nav class="pager" aria-label="Reading order"><a href="docs-recovery.html"><small>← Previous</small>Back up and recover documents</a>
+<a href="blog.html"><small>Next →</small>Building SiloV</a></nav>
+</main>
+<nav class="rail" aria-label="On this page"><strong>On this page</strong><a href="#a-document-appears-to-be-missing">A document appears to be missing</a><a href="#a-save-fails">A save fails</a><a href="#the-reader-walkthrough-is-empty">The reader walkthrough is empty</a><a href="#import-rejects-a-json-file">Import rejects a JSON file</a><a href="#a-link-fails-in-preview">A link fails in preview</a></nav>
+</div></body></html>

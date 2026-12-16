@@ -23,8 +23,8 @@ with sync_playwright() as p:
         response = page.goto(urljoin(base, filename))
         assert response.status == 200, filename
         nav = page.get_by_role('navigation', name='Main navigation')
-        assert nav.locator('a').all_text_contents() == ['Home', 'My documents', 'Guides', 'Examples', 'FAQ']
-        assert nav.locator('a').evaluate_all('(nodes) => nodes.map(n => n.getAttribute("href"))') == ['index.html', 'workspace.html', 'using-workspace.html', 'samples.html', 'index.html#faq']
+        assert nav.locator('a').all_text_contents() == ['Home', 'My documents', 'Docs', 'Examples', 'Blog', 'FAQ']
+        assert nav.locator('a').evaluate_all('(nodes) => nodes.map(n => n.getAttribute("href"))') == ['index.html', 'workspace.html', 'docs.html', 'samples.html', 'blog.html', 'index.html#faq']
         for width in [320, 390, 768, 1440]:
             page.set_viewport_size({'width': width, 'height': 1000})
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (filename, width)

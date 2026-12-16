@@ -965,3 +965,14 @@ button.primary, a.button.primary {
 @media (max-width: 760px) {
   .docs-sidebar { position: static; height: auto; }
 }
+
+/* Keep the six primary destinations reachable on small screens. */
+@media (max-width: 960px) {
+  body .site-header, body.workspace-app .site-header {flex-wrap:wrap;gap:6px;padding:10px 4% 6px}
+  body .site-header nav, body.workspace-app .site-header nav {order:3;flex-basis:100%;justify-content:space-between;gap:4px}
+  body .site-header nav a, body.workspace-app .site-header nav a {font-size:clamp(.75rem,3vw,.91rem)}
+  .site-header #theme {margin-left:auto}
+}
+@media(max-width:360px){
+  body .site-header nav,body.workspace-app .site-header nav {display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+}

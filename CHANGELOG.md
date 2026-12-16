@@ -41,3 +41,7 @@
 ## Unreleased · Markdown readiness
 
 Added interactive local assessments, audience walkthroughs, profile overrides, comparison points, JSON export, saved homepage standards, collection summaries and Markdown history comparisons. IndexedDB and native file formats remain unchanged.
+
+## Unreleased · Documentation and blog
+
+Added searchable Docs and Blog sections with linked Markdown sources, article outlines, previous and next links, and original Markdown downloads. Preserved the existing guides and developer routes.

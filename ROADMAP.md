@@ -31,3 +31,7 @@ Implemented local Markdown analysis, issue navigation, score and coverage, reade
 Next, make results more dependable with source spans for nested Markdown, labeled examples of misleading steps, per-step knowledge tracking and richer profile expectations. Add explicit request and response schema comparison and versioned project dictionaries. Move collection analysis off the UI thread. Current checks are English heuristics, collection terminology covers one phrase pair, and execution is untested.
 
 Later opportunities include local OpenAPI parsing, a CI adapter, optional consent-based provider calls, authenticated GitHub reviews and shared projects. Isolate any future execution runner from pasted documents.
+
+## Documentation and journal
+
+Six user guides and three project essays now share Markdown publishing, stable links, full-text search and reading order. Next, document an observed usability session with consent and compare it with the reader walkthrough.

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Building SiloV — SiloV</title>
+<meta name="description" content="My notes on technical writing, the code behind the editor and what I want to try next.">
+<link rel="icon" href="assets/silov.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="library.css">
+<script defer src="scripts/site.js"></script><script defer src="scripts/library.js"></script>
+</head><body class="library blog">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+      <a class="site-brand" href="index.html">SiloV</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="workspace.html">My documents</a>
+        <a href="docs.html">Docs</a>
+        <a href="samples.html">Examples</a>
+        <a href="blog.html" aria-current="page">Blog</a>
+        <a href="index.html#faq">FAQ</a>
+      </nav>
+      <button id="theme" type="button" aria-label="Switch theme">Theme</button>
+    </header>
+<div class="shelf">
+<aside><a class="shelf-title" href="blog.html">Blog</a>
+<details open class="topics"><summary>Browse posts</summary>
+<nav aria-label="Blog topics"><strong>Origins</strong>
+ <a href="blog-why.html">Why I made SiloV</a><strong>Under the hood</strong>
+ <a href="blog-score.html">What does 100% actually mean?</a><strong>Looking ahead</strong>
+ <a href="blog-journey.html">Where I want to take this</a><strong>More</strong><a href="docs.html">Read the documentation →</a></nav></details></aside>
+<main id="main" tabindex="-1">
+<div class="kicker">Project journal</div>
+<h1>Building SiloV</h1>
+<p class="intro">My notes on technical writing, the code behind the editor and what I want to try next.</p>
+<div class="search" hidden><label for="query">Search the blog</label><input type="search" id="query" placeholder="Try “portfolio”" autocomplete="off"><p role="status"></p></div>
+<div class="entries"><a class="entry" href="blog-why.html"><span>01</span><div><small>Personal essay · 16 December 2026</small><h2>Why I made SiloV</h2><p>I wanted a technical writing portfolio. Somewhere along the way, I got more interested in what happens to a sentence after I write it.</p></div><span aria-hidden="true">↗</span></a><a class="entry" href="blog-score.html"><span>02</span><div><small>Experiment · 16 December 2026</small><h2>What does 100% actually mean?</h2><p>I can break a guide in a way that leaves its score untouched. That's a useful thing to know about a tool I'm building.</p></div><span aria-hidden="true">↗</span></a><a class="entry" href="blog-journey.html"><span>03</span><div><small>Notebook · 16 December 2026</small><h2>Where I want to take this</h2><p>I want to keep a record of the decisions that get lost between a rough draft and a polished portfolio page.</p></div><span aria-hidden="true">↗</span></a></div>
+<script type="application/json" id="corpus">["# Why I made SiloV\n\nI wanted a technical writing portfolio. Somewhere along the way, I got more interested in what happens to a sentence after I write it.\n\nTake this one.\n\n> Enter your API key.\n\nIt's short. It starts with a verb. I can picture it in a perfectly respectable installation guide. And if I'm sitting there with a new account and an empty text field, my first question is still, *Where do I get one?*\n\nThat's the part of technical writing I want to get better at. It's easy to forget what you had to learn once you know how something works.\n\n## What this is for right now\n\nSiloV is a portfolio entry. I want someone looking at my work to be able to read a procedure, try it, and make up their own mind about the writing.\n\nIt's also my way of poking around behind the interface. When I click **Save**, where does the draft go? When a tool puts a percentage next to my work, what did it count? If I change a single sentence, can I explain why the result changed?\n\nBuilding a small version of the thing gives me a reason to chase those questions all the way down.\n\n## A question I want to keep asking\n\nIf I could sit next to someone using one of my guides, where would I be tempted to lean over and say, “Oh, before you do that…”?\n\nThat's usually the sentence I need to go back and write.\n\nYou can [try the review exercise](../manual/first-review.md) and decide which sentence you'd change first.\n\n_Written 16 December 2026_\n","# What does 100% actually mean?\n\nI can break a guide in a way that leaves its score untouched. That's a useful thing to know about a tool I'm building.\n\n## Try changing one word\n\nPaste this into the analyzer with the default settings.\n\n```markdown\n# Read the indicator\n\nA green light means the connection is ready.\n```\n\nNow replace **green** with **red**. Imagine the device has a single status light and only one color means ready. Which draft should ship?\n\nSiloV has the same amount of evidence for both. It can see a heading and a sentence. It has no device, no manual from the manufacturer and no observation of the light.\n\n## Behind the number\n\nThe calculation counts rule types. If ten checks apply and one fails, the result is 90%. Break a second link in the same document and the number can stay put. The list of broken links gets longer, but the same rule failed twice.\n\nThat distinction matters to me as a writer. Fixing one of those links is still useful work, even if the number doesn't move.\n\n## What I'd put in a review note\n\n> Confirm the ready state on the device. Record the model, the software version and the observed color before approving this sentence.\n\nI'd like to make that kind of evidence easier to keep alongside the draft. For now, I would keep the observation in my review notes and let the [scoring reference](../manual/scoring.md) explain the much narrower question SiloV can answer.\n\n_Written 16 December 2026_\n","# Where I want to take this\n\nI want to keep a record of the decisions that get lost between a rough draft and a polished portfolio page.\n\nA finished guide makes the order of operations look obvious. The interesting part is often the hour spent figuring out whether step three belongs before step one.\n\n## How I'll document the work\n\nFor each experiment, I want to keep four things together.\n\n1. **The original line.** What did I think was clear?\n2. **The question.** What would a reader need to know to act on it?\n3. **The change.** What did I move, cut or add?\n4. **The evidence.** What did I actually test, and what's still a guess?\n\nIf a change makes the guide worse, that belongs here too.\n\n## The experiment I'd start with\n\nI'd give someone a short setup guide and a fresh account. I'd ask them to stop at the first instruction they couldn't follow without help. Before that session, I'd save SiloV's prediction about where they'd get stuck.\n\nThen I'd compare the two. The most useful result might be a sentence SiloV waved through and the reader couldn't get past.\n\n## Where that might lead\n\nI'd love to see a trail from an instruction to the reason it's there. A test result, a source document, a question someone asked while trying to finish a task. When the software changes, that trail could tell me which paragraphs to revisit.\n\nThat's a direction to explore. Right now, the [reader walkthrough](../manual/reader.md) is a small, inspectable first step.\n\n_Written 16 December 2026_\n"]</script>
+</main>
+<nav class="rail" aria-label="Start here"><strong>Start here</strong><a href="blog-why.html">Why I made SiloV →</a><strong>Explore</strong><a href="docs.html">Documentation</a><a href="samples.html">Writing examples</a></nav>
+</div></body></html>

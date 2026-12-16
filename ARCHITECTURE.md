@@ -17,3 +17,9 @@ Home and the workspace use scripts/workspace/readiness.mjs. It combines Marked s
 scripts/trial.mjs renders text through DOM nodes, selects source lines and exports JSON via a local Blob. Only explicitly saved homepage rules enter localStorage. No new database version, server or runtime dependency is required. Rules run synchronously, so large collections should move to a worker before expanding the analysis.
 
 New document on Home opens a native format picker. My documents opens the library and editor. Guides and Examples use page-specific topic lists. The import URL opens the local file chooser dialog and clears the launch parameter. A file selection runs through the existing import path. The workspace accepts a validated new format parameter, clears it from the URL and opens the normal template picker. This action never commits a document without confirmation.
+
+## Publishing the manual and blog
+
+Edit Markdown in [docs/manual](docs/manual/README.md) or [docs/blog](docs/blog/README.md). Start with a single H1, a blank line and a one-paragraph introduction. Use H2 headings for the page outline. Link to sibling Markdown files using relative paths. Keep filenames stable for incoming links.
+
+Register new articles in scripts/build-docs.mjs. Run `npm run docs` and `npm test` at the repository root. Commit the generated root HTML and both Markdown indexes with the sources. GitHub Pages serves static HTML without a Node build. The browser filters the local index, marks the visible heading and offers the original Markdown as a download. The generator uses trusted, reviewed repository content only. Never pass imported workspace drafts through it.

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interpret a readiness report — SiloV</title>
+<meta name="description" content="The percentage tells you how many applicable rule types passed. Review the evidence for each finding before deciding whether to publish.">
+<link rel="icon" href="assets/silov.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="library.css">
+<script defer src="scripts/site.js"></script><script defer src="scripts/library.js"></script>
+</head><body class="library docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+      <a class="site-brand" href="index.html">SiloV</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="workspace.html">My documents</a>
+        <a href="docs.html" aria-current="page">Docs</a>
+        <a href="samples.html">Examples</a>
+        <a href="blog.html">Blog</a>
+        <a href="index.html#faq">FAQ</a>
+      </nav>
+      <button id="theme" type="button" aria-label="Switch theme">Theme</button>
+    </header>
+<div class="shelf">
+<aside><a class="shelf-title" href="docs.html">Documentation</a>
+<details open class="topics"><summary>Browse guides</summary>
+<nav aria-label="Documentation topics"><strong>Start here</strong>
+ <a href="docs-first-review.html">Run your first review</a><strong>Write and edit</strong>
+ <a href="docs-workspace.html">Write and reopen a guide</a>
+ <a href="docs-reader.html">Walk through a procedure</a><strong>Review</strong>
+ <a href="docs-scoring.html" aria-current="page">Interpret a readiness report</a><strong>Manage documents</strong>
+ <a href="docs-recovery.html">Back up and recover documents</a>
+ <a href="docs-troubleshooting.html">Troubleshoot a draft</a><strong>More</strong><a href="using-workspace.html">Workspace guide</a><a href="running.html">Local setup</a><a href="api.html">Local API</a><a href="documentation.html">Developer resources</a></nav></details></aside>
+<main id="main" tabindex="-1">
+<div class="kicker"><a href="docs.html">Documentation</a> / Reference · 04</div>
+<h1>Interpret a readiness report</h1>
+<details class="mobile-toc"><summary>On this page</summary><a href="#read-the-score">Read the score</a><a href="#understand-the-checks">Understand the checks</a><a href="#configure-a-review">Configure a review</a><a href="#share-the-findings">Share the findings</a></details>
+<article><p>The percentage tells you how many applicable rule types passed. Review the evidence for each finding before deciding whether to publish.</p>
+<h2 id="read-the-score"><a href="#read-the-score">Read the score</a></h2>
+<p>Divide the number of passing rule types by the number assessed, multiply by 100 and round to the nearest whole number. Each rule counts once. Two broken links can produce two findings and one failed rule.</p>
+<p>For example, nine passing rules out of ten give 90%. A broken link to a required download can still prevent someone from finishing the task.</p>
+<p><strong>Coverage</strong> counts assessed areas out of six. Untested areas contribute nothing to the calculation. A blank draft is unscored. When comparing revisions, check whether the applicable rules changed.</p>
+<h2 id="understand-the-checks"><a href="#understand-the-checks">Understand the checks</a></h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Example evidence</th>
+<th>What to verify yourself</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Structure</td>
+<td>A link points to an absent heading</td>
+<td>The intended destination</td>
+</tr>
+<tr>
+<td>Readability</td>
+<td>An instruction says “click here”</td>
+<td>The actual control label</td>
+</tr>
+<tr>
+<td>Terminology</td>
+<td>An acronym appears without expansion</td>
+<td>What the audience already knows</td>
+</tr>
+<tr>
+<td>Procedure</td>
+<td>A step requires an API key</td>
+<td>Who issues it and when</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>A deletion has no nearby warning</td>
+<td>Whether recovery is possible</td>
+</tr>
+<tr>
+<td>Technical</td>
+<td>A shell variable lacks an earlier assignment</td>
+<td>How the environment supplies it</td>
+</tr>
+</tbody></table></div>
+<p>Parser errors describe a problem detected in the document. Heuristic prompts flag patterns worth reading. A missing recovery cue might be intentional for a read-only procedure. Technical execution remains untested even if all six areas were assessed.</p>
+<h2 id="configure-a-review"><a href="#configure-a-review">Configure a review</a></h2>
+<p>On Home, expand <strong>Standards &amp; scoring</strong>. Override automatic classification if the selected document type doesn&#39;t fit. Set a sentence limit and enter preferred terms, one pair per line.</p>
+<pre><code class="language-text">log in=sign in
+whitelist=allowlist
+</code></pre>
+<p>Choose <strong>Save standards on this device</strong> to reuse those settings on Home. The workspace uses its default rules. Set the standards and audience before saving a comparison point. Changing either clears the comparison.</p>
+<h2 id="share-the-findings"><a href="#share-the-findings">Share the findings</a></h2>
+<p>Select <strong>Export JSON</strong>. Inspect the file for source excerpts, audience notes and sensitive terms before sharing it. Use a <a href="docs-recovery.html">workspace backup</a> to preserve editable documents.</p>
+</article>
+<a class="source" hidden download="scoring.md">Download Markdown ↓</a>
+<script type="application/json" id="markdown">"# Interpret a readiness report\n\nThe percentage tells you how many applicable rule types passed. Review the evidence for each finding before deciding whether to publish.\n\n## Read the score\n\nDivide the number of passing rule types by the number assessed, multiply by 100 and round to the nearest whole number. Each rule counts once. Two broken links can produce two findings and one failed rule.\n\nFor example, nine passing rules out of ten give 90%. A broken link to a required download can still prevent someone from finishing the task.\n\n**Coverage** counts assessed areas out of six. Untested areas contribute nothing to the calculation. A blank draft is unscored. When comparing revisions, check whether the applicable rules changed.\n\n## Understand the checks\n\n| Area | Example evidence | What to verify yourself |\n| --- | --- | --- |\n| Structure | A link points to an absent heading | The intended destination |\n| Readability | An instruction says “click here” | The actual control label |\n| Terminology | An acronym appears without expansion | What the audience already knows |\n| Procedure | A step requires an API key | Who issues it and when |\n| Recovery | A deletion has no nearby warning | Whether recovery is possible |\n| Technical | A shell variable lacks an earlier assignment | How the environment supplies it |\n\nParser errors describe a problem detected in the document. Heuristic prompts flag patterns worth reading. A missing recovery cue might be intentional for a read-only procedure. Technical execution remains untested even if all six areas were assessed.\n\n## Configure a review\n\nOn Home, expand **Standards & scoring**. Override automatic classification if the selected document type doesn't fit. Set a sentence limit and enter preferred terms, one pair per line.\n\n```text\nlog in=sign in\nwhitelist=allowlist\n```\n\nChoose **Save standards on this device** to reuse those settings on Home. The workspace uses its default rules. Set the standards and audience before saving a comparison point. Changing either clears the comparison.\n\n## Share the findings\n\nSelect **Export JSON**. Inspect the file for source excerpts, audience notes and sensitive terms before sharing it. Use a [workspace backup](recovery.md) to preserve editable documents.\n"</script>
+<nav class="pager" aria-label="Reading order"><a href="docs-reader.html"><small>← Previous</small>Walk through a procedure</a>
+<a href="docs-recovery.html"><small>Next →</small>Back up and recover documents</a></nav>
+</main>
+<nav class="rail" aria-label="On this page"><strong>On this page</strong><a href="#read-the-score">Read the score</a><a href="#understand-the-checks">Understand the checks</a><a href="#configure-a-review">Configure a review</a><a href="#share-the-findings">Share the findings</a></nav>
+</div></body></html>

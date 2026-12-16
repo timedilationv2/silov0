@@ -4,7 +4,9 @@ SiloV combines a browser-based technical-documentation editor, a searchable coll
 
 - [Overview](https://timedilationv2.github.io/silov0/)
 - [Workspace](https://timedilationv2.github.io/silov0/workspace.html)
-- [Documentation](https://timedilationv2.github.io/silov0/documentation.html)
+- [User manual](docs/manual/README.md) · [Docs website](docs.html)
+- [Building SiloV — project blog](docs/blog/README.md) · [Blog website](blog.html)
+- [Developer resources](documentation.html)
 
 The links describe the intended published routes. Source changes appear on the live site only after a successful Pages deployment.
 
@@ -34,7 +36,7 @@ cd silov0
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open `http://localhost:8000/`, then choose New document, Import a file or My documents. Guides, Examples and FAQ provide help. Use HTTP rather than `file://`. Keep credentials outside the served directory. Stop the server with Ctrl+C.
+Open `http://localhost:8000/`, then choose New document, Import a file or My documents. Docs, Examples and FAQ provide help. Use HTTP rather than `file://`. Keep credentials outside the served directory. Stop the server with Ctrl+C.
 
 ## Repository structure
 

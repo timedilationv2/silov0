@@ -42,3 +42,6 @@
 - [ ] Run complete browser file import/download and revision dialog regression tests.
 - [ ] Test nested locations, screen readers, large collections and real-world procedure accuracy.
 - [ ] Share named standards across projects and validate request/response pairs.
+
+- [x] Add Markdown manual and blog indexes, navigation and source parity tests.
+- [ ] Review first-person drafts with the author before publication.

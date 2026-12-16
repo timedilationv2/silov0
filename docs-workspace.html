@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Write and reopen a guide — SiloV</title>
+<meta name="description" content="Use the workspace when you need to keep editing after the browser tab closes. Home is a temporary review area.">
+<link rel="icon" href="assets/silov.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="library.css">
+<script defer src="scripts/site.js"></script><script defer src="scripts/library.js"></script>
+</head><body class="library docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+      <a class="site-brand" href="index.html">SiloV</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="workspace.html">My documents</a>
+        <a href="docs.html" aria-current="page">Docs</a>
+        <a href="samples.html">Examples</a>
+        <a href="blog.html">Blog</a>
+        <a href="index.html#faq">FAQ</a>
+      </nav>
+      <button id="theme" type="button" aria-label="Switch theme">Theme</button>
+    </header>
+<div class="shelf">
+<aside><a class="shelf-title" href="docs.html">Documentation</a>
+<details open class="topics"><summary>Browse guides</summary>
+<nav aria-label="Documentation topics"><strong>Start here</strong>
+ <a href="docs-first-review.html">Run your first review</a><strong>Write and edit</strong>
+ <a href="docs-workspace.html" aria-current="page">Write and reopen a guide</a>
+ <a href="docs-reader.html">Walk through a procedure</a><strong>Review</strong>
+ <a href="docs-scoring.html">Interpret a readiness report</a><strong>Manage documents</strong>
+ <a href="docs-recovery.html">Back up and recover documents</a>
+ <a href="docs-troubleshooting.html">Troubleshoot a draft</a><strong>More</strong><a href="using-workspace.html">Workspace guide</a><a href="running.html">Local setup</a><a href="api.html">Local API</a><a href="documentation.html">Developer resources</a></nav></details></aside>
+<main id="main" tabindex="-1">
+<div class="kicker"><a href="docs.html">Documentation</a> / How-to · 02</div>
+<h1>Write and reopen a guide</h1>
+<details class="mobile-toc"><summary>On this page</summary><a href="#choose-a-format">Choose a format</a><a href="#start-a-markdown-document">Start a Markdown document</a><a href="#import-an-existing-file">Import an existing file</a><a href="#review-a-collection">Review a collection</a></details>
+<article><p>Use the workspace when you need to keep editing after the browser tab closes. Home is a temporary review area.</p>
+<h2 id="choose-a-format"><a href="#choose-a-format">Choose a format</a></h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table>
+<thead>
+<tr>
+<th>Choose</th>
+<th>When you need</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Markdown</td>
+<td>Source, live preview and readiness checks</td>
+<td>.md</td>
+</tr>
+<tr>
+<td>Visual HTML</td>
+<td>A formatting toolbar and editable tables</td>
+<td>.html</td>
+</tr>
+<tr>
+<td>XML</td>
+<td>Well-formedness checks or the bundled release schema</td>
+<td>.xml</td>
+</tr>
+<tr>
+<td>DITA</td>
+<td>A supported topic structure and element suggestions</td>
+<td>.dita</td>
+</tr>
+</tbody></table></div>
+<p>Choose the format before writing. Downloading reading HTML creates a copy for readers. It doesn&#39;t convert your Markdown editor into a visual editor.</p>
+<h2 id="start-a-markdown-document"><a href="#start-a-markdown-document">Start a Markdown document</a></h2>
+<ol>
+<li>Open <a href="workspace.html">My documents</a> and choose <strong>New document</strong>.</li>
+<li>Select <strong>Markdown</strong> and choose a blank document or a template.</li>
+<li>Create the document. Replace the document name with a title you can find later.</li>
+<li>Select <strong>Split</strong>. Paste your text into the source pane and inspect the rendered headings.</li>
+<li>Open <strong>Document panel</strong> and select <strong>Validation findings</strong>. Select a finding to return to its source line.</li>
+</ol>
+<p>Wait for <strong>Saved locally</strong>. Reload the same workspace in the same browser profile and use <strong>Search titles</strong> to reopen your guide. The search looks at document names, so changing a heading alone won&#39;t rename the document.</p>
+<h2 id="import-an-existing-file"><a href="#import-an-existing-file">Import an existing file</a></h2>
+<p>Choose <strong>Import document</strong> and select a UTF-8 file. The workspace treats .txt as Markdown. Each import is limited to 2 MB and 1,000,000 characters. HTML imports may lose unsupported formatting. Use <strong>More actions → Download original imported HTML</strong> to retrieve the original.</p>
+<h2 id="review-a-collection"><a href="#review-a-collection">Review a collection</a></h2>
+<p>Assign a collection under <strong>More actions</strong>. Filter the library by that collection and expand <strong>Collection health</strong>. Review the per-document results and the check for mixed use of “log in” and “sign in”. Other formats are excluded from this summary.</p>
+</article>
+<a class="source" hidden download="workspace.md">Download Markdown ↓</a>
+<script type="application/json" id="markdown">"# Write and reopen a guide\n\nUse the workspace when you need to keep editing after the browser tab closes. Home is a temporary review area.\n\n## Choose a format\n\n| Choose | When you need | File |\n| --- | --- | --- |\n| Markdown | Source, live preview and readiness checks | .md |\n| Visual HTML | A formatting toolbar and editable tables | .html |\n| XML | Well-formedness checks or the bundled release schema | .xml |\n| DITA | A supported topic structure and element suggestions | .dita |\n\nChoose the format before writing. Downloading reading HTML creates a copy for readers. It doesn't convert your Markdown editor into a visual editor.\n\n## Start a Markdown document\n\n1. Open [My documents](../../workspace.html) and choose **New document**.\n2. Select **Markdown** and choose a blank document or a template.\n3. Create the document. Replace the document name with a title you can find later.\n4. Select **Split**. Paste your text into the source pane and inspect the rendered headings.\n5. Open **Document panel** and select **Validation findings**. Select a finding to return to its source line.\n\nWait for **Saved locally**. Reload the same workspace in the same browser profile and use **Search titles** to reopen your guide. The search looks at document names, so changing a heading alone won't rename the document.\n\n## Import an existing file\n\nChoose **Import document** and select a UTF-8 file. The workspace treats .txt as Markdown. Each import is limited to 2 MB and 1,000,000 characters. HTML imports may lose unsupported formatting. Use **More actions → Download original imported HTML** to retrieve the original.\n\n## Review a collection\n\nAssign a collection under **More actions**. Filter the library by that collection and expand **Collection health**. Review the per-document results and the check for mixed use of “log in” and “sign in”. Other formats are excluded from this summary.\n"</script>
+<nav class="pager" aria-label="Reading order"><a href="docs-first-review.html"><small>← Previous</small>Run your first review</a>
+<a href="docs-reader.html"><small>Next →</small>Walk through a procedure</a></nav>
+</main>
+<nav class="rail" aria-label="On this page"><strong>On this page</strong><a href="#choose-a-format">Choose a format</a><a href="#start-a-markdown-document">Start a Markdown document</a><a href="#import-an-existing-file">Import an existing file</a><a href="#review-a-collection">Review a collection</a></nav>
+</div></body></html>

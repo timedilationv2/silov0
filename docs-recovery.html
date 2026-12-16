@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Back up and recover documents — SiloV</title>
+<meta name="description" content="Keep an independent backup before changing browsers, clearing site data or deleting a document. The workspace stores its library in this browser profile on this site.">
+<link rel="icon" href="assets/silov.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="library.css">
+<script defer src="scripts/site.js"></script><script defer src="scripts/library.js"></script>
+</head><body class="library docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+      <a class="site-brand" href="index.html">SiloV</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="workspace.html">My documents</a>
+        <a href="docs.html" aria-current="page">Docs</a>
+        <a href="samples.html">Examples</a>
+        <a href="blog.html">Blog</a>
+        <a href="index.html#faq">FAQ</a>
+      </nav>
+      <button id="theme" type="button" aria-label="Switch theme">Theme</button>
+    </header>
+<div class="shelf">
+<aside><a class="shelf-title" href="docs.html">Documentation</a>
+<details open class="topics"><summary>Browse guides</summary>
+<nav aria-label="Documentation topics"><strong>Start here</strong>
+ <a href="docs-first-review.html">Run your first review</a><strong>Write and edit</strong>
+ <a href="docs-workspace.html">Write and reopen a guide</a>
+ <a href="docs-reader.html">Walk through a procedure</a><strong>Review</strong>
+ <a href="docs-scoring.html">Interpret a readiness report</a><strong>Manage documents</strong>
+ <a href="docs-recovery.html" aria-current="page">Back up and recover documents</a>
+ <a href="docs-troubleshooting.html">Troubleshoot a draft</a><strong>More</strong><a href="using-workspace.html">Workspace guide</a><a href="running.html">Local setup</a><a href="api.html">Local API</a><a href="documentation.html">Developer resources</a></nav></details></aside>
+<main id="main" tabindex="-1">
+<div class="kicker"><a href="docs.html">Documentation</a> / How-to · 05</div>
+<h1>Back up and recover documents</h1>
+<details class="mobile-toc"><summary>On this page</summary><a href="#choose-the-right-download">Choose the right download</a><a href="#recover-an-earlier-revision">Recover an earlier revision</a><a href="#move-to-another-browser">Move to another browser</a></details>
+<article><p>Keep an independent backup before changing browsers, clearing site data or deleting a document. The workspace stores its library in this browser profile on this site.</p>
+<h2 id="choose-the-right-download"><a href="#choose-the-right-download">Choose the right download</a></h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table>
+<thead>
+<tr>
+<th>To keep</th>
+<th>Choose</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>One editable document</td>
+<td>Download in the editor toolbar</td>
+<td>A file in its current format</td>
+</tr>
+<tr>
+<td>A readable Markdown copy</td>
+<td>More actions → Download reading HTML</td>
+<td>An HTML snapshot</td>
+</tr>
+<tr>
+<td>The current library</td>
+<td>Backup and restore → Download JSON backup</td>
+<td>Current documents without earlier revisions</td>
+</tr>
+<tr>
+<td>A review</td>
+<td>Export JSON on Home</td>
+<td>Findings and excerpts, unsuitable for restoration</td>
+</tr>
+</tbody></table></div>
+<h2 id="recover-an-earlier-revision"><a href="#recover-an-earlier-revision">Recover an earlier revision</a></h2>
+<ol>
+<li>Open the document in <a href="workspace.html">My documents</a>.</li>
+<li>Select <strong>More actions → Revision history</strong>.</li>
+<li>Choose a save and inspect its contents. For Markdown, compare the selected and current rule results.</li>
+<li>Select <strong>Restore as copy</strong> and verify the recovered text before editing.</li>
+</ol>
+<p>The original stays in the library. The workspace retains up to 20 previous saves per document. Autosaves can use several slots during one editing session. Deleting a document also removes its history.</p>
+<h2 id="move-to-another-browser"><a href="#move-to-another-browser">Move to another browser</a></h2>
+<ol>
+<li>Download a JSON backup in the original browser.</li>
+<li>In the destination browser, open <strong>My documents → Backup and restore → Restore backup</strong>.</li>
+<li>Select the backup and review the confirmation before proceeding.</li>
+<li>Open the restored copies and check their contents before clearing the original library.</li>
+</ol>
+<p>A restore creates copies. Repeating it can create duplicates. Keep the backup somewhere private because it contains your writing.</p>
+</article>
+<a class="source" hidden download="recovery.md">Download Markdown ↓</a>
+<script type="application/json" id="markdown">"# Back up and recover documents\n\nKeep an independent backup before changing browsers, clearing site data or deleting a document. The workspace stores its library in this browser profile on this site.\n\n## Choose the right download\n\n| To keep | Choose | What you get |\n| --- | --- | --- |\n| One editable document | Download in the editor toolbar | A file in its current format |\n| A readable Markdown copy | More actions → Download reading HTML | An HTML snapshot |\n| The current library | Backup and restore → Download JSON backup | Current documents without earlier revisions |\n| A review | Export JSON on Home | Findings and excerpts, unsuitable for restoration |\n\n## Recover an earlier revision\n\n1. Open the document in [My documents](../../workspace.html).\n2. Select **More actions → Revision history**.\n3. Choose a save and inspect its contents. For Markdown, compare the selected and current rule results.\n4. Select **Restore as copy** and verify the recovered text before editing.\n\nThe original stays in the library. The workspace retains up to 20 previous saves per document. Autosaves can use several slots during one editing session. Deleting a document also removes its history.\n\n## Move to another browser\n\n1. Download a JSON backup in the original browser.\n2. In the destination browser, open **My documents → Backup and restore → Restore backup**.\n3. Select the backup and review the confirmation before proceeding.\n4. Open the restored copies and check their contents before clearing the original library.\n\nA restore creates copies. Repeating it can create duplicates. Keep the backup somewhere private because it contains your writing.\n"</script>
+<nav class="pager" aria-label="Reading order"><a href="docs-scoring.html"><small>← Previous</small>Interpret a readiness report</a>
+<a href="docs-troubleshooting.html"><small>Next →</small>Troubleshoot a draft</a></nav>
+</main>
+<nav class="rail" aria-label="On this page"><strong>On this page</strong><a href="#choose-the-right-download">Choose the right download</a><a href="#recover-an-earlier-revision">Recover an earlier revision</a><a href="#move-to-another-browser">Move to another browser</a></nav>
+</div></body></html>

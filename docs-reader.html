@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Walk through a procedure — SiloV</title>
+<meta name="description" content="Use reader simulation to identify assumptions in a numbered procedure before asking a person to try it.">
+<link rel="icon" href="assets/silov.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="library.css">
+<script defer src="scripts/site.js"></script><script defer src="scripts/library.js"></script>
+</head><body class="library docs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+      <a class="site-brand" href="index.html">SiloV</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="workspace.html">My documents</a>
+        <a href="docs.html" aria-current="page">Docs</a>
+        <a href="samples.html">Examples</a>
+        <a href="blog.html">Blog</a>
+        <a href="index.html#faq">FAQ</a>
+      </nav>
+      <button id="theme" type="button" aria-label="Switch theme">Theme</button>
+    </header>
+<div class="shelf">
+<aside><a class="shelf-title" href="docs.html">Documentation</a>
+<details open class="topics"><summary>Browse guides</summary>
+<nav aria-label="Documentation topics"><strong>Start here</strong>
+ <a href="docs-first-review.html">Run your first review</a><strong>Write and edit</strong>
+ <a href="docs-workspace.html">Write and reopen a guide</a>
+ <a href="docs-reader.html" aria-current="page">Walk through a procedure</a><strong>Review</strong>
+ <a href="docs-scoring.html">Interpret a readiness report</a><strong>Manage documents</strong>
+ <a href="docs-recovery.html">Back up and recover documents</a>
+ <a href="docs-troubleshooting.html">Troubleshoot a draft</a><strong>More</strong><a href="using-workspace.html">Workspace guide</a><a href="running.html">Local setup</a><a href="api.html">Local API</a><a href="documentation.html">Developer resources</a></nav></details></aside>
+<main id="main" tabindex="-1">
+<div class="kicker"><a href="docs.html">Documentation</a> / Walkthrough · 03</div>
+<h1>Walk through a procedure</h1>
+<details class="mobile-toc"><summary>On this page</summary><a href="#compare-two-audiences">Compare two audiences</a><a href="#rewrite-the-dependency">Rewrite the dependency</a><a href="#check-with-a-person">Check with a person</a></details>
+<article><p>Use reader simulation to identify assumptions in a numbered procedure before asking a person to try it.</p>
+<h2 id="compare-two-audiences"><a href="#compare-two-audiences">Compare two audiences</a></h2>
+<p>Paste this fictional exercise into <a href="index.html#try-review">Analyze Markdown</a>.</p>
+<pre><code class="language-markdown"># Connect the reporting tool
+
+1. Open a terminal.
+2. Enter your API key.
+3. Check that Connected appears.
+</code></pre>
+<ol>
+<li>Open <strong>Reader simulation</strong> and select <strong>First-time user</strong>.</li>
+<li>Expand the first step. Check what the reader is assumed to know and what the action requires.</li>
+<li>Switch to <strong>Experienced developer</strong>. The preset assumes knowledge of shell commands. Compare the first step again.</li>
+<li>Inspect the second step. Knowing how to use a terminal doesn&#39;t give someone an API key.</li>
+</ol>
+<p>For a custom audience, choose <strong>Custom</strong> and enter assumed knowledge such as “shell commands”. The analyzer matches specific phrases. It cannot infer a person&#39;s skills from a job description.</p>
+<h2 id="rewrite-the-dependency"><a href="#rewrite-the-dependency">Rewrite the dependency</a></h2>
+<p>If a project administrator actually issues keys, put this before the procedure.</p>
+<blockquote>
+<p>Before you start, obtain an API key from your project administrator. If you cannot request one, ask the project owner to confirm your access.</p>
+</blockquote>
+<p>Check whether the reader also needs the name of a tool or a command between opening the terminal and entering the key. The analyzer can miss that gap.</p>
+<h2 id="check-with-a-person"><a href="#check-with-a-person">Check with a person</a></h2>
+<p>Give the revised guide to someone with the intended access. Record their first question and the step where it arose. Compare that observation with the walkthrough. The simulation never opens a terminal, tests credentials or connects to a service.</p>
+</article>
+<a class="source" hidden download="reader.md">Download Markdown ↓</a>
+<script type="application/json" id="markdown">"# Walk through a procedure\n\nUse reader simulation to identify assumptions in a numbered procedure before asking a person to try it.\n\n## Compare two audiences\n\nPaste this fictional exercise into [Analyze Markdown](../../index.html#try-review).\n\n```markdown\n# Connect the reporting tool\n\n1. Open a terminal.\n2. Enter your API key.\n3. Check that Connected appears.\n```\n\n1. Open **Reader simulation** and select **First-time user**.\n2. Expand the first step. Check what the reader is assumed to know and what the action requires.\n3. Switch to **Experienced developer**. The preset assumes knowledge of shell commands. Compare the first step again.\n4. Inspect the second step. Knowing how to use a terminal doesn't give someone an API key.\n\nFor a custom audience, choose **Custom** and enter assumed knowledge such as “shell commands”. The analyzer matches specific phrases. It cannot infer a person's skills from a job description.\n\n## Rewrite the dependency\n\nIf a project administrator actually issues keys, put this before the procedure.\n\n> Before you start, obtain an API key from your project administrator. If you cannot request one, ask the project owner to confirm your access.\n\nCheck whether the reader also needs the name of a tool or a command between opening the terminal and entering the key. The analyzer can miss that gap.\n\n## Check with a person\n\nGive the revised guide to someone with the intended access. Record their first question and the step where it arose. Compare that observation with the walkthrough. The simulation never opens a terminal, tests credentials or connects to a service.\n"</script>
+<nav class="pager" aria-label="Reading order"><a href="docs-workspace.html"><small>← Previous</small>Write and reopen a guide</a>
+<a href="docs-scoring.html"><small>Next →</small>Interpret a readiness report</a></nav>
+</main>
+<nav class="rail" aria-label="On this page"><strong>On this page</strong><a href="#compare-two-audiences">Compare two audiences</a><a href="#rewrite-the-dependency">Rewrite the dependency</a><a href="#check-with-a-person">Check with a person</a></nav>
+</div></body></html>
