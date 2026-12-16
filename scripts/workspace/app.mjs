@@ -693,6 +693,13 @@ async function init() {
     documents = await store.list();
     for (const id of ["create", "new-document", "welcome-create"])
       $(id).disabled = false;
+    for (const button of document.querySelectorAll("[data-start]")) {
+      button.disabled = false;
+      button.onclick = () => {
+        $("new-format").value = button.dataset.start;
+        $("welcome-create").click();
+      };
+    }
     const last = preferences.get("active");
     setActive(documents.find((d) => d.id === last) || documents[0] || null);
     clearError();
@@ -954,12 +961,7 @@ $("preview").onclick = (event) => {
     }
   }
 };
-setTheme(
-  preferences.get(
-    "theme",
-    matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark",
-  ),
-);
+setTheme(preferences.get("theme", "dark"));
 setView(preferences.get("view", "split"));
 panel();
 init();

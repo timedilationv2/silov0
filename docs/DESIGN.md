@@ -4,12 +4,24 @@
 
 The starting interface already used restrained colors and honest product copy. The audit did not find decorative gradients or fabricated product claims. Its weaknesses were navigation and hierarchy: documentation pages provided only top navigation and inline links; the workspace repeated bordered controls without functional grouping; document options expanded in the toolbar and displaced the editor; the library, editor, and assistance panel appeared as unrelated containers. At tablet widths, Markdown split view squeezed two text columns beside the document library.
 
-The direction is quiet competence: neutral surfaces, one blue action accent, clear borders, compact controls, and comfortable document typography. The documentation site and workspace share tokens and interaction states, with layouts suited to reading and authoring respectively.
+## Professional cyberpunk direction
+
+Let an evaluator see the product's value in one edit. The overview runs the same structural review as the Markdown editor. The scratchpad has no storage access. Selecting a finding selects the line. Fixing the issue changes the count. A clean structural review makes no claim about factual accuracy.
+
+### Research and hypotheses
+
+- [Young et al. on context and threat](https://pubmed.ncbi.nlm.nih.gov/22132869/) and [Wolfe and Horowitz on visual search](https://pubmed.ncbi.nlm.nih.gov/36711068/) suggest that context and goals matter when interpreting attention. Reserve alarming colors for problems and keep the reading surface quiet. Applying these findings to writing software is a design hypothesis.
+- [Ryan and Deci on motivation](https://pubmed.ncbi.nlm.nih.gov/11392867/) describe autonomy and competence. Let writers choose a format directly, inspect findings and recover drafts. [Schultz on reward prediction](https://pubmed.ncbi.nlm.nih.gov/27069377/) gives no basis for promising that a color or interaction produces a dopamine response in SiloV.
+- [Elliot and Maier on color psychology](https://pubmed.ncbi.nlm.nih.gov/23808916/) discuss the meaning of color in context. Ink, mint and violet are branding choices. Check semantic text against the [WCAG contrast criterion](https://www.w3.org/TR/WCAG22/#contrast-minimum). Text labels carry status independently of hue.
+
+### Evaluation before release
+
+Run short sessions with technical writers and hiring reviewers. Ask for a description after five seconds, then ask them to fix both findings without coaching, start a Markdown draft and recover a previous save. Record success, wrong turns, time to first correction and whether a clean result is misunderstood as verification. Compare both themes after a longer editing session. Include keyboard and screen-reader users. No participant outcomes have been measured.
 
 ## Shared system
 
-- `styles.css` owns typography, spacing tokens, semantic colors, radius, controls, focus, dialogs, tables, code, and documentation layout. Light and dark tokens retain the existing theme preference key. Blue identifies links, selection, and primary actions; error and warning colors retain their separate meanings.
-- System fonts avoid network requests and additional runtime dependencies. Monospaced source uses the existing editor typography. Controls use restrained four-pixel corners; borders separate functional areas without decorative elevation.
+- `styles.css` owns typography, spacing tokens, semantic colors, radius, controls, focus, dialogs, tables, code, and documentation layout. Light and dark tokens retain the existing theme preference key. Mint in dark mode and deep teal in light mode identify links, selection, and primary actions; error and warning colors retain their separate meanings.
+- Space Grotesk Latin variable from Fontsource 5.3.1 ships locally under the SIL OFL in assets/fonts. Body text uses system fonts. Monospaced source uses the existing editor typography. Controls use restrained six-pixel corners; borders separate functional areas without decorative elevation.
 - Focus outlines and native semantics remain. Optional navigation preferences never touch document storage. Static documentation topic links remain usable without JavaScript; the mobile menu progressively collapses when scripting is available.
 
 ## Documentation
@@ -34,7 +46,7 @@ Desktop Markdown split view retains parallel panes. Below 1001 pixels the panes 
 
 No routes, storage keys, document models, import/export formats, backend/API behavior, validation contracts, or runtime dependencies changed. Source-editor selection uses the shared accent token. The existing vendor build was run; bundled dependencies did not change. The repository remains a static HTML/CSS/JavaScript application with an optional Express backend.
 
-## Verification
+## Historical verification before revision recovery and the visual redesign
 
 Validated with synthetic browser profiles against a local HTTP server:
 

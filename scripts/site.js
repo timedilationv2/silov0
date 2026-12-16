@@ -8,9 +8,7 @@ function applyTheme(theme) {
     `Switch to ${theme === "dark" ? "light" : "dark"} theme`,
   );
 }
-let initialTheme = matchMedia("(prefers-color-scheme: light)").matches
-  ? "light"
-  : "dark";
+let initialTheme = "dark";
 try {
   initialTheme = localStorage.getItem("silov0-theme") || initialTheme;
 } catch {

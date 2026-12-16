@@ -12,3 +12,10 @@
 
 - [ ] Run the Python Playwright regression suite on a host that permits Chromium subprocess startup. Local macOS sandbox blocked startup before tests ran.
 - [ ] Check quota pressure with large embedded images and review screen reader output.
+
+## Interface milestone
+
+- [x] Implement both themes, local typography, a live structural check and format shortcuts.
+- [x] Exercise finding selection, correction, reset, template entry and split preview in the in-app browser.
+- [x] Add automated checks for semantic text contrast and the overview sample.
+- [ ] Conduct the comprehension and editing sessions in docs/DESIGN.md before making usability claims.

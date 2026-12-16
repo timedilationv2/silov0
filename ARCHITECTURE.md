@@ -9,3 +9,7 @@ IndexedDB v3 adds history keyed by [document ID, revision]. No document rewrite 
 The controller flushes pending edits while a modal keeps the editor inert. The history module renders stored source as text. Restore allocates a fresh ID and revision sequence with the selected format and collection. The current document stays intact.
 
 History stays in the same browser profile and origin. Backup format v2 contains current documents only. Full snapshots increase quota pressure for image-heavy documents and rapid autosaves can exhaust 20 slots quickly. Measure this before increasing retention. Close older tabs before upgrading. Older clients pinned to database v2 cannot open a v3 library.
+
+## Overview review
+
+The overview loads scripts/trial.mjs and calls the same pure reviewDocument function as the workspace. The sample is limited to 4,000 characters. Results use textContent and line selection. This path never opens IndexedDB or sends drafts to the sample API. Space Grotesk ships separately from the generated vendor bundles.

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -10,6 +10,7 @@
     <title>Overview — SiloV</title>
     <link rel="stylesheet" href="styles.css" />
     <script src="scripts/site.js" defer></script>
+    <script type="module" src="scripts/trial.mjs"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -51,16 +52,59 @@
       </aside>
       <main id="main" class="content" tabindex="-1">
         <section id="overview" class="intro">
-          <p class="eyebrow">SiloV / Overview</p>
-          <h1>A workspace for technical documentation</h1>
-          <p class="lead">
-            Create, review, and export visual HTML, Markdown, XML, and DITA
-            documents in your browser. Use the documentation for workflows,
-            format limits, and worked writing examples.
-          </p>
-          <div class="actions">
-            <a class="button primary" href="workspace.html">Open workspace</a
-            ><a class="button" href="documentation.html">Read documentation</a>
+          <div>
+            <p class="eyebrow">Technical writing workspace</p>
+            <h1>Write the docs.<br><span>Check the details.</span></h1>
+            <p class="lead">Draft in Markdown, visual HTML, XML or DITA. Review structure, recover earlier edits and export your work from one local library.</p>
+            <div class="actions">
+              <a class="button primary" href="workspace.html">Open workspace ↗</a>
+              <a class="button" href="samples.html">Writing samples</a>
+            </div>
+          </div>
+          <svg class="stack" viewBox="0 0 380 340" aria-hidden="true" fill="none">
+            <defs>
+              <pattern id="grid" width="40" height="22" patternUnits="userSpaceOnUse">
+                <path d="M0 0L40 22M40 0L0 22" stroke="currentColor" opacity=".13"/>
+              </pattern>
+              <linearGradient id="sheet" x2="1" y2="1">
+                <stop stop-color="currentColor" stop-opacity=".25"/>
+                <stop offset="1" stop-color="currentColor" stop-opacity=".04"/>
+              </linearGradient>
+              <g id="page" stroke="currentColor" stroke-linejoin="round">
+                <path d="M50 100L190 23 330 100V108L190 185 50 108Z" fill="var(--bg)"/>
+                <path d="M50 100L190 23 330 100 190 177Z" fill="url(#sheet)"/>
+                <path d="M190 177V185M72 119L111 140" stroke-width="3"/>
+              </g>
+            </defs>
+            <path fill="url(#grid)" d="M0 0H380V340H0Z"/>
+            <use href="#page" y="126" style="color:var(--violet)"/>
+            <use href="#page" y="63"/>
+            <path d="M50 100V226M330 100V226M190 177V303" stroke="currentColor" stroke-dasharray="3 5"/>
+            <use href="#page"/>
+            <g transform="matrix(1 .55 -1 .55 190 42)" fill="currentColor">
+              <path d="M0 0H49V9H0ZM0 22H99V26H0ZM0 34H78V38H0ZM0 46H94V50H0ZM0 69H65V73H0ZM0 81H56V85H0ZM0 93H68V97H0Z"/>
+              <path d="M85 78L96 89 116 63" fill="none" stroke="currentColor" stroke-width="7"/>
+            </g>
+            <path d="M14 34V14H34M346 326H366V306" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </section>
+        <section id="try-review" hidden>
+          <p class="eyebrow">Live Markdown review</p>
+          <h2>Try a structural check</h2>
+          <p>Replace TODO with a step or change the heading levels. This scratchpad stays in memory and clears on reload.</p>
+          <div class="review-grid">
+            <label>Markdown sample<textarea id="trial-source" maxlength="4000" spellcheck="false" rows="7"># Local preview
+
+## Start the server
+
+TODO
+
+[Back to setup](#setup)</textarea></label>
+            <div>
+              <strong id="trial-status" role="status"></strong>
+              <ul id="trial-findings"></ul>
+              <button id="trial-reset" type="button">Reset example</button>
+            </div>
           </div>
         </section>
         <section>

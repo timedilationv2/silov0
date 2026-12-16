@@ -15,3 +15,7 @@ The controller mixes editor lifecycle, persistence, dialogs and navigation. List
 3. Capture immutable import sources and link sections to versioned excerpts. Support reusable sections with explicit update review and portable backups.
 4. Use those links to detect stale excerpts, terminology drift, contradictory values, missing steps and coverage gaps. Show evidence and allow dismissal. Evaluate against labeled fixtures.
 5. Introduce opt-in assistance with per-claim source links or visible unverified labels. Require review before insertion and test unsupported claims.
+
+## Design checkpoint before project migration
+
+The live review example and format shortcuts are ready for evaluation. Track time to first successful correction and understanding of review limits. See [research and test plan](docs/DESIGN.md).
