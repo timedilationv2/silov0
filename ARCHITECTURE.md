@@ -1,0 +1,11 @@
+# SiloV architecture
+
+See the [component map](docs/ARCHITECTURE.md) for editor, rendering and validation boundaries. The static workspace owns local documents. The optional server manages sample metadata separately.
+
+## Revision recovery
+
+IndexedDB v3 adds history keyed by [document ID, revision]. No document rewrite or synthetic past versions are required. The storage adapter checks the expected revision before saving the previous record, pruning the oldest record and writing the new head in one transaction. Failure rolls back all writes. Deleting a document also removes its history. The pre-existing v1 migration archive remains separate.
+
+The controller flushes pending edits while a modal keeps the editor inert. The history module renders stored source as text. Restore allocates a fresh ID and revision sequence with the selected format and collection. The current document stays intact.
+
+History stays in the same browser profile and origin. Backup format v2 contains current documents only. Full snapshots increase quota pressure for image-heavy documents and rapid autosaves can exhaust 20 slots quickly. Measure this before increasing retention. Close older tabs before upgrading. Older clients pinned to database v2 cannot open a v3 library.

@@ -1,4 +1,5 @@
 import { openStore } from "./storage.mjs";
+import { showHistory } from "./history.mjs";
 import {
   makeDocument,
   backupJSON,
@@ -547,7 +548,7 @@ async function deleteDocument() {
   if (
     !(await confirmAction(
       "Delete this document?",
-      `Delete “${displayTitle(active)}” from this browser? Download it first if you need a copy.`,
+      `Delete “${displayTitle(active)}” and its saved revisions from this browser? Download it first if you need a copy.`,
       "Delete document",
     ))
   )
@@ -964,6 +965,30 @@ panel();
 init();
 
 // Dismiss document options predictably without changing editor selection.
+$("show-history").onclick = () => operation(async () => {
+  documentMenu.open = false;
+  documentMenu.querySelector("summary").focus();
+  await showHistory(async () => {
+    if (!(await flush())) throw new Error("Save the current draft before viewing history.");
+    return store.history(active.id);
+  }, async (snapshot) => {
+    documents = await store.list();
+    if (documents.length >= MAX_DOCUMENTS) throw new Error("Document limit reached.");
+    const copy = await store.save({
+      ...snapshot,
+      id: crypto.randomUUID(),
+      title: uniqueTitle(displayTitle(snapshot).slice(0, 160) + " (revision " + snapshot.revision + ")"),
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+      revision: 0,
+    });
+    documents.push(copy);
+    $("search-docs").value = "";
+    $("collection-filter").value = "";
+    setActive(copy);
+    notice("Restored as a new copy. The original is unchanged.");
+  });
+});
 const documentMenu = $("document-menu");
 document.addEventListener("pointerdown", (event) => {
   if (documentMenu.open && !documentMenu.contains(event.target))

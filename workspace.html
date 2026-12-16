@@ -174,6 +174,7 @@
                     list="collections" /><datalist
                     id="collections"
                   ></datalist></label
+                ><button id="show-history" aria-haspopup="dialog">Revision history…</button
                 ><button id="copy">Copy source</button
                 ><button id="export-html">Download reading HTML</button
                 ><button id="export-original" hidden>
@@ -318,6 +319,20 @@
         </section>
       </main>
     </div>
+    <dialog id="history-dialog" aria-labelledby="history-title">
+      <h2 id="history-title">Revision history</h2>
+      <p id="history-status" role="status"></p>
+      <section id="history-detail" hidden>
+        <label for="history-list">Previous saves</label>
+        <select id="history-list"></select>
+        <p id="history-meta"></p>
+        <pre id="history-source" tabindex="0" aria-label="Saved source"></pre>
+      </section>
+      <form method="dialog" class="dialog-actions">
+        <button autofocus>Close</button>
+        <button type="button" class="primary" id="recover" disabled>Restore as copy</button>
+      </form>
+    </dialog>
     <dialog id="new-dialog" aria-labelledby="new-title">
       <h2 id="new-title">New document</h2>
       <label for="new-format">Document type</label

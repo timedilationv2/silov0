@@ -7,7 +7,7 @@ workspace.html + styles.css + workspace.css
   → scripts/workspace/app.mjs (UI, native format routing, generation-aware autosave)
       ├── editors.mjs      Tiptap/ProseMirror and CodeMirror adapters, safe visual HTML
       ├── model.mjs        typed documents, limits, versioned backups, restore copies
-      ├── storage.mjs      IndexedDB v2, legacy archive, transactions and revision checks
+      ├── storage.mjs      IndexedDB v3, legacy archive, transactions and revision checks
       ├── templates.mjs    worked examples + separate audience/purpose/guidance
       ├── markdown.mjs     Marked → DOMPurify → preview / reading HTML
       ├── quality.mjs      deterministic Markdown structural review
@@ -17,7 +17,8 @@ assets/vendor/editors.js              bundled maintained editor components
 assets/vendor/xmllint/                worker module + WASM + notices
 assets/schemas/release-manifest.xsd   named XML schema (not DITA grammar)
 
-IndexedDB: silov0-workspace (version 2)
+IndexedDB: silov0-workspace (version 3)
+  history: previous saves keyed by document ID and revision, capped at 20 per document
   documents: typed current records, existing v1 records retained until edited
   legacy-v1: original v1 records archived by the upgrade transaction
 

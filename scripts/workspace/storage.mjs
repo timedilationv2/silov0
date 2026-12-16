@@ -1,4 +1,8 @@
 import { validateDocument } from "./model.mjs";
+const HISTORY_LIMIT = 20;
+const revisionRange = (id) =>
+  IDBKeyRange.bound([id, 0], [id, Number.MAX_SAFE_INTEGER]);
+
 export class ConflictError extends Error {
   constructor() {
     super(
@@ -9,9 +13,11 @@ export class ConflictError extends Error {
 
 export async function openStore() {
   const db = await new Promise((resolve, reject) => {
-    const request = indexedDB.open("silov0-workspace", 2);
+    const request = indexedDB.open("silov0-workspace", 3);
     request.onupgradeneeded = (event) => {
       const db = request.result;
+      if (event.oldVersion < 3)
+        db.createObjectStore("history", { keyPath: ["id", "revision"] });
       if (event.oldVersion < 1)
         db.createObjectStore("documents", { keyPath: "id" });
       if (event.oldVersion < 2) {
@@ -48,7 +54,7 @@ export async function openStore() {
   function transaction(mode, work) {
     return new Promise((resolve, reject) => {
       let value, failure;
-      const tx = db.transaction("documents", mode);
+      const tx = db.transaction(["documents", "history"], mode);
       tx.oncomplete = () => resolve(value);
       tx.onerror = () =>
         reject(
@@ -89,6 +95,13 @@ export async function openStore() {
       });
       return result.map(validateDocument);
     },
+    async history(id) {
+      const rows = await transaction("readonly", (store, done) => {
+        const request = store.transaction.objectStore("history").getAll(revisionRange(id));
+        request.onsuccess = () => done(request.result);
+      });
+      return rows.reverse().map(validateDocument);
+    },
     async save(input) {
       const doc = validateDocument(input);
       return transaction("readwrite", (store, done, fail) => {
@@ -101,6 +114,13 @@ export async function openStore() {
           )
             return fail(new ConflictError());
           const saved = { ...doc, revision: doc.revision + 1 };
+          if (prior) {
+            const history = store.transaction.objectStore("history");
+            history.add(prior);
+            // Successful saves advance the counter by exactly one.
+            if (prior.revision >= HISTORY_LIMIT)
+              history.delete([doc.id, prior.revision - HISTORY_LIMIT]);
+          }
           store.put(saved);
           done(saved);
         };
@@ -112,6 +132,7 @@ export async function openStore() {
         r.onsuccess = () => {
           if (!r.result || r.result.revision !== doc.revision)
             return fail(new ConflictError());
+          store.transaction.objectStore("history").delete(revisionRange(doc.id));
           store.delete(doc.id);
           done(true);
         };

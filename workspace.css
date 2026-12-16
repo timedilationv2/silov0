@@ -1131,3 +1131,22 @@ dialog p {
     flex-shrink: 0;
   }
 }
+
+#history-dialog {
+  width: min(42rem, calc(100% - 2rem));
+  overflow-wrap: anywhere;
+}
+#history-list {
+  width: 100%;
+  margin-top: .4rem;
+}
+#history-source {
+  white-space: pre-wrap;
+  overflow: auto;
+  max-height: 34vh;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: .875rem/1.6 ui-monospace, monospace;
+}
+#history-dialog .dialog-actions { flex-wrap: wrap; }

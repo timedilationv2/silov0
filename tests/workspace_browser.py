@@ -62,6 +62,50 @@ class WorkspaceTests(unittest.TestCase):
         expect(self.page.locator('#validation-status')).to_contain_text(scope)
         expect(self.page.locator('#validation-status')).to_contain_text('0 errors')
 
+    def test_history_round_trip(self):
+        self.create()
+        p=self.page
+        def history():
+            p.locator('#document-menu summary').click()
+            p.click('#show-history')
+        history()
+        expect(p.locator('#history-status')).to_contain_text('No previous saves')
+        p.keyboard.press('Escape')
+        self.set_source('# First draft')
+        self.saved()
+        self.set_source('# Current draft')
+        self.saved()
+        p.reload()
+        history()
+        expect(p.locator('#history-source')).to_have_text('# First draft')
+        p.set_viewport_size({'width':390,'height':844})
+        dialog=p.locator('#history-dialog')
+        self.assertTrue(dialog.evaluate('d=>d.scrollWidth<=d.clientWidth'))
+        if os.environ.get('SILOV_SCREENSHOTS'):
+            dialog.screenshot(path=str(Path(os.environ['SILOV_SCREENSHOTS'])/'history.png'))
+        p.click('#recover')
+        expect(dialog).to_be_hidden()
+        self.assertEqual(self.source(),'# First draft')
+        self.assertEqual(sorted(d['content'] for d in self.documents()),['# Current draft','# First draft'])
+
+    def test_history_limits_and_conflict(self):
+        self.create()
+        result=self.page.evaluate("""async()=>{
+          const {openStore,ConflictError}=await import('./scripts/workspace/storage.mjs');
+          const store=await openStore();
+          let [doc]=await store.list();
+          const stale=doc;
+          for(let i=0;i<24;i++) doc=await store.save({...doc,content:String(i)});
+          try { await store.save(stale); throw Error('stale write accepted'); }
+          catch(e){ if(!(e instanceof ConflictError)) throw e; }
+          const rows=await store.history(doc.id);
+          await store.remove(doc);
+          const remaining=await store.history(doc.id);
+          store.close();
+          return [rows.length,rows[0].content,rows.at(-1).content,remaining.length];
+        }""")
+        self.assertEqual(result,[20,'22','3',0])
+
     def test_visual_selection_table_undo_redo_save_reload_export(self):
         self.create('visual');v=self.page.locator('.tiptap');v.click();self.page.keyboard.insert_text('Alpha beta')
         self.page.keyboard.press('Control+a');self.assertEqual(self.page.evaluate('getSelection().toString()'),'Alpha beta');self.page.click('[data-command="bold"]');expect(v.locator('strong')).to_have_text('Alpha beta');self.page.click('[data-command="underline"]')
@@ -153,7 +197,7 @@ class WorkspaceTests(unittest.TestCase):
         legacy={'id':'existing-v1','title':'Existing field notes','content':'# Keep my original\n\n<!-- raw source -->','collection':'Operations','createdAt':'2024-01-02T03:04:05.000Z','updatedAt':'2024-01-03T03:04:05.000Z','revision':7}
         page.evaluate('''async doc=>{const db=await new Promise(resolve=>{const r=indexedDB.open('silov0-workspace',1);r.onupgradeneeded=()=>r.result.createObjectStore('documents',{keyPath:'id'});r.onsuccess=()=>resolve(r.result)});await new Promise(resolve=>{const t=db.transaction('documents','readwrite');t.objectStore('documents').put(doc);t.oncomplete=resolve});db.close();localStorage.setItem('silov0-active',doc.id)}''',legacy)
         page.goto(self.base);expect(page.locator('#doc-title')).to_have_value(legacy['title']);expect(page.locator('#document-format')).to_contain_text('Markdown')
-        raw=page.evaluate('''async()=>{const db=await new Promise(resolve=>{const r=indexedDB.open('silov0-workspace',2);r.onsuccess=()=>resolve(r.result)});const get=name=>new Promise(resolve=>{const r=db.transaction(name).objectStore(name).get('existing-v1');r.onsuccess=()=>resolve(r.result)});const results=[await get('documents'),await get('legacy-v1')];db.close();return results}''')
+        raw=page.evaluate('''async()=>{const db=await new Promise(resolve=>{const r=indexedDB.open('silov0-workspace');r.onsuccess=()=>resolve(r.result)});const get=name=>new Promise(resolve=>{const r=db.transaction(name).objectStore(name).get('existing-v1');r.onsuccess=()=>resolve(r.result)});const results=[await get('documents'),await get('legacy-v1')];db.close();return results}''')
         self.assertEqual(raw,[legacy,legacy]);page.get_by_role('navigation',name='Main navigation').get_by_text('Documentation',exact=True).click();page.get_by_role('navigation',name='Main navigation').get_by_text('Workspace',exact=True).click();expect(page.locator('#doc-title')).to_have_value(legacy['title']);context.close()
 
     def test_all_formats_backup_restore_and_legacy_backup(self):
