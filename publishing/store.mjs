@@ -25,12 +25,13 @@ export function cloudStore({url,publishableKey}){
   const headers={apikey:publishableKey,'Content-Type':'application/json',...extra};
   if(session)headers.Authorization='Bearer '+session.access_token;
   const res=await fetch(url+path,{headers,method,body:body?JSON.stringify(body):undefined});
+  if(res.status===429)throw Error('Email limit reached. Wait before requesting another link.');
   if(!res.ok)throw Error(res.status===401||res.status===403?'Sign in with the approved author account.':'Request failed ('+res.status+'). Check the connection and retry.');
   const text=await res.text();return text?JSON.parse(text):null;
  }
  const posts='/rest/v1/silov_posts';
  return {
-  send:email=>call('/auth/v1/otp',{email,create_user:false}),
+  send:email=>call('/auth/v1/otp?redirect_to='+encodeURIComponent('https://timedilationv2.github.io/silov0/'),{email,create_user:false}),
   async acceptLink(access_token){
    session={access_token};
    try{

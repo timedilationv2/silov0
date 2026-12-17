@@ -19,6 +19,7 @@ test('Cloud denies unapproved accounts and does not create users',async t=>{
  const db=cloudStore({url:'https://example.supabase.co',publishableKey:'test'});
  const req=t.mock.method(globalThis,'fetch',async url=>Response.json(url.endsWith('verify')?{user:{id:'x'},access_token:'test'}:false));
  await db.send('test@example.com');
+ assert.equal(new URL(req.mock.calls[0].arguments[0]).searchParams.get('redirect_to'),'https://timedilationv2.github.io/silov0/');
  assert.equal(JSON.parse(req.mock.calls[0].arguments[1].body).create_user,false);
  await assert.rejects(db.verify('test@example.com','123'),/cannot publish/);
  await assert.rejects(db.save({}),/Sign in/);

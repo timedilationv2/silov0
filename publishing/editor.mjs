@@ -143,14 +143,30 @@ window.managePost=async(id,remove)=>{
  else openEditor(draft||p);
 };
 const login=$('#signin'),[email,code]=login.querySelectorAll('input');
-login.querySelector('form').onsubmit=async e=>{
- e.preventDefault();const message=login.querySelector('p');
+const loginForm=login.querySelector('form'),submitLogin=login.querySelector('.primary'),message=login.querySelector('p');
+const resend=button('Send a fresh link',()=>sendLink());
+resend.hidden=true;loginForm.append(resend);
+async function sendLink(){
+ if(submitLogin.disabled||!email.reportValidity())return;
+ submitLogin.disabled=resend.disabled=true;
  try{
- if(code.hidden){
- await db.send(email.value);code.hidden=false;code.required=true;email.readOnly=true;
- message.textContent='Check your email. Open the sign-in link to return to SiloV. If you received a code instead, enter it here.';login.querySelector('.primary').textContent='Sign in';code.focus();
- }else{owner=await db.verify(email.value,code.value.trim());login.close();await refresh()}
- }catch(error){message.textContent=error.message}
+  await db.send(email.value.trim());
+  code.hidden=false;code.required=true;code.value='';email.readOnly=true;
+  message.textContent='Open the newest email and use its link once. If the email contains a code instead, enter it below.';
+  submitLogin.textContent='Verify code';resend.hidden=false;
+ }catch(e){message.textContent=e.message}
+ finally{submitLogin.disabled=resend.disabled=false}
+}
+login.addEventListener('close',()=>{
+ code.hidden=true;code.required=false;code.value='';email.readOnly=false;
+ resend.hidden=true;submitLogin.textContent='Send sign-in email';
+ message.textContent='Only approved authors can publish.';
+});
+loginForm.onsubmit=async e=>{
+ e.preventDefault();
+ if(code.hidden)return sendLink();
+ try{owner=await db.verify(email.value,code.value.trim());login.close();await refresh()}
+ catch(error){message.textContent=error.message}
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&box.open)saveDraft()});
 async function start(){
@@ -163,7 +179,7 @@ async function start(){
    try{
     if(!response.has('access_token'))throw Error('Sign-in link expired. Request a fresh link.');
     owner=await db.acceptLink(response.get('access_token'));
-   }catch(e){alert(e.message)}
+   }catch(e){message.textContent=e.message;login.showModal()}
   }
  }
  await refresh();
