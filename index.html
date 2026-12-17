@@ -38,5 +38,5 @@
 <div id="draftState" role="status"></div>
 <div class="bar"><button type="button" id="discard">Discard draft</button><button type="button" id="previewPost">Preview</button><button id="publish" class="primary">Publish</button></div>
 </form></dialog>
-<dialog id="signin"><form><h2>Author sign-in</h2><input type="email" required placeholder="Email" aria-label="Email"><input hidden placeholder="Email code" aria-label="Email code" autocomplete="one-time-code"><p role="status"></p><div class="bar"><button type="button" onclick="this.closest('dialog').close()">Cancel</button><button class="primary">Send code</button></div></form></dialog>
+<dialog id="signin"><form><h2>Author sign-in</h2><p>Only approved authors can publish.</p><input type="email" required placeholder="Email" aria-label="Email"><input hidden placeholder="Email code" aria-label="Email code" autocomplete="one-time-code"><p role="status"></p><div class="bar"><button type="button" onclick="this.closest('dialog').close()">Cancel</button><button class="primary">Send sign-in email</button></div></form></dialog>
 </body></html>

@@ -31,6 +31,14 @@ export function cloudStore({url,publishableKey}){
  const posts='/rest/v1/silov_posts';
  return {
   send:email=>call('/auth/v1/otp',{email,create_user:false}),
+  async acceptLink(access_token){
+   session={access_token};
+   try{
+    session.user=await call('/auth/v1/user');
+    if(!await call('/rest/v1/rpc/silov_can_write',{}))throw Error('This account cannot publish.');
+    return session.user.id;
+   }catch(e){session=null;throw e}
+  },
   async verify(email,token){
    session=await call('/auth/v1/verify',{email,token,type:'email'});
    try{if(!await call('/rest/v1/rpc/silov_can_write',{}))throw Error('This account cannot publish.');return session.user.id}

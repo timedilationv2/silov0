@@ -177,8 +177,8 @@ Open index.html in Firefox on this Mac. Choose Compose and type a note. Add to t
 
 ## Optional private author and public readers
 
-The hosted site hides publishing when no Supabase project is configured. Use a dedicated Supabase project. Run publishing/schema.sql once in its SQL editor. Disable public signup, create your own verified email user in Auth, then add its UUID to silov_authors via the SQL editor. Configure the email sign-in template to include {{ .Token }} for email codes. Only approved IDs can write. All posts in silov_posts are public. Drafts remain local.
+The hosted site hides publishing when no Supabase project is configured. Use a dedicated Supabase project. Run publishing/schema.sql once in its SQL editor. Disable public signup, create your own verified email user in Auth, then add its UUID to silov_authors via the SQL editor. Set the Site URL to the public homepage for email links. Email codes are also supported. Only approved IDs can write. All posts in silov_posts are public. Drafts remain local.
 
     insert into public.silov_authors (id) values ('REPLACE_WITH_AUTH_USER_UUID');
 
-In publishing/config.js set url to the Supabase project URL and publishableKey to the public publishable key. Never use a service-role or secret key. Test in a private preview before publishing. Sign in via Author sign-in. Sessions are kept in memory, so sign in again after reload. Local posts are not uploaded automatically. Only the first page allowed by the REST row limit loads. Use npm test and verify a write fails as an anonymous visitor before release.
+In publishing/config.js set url to the Supabase project URL and publishableKey to the public publishable key. Never use a service-role or secret key. Test in a private preview before publishing. Choose Compose and sign in by email. Sessions are kept in memory, so sign in again after reload. Local posts are not uploaded automatically. Only the first page allowed by the REST row limit loads. Use npm test and verify a write fails as an anonymous visitor before release.

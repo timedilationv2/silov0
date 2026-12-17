@@ -4,7 +4,7 @@ import Image from '@tiptap/extension-image';
 import purify from 'dompurify';
 import {deviceStore,cloudStore} from './store.mjs';
 const $=s=>document.querySelector(s),box=$('#compose'),bar=$('#author'),form=$('#postform'),kind=$('#kind'),title=$('#headline'),topic=$('#topic'),parts=$('#parts'),status=$('#draftState');
-const local=deviceStore(),cfg=window.silovCloud,cloud=!!cfg.url;
+const local=deviceStore(),cfg=window.silovCloud,cloud=!!cfg.url&&location.protocol!=='file:';
 const device=['localhost','127.0.0.1'].includes(location.hostname)||location.protocol==='file:';
 let db,owner=cloud?null:device?'local':null,rows=[],draft,editors=[],preview=false,timer,queue=Promise.resolve();
 const scope=()=>cloud?cfg.url+':'+owner:'device';
@@ -16,7 +16,12 @@ const button=(label,fn)=>{
 };
 function controls(){
  bar.hidden=!owner&&!cloud;bar.replaceChildren();
- if(!owner){if(cloud)bar.append(button('Author sign-in',()=>$('#signin').showModal()));return}
+ if(!owner){
+  if(cloud){
+   const hint=document.createElement('small');hint.textContent='Author sign-in required to publish';
+   const b=button('＋ Compose',()=>$('#signin').showModal());b.className='primary';bar.append(hint,b);
+  }return
+ }
  const hint=document.createElement('small');hint.textContent=cloud?'Author · Public feed':'Local feed · Only on this Mac';
  const compose=button(draft?'Resume draft':'＋ Compose',()=>openEditor(draft));compose.className='primary';
  bar.append(hint,compose);
@@ -25,7 +30,7 @@ function controls(){
 async function refresh(){
  rows=await db.list();
  draft=owner?await local.draft(scope()):null;
- window.refreshFeed(rows.map(p=>({id:p.id,title:String(p.title||''),date:p.date,type:p.type,topic:String(p.topic),parts:p.parts.map(clean),custom:true,editable:!!owner})));
+ window.refreshFeed(rows.map(p=>({id:p.id,title:String(p.title||''),date:p.date,type:['Thread','Article','Note'].includes(p.type)?p.type:'Note',topic:String(p.topic),parts:p.parts.map(clean),custom:true,editable:!!owner})));
  controls();
 }
 function snapshot(){
@@ -143,7 +148,7 @@ login.querySelector('form').onsubmit=async e=>{
  try{
  if(code.hidden){
  await db.send(email.value);code.hidden=false;code.required=true;email.readOnly=true;
- message.textContent='Enter the code from your email.';login.querySelector('.primary').textContent='Sign in';code.focus();
+ message.textContent='Check your email. Open the sign-in link to return to SiloV. If you received a code instead, enter it here.';login.querySelector('.primary').textContent='Sign in';code.focus();
  }else{owner=await db.verify(email.value,code.value.trim());login.close();await refresh()}
  }catch(error){message.textContent=error.message}
 };
@@ -151,6 +156,16 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&box.open)s
 async function start(){
  if(!cloud&&!device)return;
  db=cloud?cloudStore(cfg):local;
+ if(cloud){
+  const response=new URLSearchParams(location.hash.slice(1));
+  if(response.has('access_token')||response.has('error_description')){
+   history.replaceState(null,'',location.pathname);
+   try{
+    if(!response.has('access_token'))throw Error('Sign-in link expired. Request a fresh link.');
+    owner=await db.acceptLink(response.get('access_token'));
+   }catch(e){alert(e.message)}
+  }
+ }
  await refresh();
  for(const a of document.querySelectorAll('#topics a'))$('#suggestions').append(new Option(a.textContent));
 }
