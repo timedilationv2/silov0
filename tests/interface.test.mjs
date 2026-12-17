@@ -6,7 +6,7 @@ import { reviewDocument } from "../scripts/workspace/quality.mjs";
 const read = file => readFileSync(new URL("../" + file, import.meta.url), "utf8");
 
 test("the live example has actionable findings and a clean edit", () => {
-  const content = read("index.html").match(/<textarea id="trial-source"[^>]*>([^<]*)<\/textarea>/)[1];
+  const content = read("analyzer.html").match(/<textarea id="trial-source"[^>]*>([^<]*)<\/textarea>/)[1];
   const check = content => reviewDocument({ title: "Example", content });
   assert.deepEqual(check(content).map(f => [f.rule, f.line]), [
     ["placeholder", 5], ["internal-link", 7],
@@ -41,7 +41,7 @@ import { requestedFormat } from "../scripts/launch.mjs";
 import { FORMATS } from "../scripts/workspace/model.mjs";
 
 test("launcher consumes only known formats and preserves unrelated URL state", () => {
-  const html = read("index.html");
+  const html = read("analyzer.html");
   for (const format of FORMATS) {
     assert.ok(html.includes('href="workspace.html?new=' + format + '"'));
     const page = {
@@ -55,12 +55,12 @@ test("launcher consumes only known formats and preserves unrelated URL state", (
   assert.equal(requestedFormat({location: {href: "https://example.org/?new=unsupported"}}), null);
 });
 
-test("all site pages expose the same six destinations and valid topic anchors", () => {
+test("tool and documentation pages expose the same six destinations and valid topic anchors", () => {
   const destinations = [
     ["index.html", "Home"], ["workspace.html", "My documents"],
     ["docs.html", "Docs"], ["samples.html", "Examples"], ["blog.html", "Blog"], ["index.html#faq", "FAQ"],
   ];
-  for (const file of [...destinations.filter(([url]) => !url.includes("#")).map(([url]) => url), "api.html",
+  for (const file of ["analyzer.html", ...destinations.slice(1).filter(([url]) => !url.includes("#")).map(([url]) => url), "api.html",
     "documentation.html", "using-workspace.html", "learn.html", "running.html", "history.html"]) {
     const html = read(file);
     const nav = html.match(/<nav aria-label="Main navigation">([\s\S]*?)<\/nav>/)[1];

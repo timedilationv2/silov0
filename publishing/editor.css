@@ -1,0 +1,27 @@
+#author:not([hidden]),.bar,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#author{padding:12px 24px;border-bottom:1px solid var(--line);font-size:14px}
+#author small{flex:1;font-size:13px}
+.primary,.primary:hover{padding:9px 20px;background:#6244ce;color:white;border-radius:28px;font-weight:700}
+#compose,#signin{background:var(--bg);color:var(--fg);width:min(96vw,620px);max-height:92dvh;padding:20px;border:1px solid var(--line)}
+#signin{width:min(96vw,410px)}
+dialog::backdrop{background:#100d2366}
+.bar{justify-content:space-between;margin:10px 0}
+.bar h2,#signin h2{padding:0}
+#compose input,#compose select,#signin input{background:var(--soft);border:none;padding:11px 12px;border-radius:9px;color:inherit;font:inherit}
+#signin input{margin-top:12px}
+#topic{flex:1}
+.part{margin:12px 0;border:1px solid var(--line);border-radius:12px;padding:12px}
+.tools{color:var(--ac);font-size:14px;padding:6px 0;gap:14px}
+.tools span{margin-right:auto;color:var(--dim)}
+.tools button{font-weight:600}
+.ProseMirror{min-height:110px;outline:none;overflow-wrap:anywhere;padding:4px;max-height:42vh;overflow:auto}
+.ProseMirror:focus{box-shadow:inset 3px 0 var(--ac);padding-left:12px}
+.ProseMirror p:only-child:has(br:only-child):before{content:"What are you working on?";color:var(--dim);pointer-events:none;float:left;height:0}
+.part img,article img{max-width:100%;max-height:440px;object-fit:contain;border-radius:10px}
+#draftState{font-size:14px;color:var(--dim);margin:14px 0}
+#another,#previewPost{color:var(--ac);font-weight:600}
+#discard{color:var(--dim)}
+.actions{flex-wrap:wrap;gap:12px}
+button:disabled{opacity:.6;cursor:wait}
+@media(max-width:500px){#author{padding:10px 12px}#compose{padding:12px}.tools{gap:9px}.bar{font-size:14px}.actions{font-size:13px;gap:8px}}
+.tools[hidden]{display:none}

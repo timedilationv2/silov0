@@ -162,3 +162,23 @@ GitHub Pages is configured for `main:/`. `_config.yml` excludes the backend, tes
 ## Documentation readiness
 
 Paste Markdown on Home or try the service connection example. Expand findings to inspect evidence and edit a line. Use Standards to configure the profile, preferred terms and sentence length. Reports include source excerpts. Keep exports private. The workspace uses default checks for Markdown, revision comparisons and collection health. No API key or server-side analysis is required. See [audit, scoring and test instructions](docs/READINESS.md). Run npm test at the root and separately in backend.
+
+## Publish a feed post
+
+Add a Markdown file to `writing/` with a unique lowercase hyphenated filename. Its name becomes the permanent fragment, for example `#post/key`. Use trusted author content only. Start with a metadata line like this one.
+
+    2026-12-17 | Thread | Technical writing | My headline
+
+Write the body below it. Separate replies with a line containing only three hyphens. Use Note, Thread, Project or Article for the type. Use Research as the topic for the research tab. Run `npm run feed` and include feed-data.js alongside the source. The feed runs from index.html with no backend. Run `npm run offline` after editing analyzer or workspace modules to refresh local file previews. Use HTTP for XML schema validation and API features.
+
+## Browser publishing
+
+Open index.html in Firefox on this Mac. Choose Compose and type a note. Add to thread creates another part. Close saves a draft. Resume draft restores it. Preview then Publish on this Mac writes to this browser’s IndexedDB. Edit and Delete apply to posts made here. Existing Markdown entries remain source-managed. Clearing site data, switching browsers or moving the file can make local content unavailable. Local publishing is not a backup. Images are compressed and embedded in the post. The total size limit is 2.9 MB. Rebuild with npm run composer after changing publishing/editor.mjs or store.mjs.
+
+## Optional private author and public readers
+
+The hosted site hides publishing when no Supabase project is configured. Use a dedicated Supabase project. Run publishing/schema.sql once in its SQL editor. Disable public signup, create your own verified email user in Auth, then add its UUID to silov_authors via the SQL editor. Configure the email sign-in template to include {{ .Token }} for email codes. Only approved IDs can write. All posts in silov_posts are public. Drafts remain local.
+
+    insert into public.silov_authors (id) values ('REPLACE_WITH_AUTH_USER_UUID');
+
+In publishing/config.js set url to the Supabase project URL and publishableKey to the public publishable key. Never use a service-role or secret key. Test in a private preview before publishing. Sign in via Author sign-in. Sessions are kept in memory, so sign in again after reload. Local posts are not uploaded automatically. Only the first page allowed by the REST row limit loads. Use npm test and verify a write fails as an anonymous visitor before release.

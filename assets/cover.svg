@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 212">
+<defs>
+<linearGradient id="bg" x2="1" y2=".4"><stop stop-color="#191634"/><stop offset="1" stop-color="#504099"/></linearGradient>
+<pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 32V0H32" fill="none" stroke="#b7a1ff" opacity=".19"/></pattern>
+<path id="sheet" d="M0 0 107 -53 226 4 119 57Z"/>
+</defs>
+<rect width="640" height="212" fill="url(#bg)"/><rect width="640" height="212" fill="url(#g)"/>
+<g fill="white" font-family="Helvetica,Arial"><text x="34" y="55" letter-spacing="3" font-size="12" fill="#c5baff">FEATURED PROJECT</text><text x="31" y="125" font-size="64" font-weight="bold" letter-spacing="-3">SiloV</text><text x="35" y="163" font-size="20" fill="#e0dbff">Documentation analyzer</text></g>
+<g transform="translate(354 76)" stroke="#c5b8ff" stroke-width="1.5">
+<use href="#sheet" y="61" fill="#5544ac"/><use href="#sheet" y="31" fill="#927aff"/><use href="#sheet" fill="#f3f1ff"/>
+<path stroke="#8d72eb" stroke-width="5" d="M58 1l57 -28M76 10l75 -37M94 19l40 -20M112 28l33 -16"/>
+<circle cx="199" cy="21" r="27" fill="#a1f5dd" stroke="#242047" stroke-width="4"/><path d="M187 21l8 8 16 -17" fill="none" stroke="#242047" stroke-width="5"/>
+</g></svg>

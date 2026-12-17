@@ -24,7 +24,7 @@ function emit(file, body) {
     if (read(file) !== body) throw Error("Run npm run docs to update " + file);
   } else writeFileSync(file, body);
 }
-const header = read("index.html")
+const header = read("analyzer.html")
   .match(/<header class="site-header">[\s\S]*?<\/header>/)[0]
   .replace(' aria-current="page"', "");
 const mapping = new Map();

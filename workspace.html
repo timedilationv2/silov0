@@ -408,5 +408,12 @@
         <a href="documentation.html">Read documentation</a>.
       </p></noscript
     >
+  <script>
+      if (location.protocol === "file:") {
+        const local = document.createElement("script");
+        local.src = "assets/editor.local.js";
+        document.body.append(local);
+      }
+    </script>
   </body>
 </html>
