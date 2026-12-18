@@ -23,8 +23,11 @@
     <a class="skip-link" href="#workspace">Skip to editor</a>
     <header class="site-header">
       <a class="site-brand" href="index.html">Ember</a>
-      <nav aria-label="Main navigation">
+      <nav aria-label="Main navigation" style="flex-wrap:wrap">
         <a href="index.html">Home</a>
+        <a href="work.html">My work</a>
+        <a href="writer.html">Writer</a>
+        <a href="analyzer.html">Analyzer</a>
         <a href="workspace.html" aria-current="page" id="toggle-nav" aria-label="My documents" aria-controls="sidebar">My documents</a>
         <a href="docs.html">Docs</a>
         <a href="samples.html">Examples</a>
@@ -151,6 +154,7 @@
               ><button data-view="split">Split</button
               ><button data-view="preview">Preview</button>
             </div>
+            <button id="check-copy" data-only="markdown">Analyze copy</button>
             <button
               id="review-toggle"
               title="Show or hide outline, guidance, and validation"

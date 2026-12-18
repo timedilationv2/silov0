@@ -769,7 +769,21 @@ async function init() {
       $("toggle-nav").setAttribute("aria-expanded", "true");
     }
     const url = new URL(location.href);
-    if (url.searchParams.get("import") === "1") {
+    if(url.searchParams.has("reviewed")){
+      try{
+        const draft=JSON.parse(sessionStorage.getItem("ember-work"));
+        if(!draft?.content) throw Error("No pending copy. Check My documents.");
+        const doc=makeDocument(uniqueTitle(draft.title.slice(0,80)),draft.content,"","markdown","");
+        const saved=await store.save(doc);
+        sessionStorage.removeItem("ember-work");
+        documents.push(saved);
+        setActive(saved);
+        closeMobileNav();
+        notice("Saved a separate Markdown copy in this browser.");
+      }catch(error){showError(error)}
+      url.searchParams.delete("reviewed");
+      history.replaceState(history.state,"",url);
+    } else if (url.searchParams.get("import") === "1") {
       url.searchParams.delete("import");
       history.replaceState(history.state, "", url);
       $("import-dialog").showModal();
@@ -800,6 +814,14 @@ $("doc-collection").oninput = edit;
 $("search-docs").oninput = renderNavigation;
 $("collection-filter").onchange = renderNavigation;
 $("panel").onchange = panel;
+$("check-copy").onclick=async()=>{
+  if(!(await flush())) return;
+  if(!active?.content.trim())return notice("Add text before analyzing.");
+  try{
+    sessionStorage.setItem("ember-review",JSON.stringify({title:active.title,content:active.content}));
+    location.assign("analyzer.html?copy=1#try-review");
+  }catch(error){showError(error)}
+};
 $("review-toggle").onclick = () => {
   const closed = $("workspace").classList.toggle("panel-closed");
   $("review-toggle").setAttribute("aria-expanded", String(!closed));
