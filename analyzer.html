@@ -19,8 +19,11 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <a class="site-brand" href="index.html">Ember</a>
-      <nav aria-label="Main navigation">
-        <a href="index.html" aria-current="page">Home</a>
+      <nav aria-label="Main navigation" style="flex-wrap:wrap">
+        <a href="index.html">Home</a>
+        <a href="work.html">My work</a>
+        <a href="writer.html">Writer</a>
+        <a href="analyzer.html" aria-current="page">Analyzer</a>
         <a href="workspace.html">My documents</a>
         <a href="docs.html">Docs</a>
         <a href="samples.html">Examples</a>
@@ -53,7 +56,7 @@
 
 TODO
 
-[Back to setup](#setup)</textarea>
+[Back to setup](#setup)</textarea><p id="origin" role="status"></p><button type="button" id="keep-copy">Save a Markdown copy in Workspace</button><details id="comparison" hidden><summary>Compare with original draft</summary><pre style="white-space:pre-wrap"></pre></details>
           <div class="review-summary">
             <strong id="trial-status" role="status"></strong>
             <button id="trial-fix" type="button">Apply example fixes</button>
@@ -65,7 +68,7 @@ TODO
 
       <section id="report" aria-labelledby="report-title">
         <div class="report-head">
-          <h2 id="report-title">Readiness report</h2>
+          <h2 id="report-title">Structural checks</h2><p>Score covers applicable rules only. Run the steps yourself to verify accuracy.</p>
           <button id="baseline">Save comparison point</button>
           <button id="download">Export JSON</button>
         </div>

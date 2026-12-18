@@ -150,6 +150,10 @@ source.oninput = () => {
   }, 220);
 };
 function load(value) {
+  if(value===example || value===source.defaultValue){
+    $("comparison").hidden=true;
+    baseline=null;
+  }
   lastExample = value;
   source.value = value;
   source.scrollTop = 0;
@@ -184,7 +188,10 @@ $("trial-reset").onclick = () => {
   baseline = null;
   load(source.defaultValue);
 };
-$("trial-fix").onclick = () =>
+$("trial-fix").onclick = () => {
+  $("comparison").querySelector("pre").textContent=source.value;
+  $("comparison").hidden=false;
+  baseline=report.score;
   load(
     source.value === example
       ? "# Connect a service\n\nBefore starting, obtain an API key from your administrator.\n\n1. Open the dashboard.\n2. Enter your API key.\n3. Select Connect.\n4. Verify that Connected appears.\n\nIf connection fails, request a fresh key and retry."
@@ -192,6 +199,7 @@ $("trial-fix").onclick = () =>
           .replace("TODO", "Start the local server.")
           .replace("#setup", "#local-preview"),
   );
+};
 for (const id of ["profile", "terms", "limit", "audience", "knowledge"])
   $(id).oninput = () => {
     baseline = null;
@@ -203,7 +211,7 @@ $("baseline").onclick = () => {
 };
 $("download").onclick = () => {
   const link = el("a", "");
-  link.download = "silov-assessment.json";
+  link.download = "ember-assessment.json";
   link.href = URL.createObjectURL(
     new Blob([JSON.stringify({ ...report, baseline }, null, 2)], {
       type: "application/json",
@@ -242,3 +250,30 @@ document.querySelector('a[href="#standards"]').onclick = () => {
 };
 review();
 $("try-review").hidden = false;
+let title="Reviewed draft";
+const params=new URLSearchParams(location.search);
+if(params.has("demo")) load(example);
+if(params.has("copy")){
+  try{
+    const draft=JSON.parse(sessionStorage.getItem("ember-review"));
+    if(!draft?.content) throw Error();
+    title=draft.title||title;
+    load(draft.content);
+    $("origin").textContent="Reviewing a copy of "+title+". The original stays unchanged.";
+    sessionStorage.removeItem("ember-review");
+  }catch{
+    $("origin").textContent="Copy unavailable. Showing the sample instead. Reopen your original to try again.";
+  }
+}
+$("keep-copy").onclick=()=>{
+  if(!source.value.trim() || source.value.length>1000000){
+    $("origin").textContent="Enter 1 to 1,000,000 characters to save a copy.";
+    return;
+  }
+  try{
+    sessionStorage.setItem("ember-work",JSON.stringify({title,content:source.value}));
+    location.assign("workspace.html?reviewed=1");
+  }catch{
+    $("origin").textContent="Unable to transfer. Copy your text before leaving.";
+  }
+};

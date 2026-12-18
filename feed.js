@@ -106,6 +106,10 @@ document.addEventListener('click',e=>{
 render();
 
 window.refreshFeed=rows=>{
- posts=posts.filter(p=>!p.custom).concat(rows).sort((a,b)=>b.date.localeCompare(a.date));
+ posts=posts.filter(p=>!p.custom).concat(rows.filter(row=>{
+   if(row.editable || row.type!=='Note' || row.parts.length!==1) return true;
+   const body=new DOMParser().parseFromString(row.parts[0],'text/html').body.textContent.trim();
+   return !['Hello World.','this is a test'].includes([row.title.trim(),body].filter(Boolean).join(' '));
+ })).sort((a,b)=>b.date.localeCompare(a.date));
  updateTopics();render();
 };

@@ -113,9 +113,11 @@ if(home){
  const box=document.createElement('div')
  one('#tabs').before(box)
  box.style.cssText='margin:16px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--soft)'
- box.innerHTML=`<strong style="font-size:20px">What would you like to write?</strong>
- <div style="margin:6px 0 14px;color:var(--dim)">Start a draft or turn sample notes into a procedure.</div>
- <div style="display:flex;gap:7px;flex-wrap:wrap"><button data-action="start">New document</button><button data-action="example">Try sample notes</button><button data-action="sop">SOP template</button><button data-action="chat">✦ Ask AI</button><button data-action="library">My drafts</button></div>`
+ box.innerHTML=`<strong style="font-size:clamp(23px,3vw,34px);line-height:1.15;letter-spacing:-.035em">Find the missing step.</strong>
+ <div style="margin:6px 0 14px;color:var(--dim)">Ember checks a draft for gaps a reader might hit. Try a setup guide that asks for an API key halfway through.</div>
+ <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><a style="background:#593fc3;color:white;padding:10px 14px;border-radius:9px;font-weight:600" href="analyzer.html?demo=1#try-review">Try the analyzer →</a><a style="color:var(--ac);font-weight:600" href="work.html">View my work →</a></div>
+ <details style="margin-top:16px"><summary style="cursor:pointer;margin-bottom:10px">Write or reopen a draft</summary>
+ <div style="display:flex;gap:7px;flex-wrap:wrap"><button data-action="start">New document</button><button data-action="example">Try sample notes</button><button data-action="sop">SOP template</button><button data-action="chat">✦ Ask AI</button><button data-action="library">Writer drafts</button></div></details>`
  for(const b of box.querySelectorAll('button')){
  b.style.cssText='border:1px solid var(--line);border-radius:9px;padding:9px 11px;font:inherit;font-size:14px;cursor:pointer;background:var(--bg);color:var(--fg)'
  if(b.dataset.action==='start')b.style.cssText+=';background:#593fc3;color:white'

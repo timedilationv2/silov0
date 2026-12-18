@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arsalan Khan · Selected work · Ember</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:960px;padding:0 5% 80px;color:#201e33;background:#fcfbff;font:17px/1.6 system-ui}nav,footer{display:flex;gap:20px;flex-wrap:wrap;align-items:center;padding:22px 0;font-size:15px}nav a:first-child{font-size:22px;color:inherit;margin-right:auto}a{color:#543ab5;font-weight:650;text-underline-offset:4px}nav a{text-decoration:none}a:hover{text-decoration:underline}header,article{padding:clamp(28px,5vw,58px) 0;border-top:1px solid #ddd9ea}small{font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#634abd}h1,h2{letter-spacing:-.045em;line-height:1.12;margin:.4em 0}h1{font-size:clamp(38px,6vw,64px)}h2{font-size:clamp(26px,4vw,38px)}p{max-width:66ch}pre{white-space:pre-wrap;background:#242038;color:#f6f4ff;padding:22px;border-radius:14px;font-size:15px}code,pre{overflow-wrap:anywhere}.pair{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}.pair p{background:#eeebfc;padding:20px;border-radius:14px;margin:6px 0}b{display:block;margin-bottom:6px}
+</style></head><body>
+<nav><a href="index.html">Ember</a><a href="writer.html">Writer</a><a href="workspace.html">Workspace</a><a href="analyzer.html">Analyzer</a><a href="samples.html">Samples</a></nav>
+<header><small>Arsalan Khan / Technical writer</small><h1>Where readers get stuck</h1><p>Three editing decisions from building Ember. Each example starts with a question a reader needs answered before they can keep going.</p>
+<a href="#setup">Setup guide</a> &nbsp; <a href="#api">API reference</a> &nbsp; <a href="#review">Quality review</a></header>
+<main><article id="setup"><small>01 / Procedure design</small><h2>Where do I get the key?</h2>
+<p>A first-time user can follow the first instruction perfectly and still have to abandon setup. The draft assumes they already have credentials.</p>
+<div class="pair"><p><b>Original example</b>1. Open the dashboard.<br>3. Enter your API key.<br>4. Click here.</p>
+<p><b>Revised guide</b>Before starting, obtain an API key from your administrator.<br><br>1. Open the dashboard.<br>2. Enter your API key.<br>3. Select Connect.<br>4. Verify that Connected appears.</p></div>
+<p>I moved the dependency ahead of the first action and replaced “here” with the control name. Before release, I’d confirm who issues the key and check the exact success message against the product.</p>
+<a href="analyzer.html?demo=1#try-review">Try the original in Ember →</a></article>
+<article id="api"><small>02 / API reference</small><h2>Why did my search return nothing?</h2>
+<p>A developer combining two filters needs to know which one excluded a result. The tricky detail in Ember’s local API is that only one filter cares about capitalization.</p>
+<pre>GET /api/posts/filter?tag=reference&amp;q=filter</pre>
+<p>With the sample data, expect the post with ID <code>filter-posts</code>. Change only the tag to <code>Reference</code> and expect an empty array. Restore the tag and capitalize the query instead. The same post should still match.</p>
+<p>Changing one parameter per request gives the reader a way to isolate the cause. The full reference includes the server setup, a curl request and the expected JSON.</p>
+<a href="samples.html#filter-posts">Read the API reference →</a></article>
+<article id="review"><small>03 / Documentation QA</small><h2>Would I publish a guide that scored 100%?</h2>
+<p>The setup example above skipped a number and never said how to confirm success. I used it to separate the checks a tool can repeat from the checks a person has to perform.</p>
+<div class="pair"><p><b>Before · 58%</b>Eight prompts flag gaps such as step numbering, prerequisites and recovery.</p><p><b>After · 100%</b>The example fixes clear the prompts. Four of six areas were assessed in this run.</p></div>
+<p>Renumbering step 3 as step 2 makes the sequence look complete. It cannot tell us whether an actual step was lost. I’d ask a new user to connect with a fresh account, then repeat with an invalid key and record what they see before approving the recovery instructions.</p>
+<a href="blog-score.html">Read about the limits of scoring →</a></article></main>
+<footer><a href="samples.html#unauthorized-write">Troubleshooting sample</a><a href="https://github.com/timedilationv2/silov0">Source on GitHub</a></footer></body></html>
