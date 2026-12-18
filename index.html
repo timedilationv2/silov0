@@ -1,42 +1,64 @@
-<!doctype html><html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Arsalan Khan · Ember</title>
-<meta name="description" content="Technical writing by Arsalan Khan. Read API references, troubleshooting guides and notes from building Ember.">
-<link rel="icon" href="assets/silov.svg"><link rel="stylesheet" href="feed.css">
-<script src="feed-data.js" defer></script><script src="feed.js?v=adfff94" defer></script><link rel="stylesheet" href="publishing/editor.css">
-<script defer src="publishing/config.js"></script><script defer src="publishing/composer.js"></script></head>
-<body><a hidden id="faq" href="analyzer.html#faq">FAQ</a><a hidden id="try-review" href="analyzer.html#try-review">Analyze</a><div class="layout">
-<header>
-<a class="brand" href="#home"><img src="assets/silov.svg" width="32" alt="">Ember</a>
-<div class="profile"><span class="avatar">AK</span><strong>Arsalan Khan</strong><small>Technical writer</small></div>
-<nav aria-label="Portfolio"><a href="#home" data-i="home">Home</a><a href="work.html" data-i="layers">View my work</a><a href="analyzer.html" data-i="article">Analyzer</a><a href="#articles" data-i="article">Articles</a><a href="#projects" data-i="layers">Projects</a><a href="samples.html" data-i="book">Writing samples</a><a href="#saved" data-i="save">Bookmarks</a><a href="writer.html" target="_blank" rel="noopener" data-i="book">Writer ↗</a></nav>
-<button id="mode" data-i="moon">Dark mode</button>
-</header>
-<main><div class="top"><h1>Home</h1><a href="workspace.html">Workspace ↗</a></div>
-<div id="tabs"><a href="#home">Latest</a><a href="#threads">Threads</a><a href="#research">Research</a></div>
-<div id="list"></div><details style="margin:16px;font-size:14px"><summary style="cursor:pointer">Author tools</summary><div id="author" hidden></div></details></main>
-<aside>
-<label data-i="search"><input id="query" type="search" placeholder="Search posts" aria-label="Search posts"></label>
-<section><h2>Featured writing</h2>
-<a href="samples.html#unauthorized-write"><small>Troubleshooting</small>Resolve an unauthorized write ↗</a>
-<a href="samples.html#filter-posts"><small>API reference</small>Find posts with the local API ↗</a>
-<a href="samples.html#markdown-export"><small>How-to</small>Export a Markdown reading list ↗</a>
-</section>
-<section><h2>Topics</h2><div id="topics"></div></section>
-<section><h2>Research</h2><a href="blog-score.html">What does 100% actually mean? ↗</a><a href="blog-why.html">Why I made Ember ↗</a></section>
-<footer><a href="docs.html">Docs</a> · <a href="blog.html">Blog</a> · <a href="https://github.com/timedilationv2/silov0">GitHub ↗</a></footer>
-</aside></div>
-<output role="status" hidden></output>
-<dialog><form method="dialog"><button>Close</button></form><p>Copy this post link</p><input readonly aria-label="Post link"></dialog>
-<dialog id="compose" aria-labelledby="composer-title">
-<form id="postform">
-<div class="bar"><h2 id="composer-title">New post</h2><button type="button" id="closeEditor">Close</button></div>
-<div class="bar"><select id="kind" aria-label="Format"><option>Note</option><option>Thread</option><option>Article</option></select><input id="topic" maxlength="48" placeholder="Topic" aria-label="Topic" list="suggestions"><datalist id="suggestions"></datalist></div>
-<input id="headline" maxlength="140" placeholder="Title (optional)" aria-label="Title">
-<div id="parts"></div>
-<button type="button" id="another">+ Add to thread</button>
-<div id="draftState" role="status"></div>
-<div class="bar"><button type="button" id="discard">Discard draft</button><button type="button" id="previewPost">Preview</button><button id="publish" class="primary">Publish</button></div>
-</form></dialog>
-<dialog id="signin"><form><h2>Author sign-in</h2><p>Only approved authors can publish.</p><input type="email" required placeholder="Email" aria-label="Email"><input hidden placeholder="Email code" aria-label="Email code" autocomplete="one-time-code"><p role="status"></p><div class="bar"><button type="button" onclick="this.closest('dialog').close()">Cancel</button><button class="primary">Send sign-in email</button></div></form></dialog>
-<script src="studio.js?v=adfff94" defer></script></body></html>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Ember — Writing desk</title><script>if(/^#(?:home|projects|articles|research|threads|saved|post\/|topic\/|faq|overview|try-review|report|standards|reader|main|purpose|demo-heading|start-heading)/.test(location.hash))location.replace('journal.html'+location.search+location.hash)</script>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#252924;background:#fbfaf6;font:15px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--rust:#a33e20;--rule:#e0ded6;--green:#173c38}button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;padding:10px 12px;border-radius:6px;font-size:14px}button:hover{background:#8882}button:focus-visible,input:focus-visible{outline:2px solid #cb7448}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;vertical-align:middle;flex:none}.brand{display:flex;align-items:center;gap:7px;font:bold 32px Georgia;letter-spacing:-1.8px}.brand svg{fill:var(--rust);stroke:none;width:26px;height:33px}header,.row,footer,.actions{display:flex;align-items:center;gap:12px}header{height:74px;border-bottom:1px solid var(--rule);padding:0 3%;position:sticky;top:0;background:#fbfaf6;z-index:4}.push{margin-left:auto}.actions{gap:5px}.actions button,nav button{display:flex;align-items:center;gap:9px}.solid{color:white;background:var(--green)}.solid:hover{background:#29534c}.solid[aria-expanded=true]{background:var(--rust)}#save,footer{font-size:13px;color:#646960}#total{font-size:12px;border-radius:50%;min-width:19px;padding:2px;background:#ffffff29}main{display:flex;min-height:calc(100vh - 74px)}nav{background:#efefe8;border-right:1px solid var(--rule);width:242px;padding:30px 15px;flex:none}nav button{width:100%;text-align:left;margin:4px 0;overflow-wrap:anywhere}nav .active{background:var(--green);color:white}nav input{width:100%;padding:10px;border:1px solid #d4d7ce;background:#fafaf5;border-radius:6px;margin:16px 0}small{font:11px Menlo,monospace;letter-spacing:1.5px;text-transform:uppercase;color:#62695f}article{width:min(100%,850px);min-width:0;padding:clamp(34px,5vw,76px) clamp(26px,5vw,78px);margin:0 auto}#category{color:var(--rust);display:flex;align-items:center;gap:12px}#category:before{content:'';width:34px;height:2px;background:currentColor}h1{font:normal clamp(40px,4.7vw,68px)/1.05 Georgia;letter-spacing:-.052em;margin:20px 0 26px}#paper,h1{outline:none;overflow-wrap:anywhere}#paper{font:19px/1.65 Georgia;min-height:36vh}#paper:empty:before,h1:empty:before{content:attr(data-placeholder);color:#85877c}#paper p{margin:14px 0}#paper h2{font:bold 24px Georgia;letter-spacing:-.03em;margin:32px 0 12px}ol{padding-left:23px}li{padding:4px 0 4px 5px}li::marker{color:var(--rust)}code{display:block;background:#ebeee8;border-left:3px solid #78938b;padding:16px;font:14px/1.65 Menlo,monospace;white-space:pre-wrap}footer{padding-top:14px;border-top:1px solid var(--rule);margin-top:40px}aside{width:300px;flex:none;border-left:1px solid var(--rule);padding:36px 24px;background:#f6f5ef}aside h2,dialog h2{font:normal 28px Georgia;letter-spacing:-1px;margin:0}section{border-top:1px solid var(--rule);margin-top:20px;padding-top:20px}section p,aside>p{font-size:14px;line-height:1.55;color:#51584f}section b{display:block;margin-top:10px}section button{color:var(--rust);border:1px solid #dbccbc}section small{color:var(--rust)}::highlight(issues){background:#fae3b7;text-decoration:underline #bb773f}dialog{max-width:min(440px,94%);border:1px solid var(--rule);border-radius:10px;padding:24px;background:#fbfaf6;color:inherit}dialog::backdrop{background:#142c2855}[hidden]{display:none!important}#dismissNav{display:none}
+@media(max-width:1050px){nav,aside{position:fixed;top:74px;bottom:0;z-index:3;overflow:auto;box-shadow:0 9px 25px #2222}aside{right:0}#dismissNav{display:block}}
+@media(max-width:680px){header{height:60px;gap:4px;padding:0 10px}.brand{font-size:24px}.brand svg{width:18px}.wide{display:none}#save{position:absolute;top:64px;right:14px;font-size:11px}.actions button,#menu{padding:8px}.actions{gap:0}nav,aside{top:60px;max-width:96vw}article{padding:44px 21px}#paper{font-size:18px}h1{font-size:39px}.actions .solid svg{display:none}}
+@media(max-width:345px){header{padding:0 4px;gap:0}.actions button,#menu{padding:6px}.brand svg{display:none}.actions button{gap:3px}.brand{font-size:21px}aside{padding:22px 15px}aside h2{font-size:23px}}
+details a{display:block;color:var(--green);padding:9px 0}summary{padding:8px 0}</style>
+<header><button id=menu aria-label="Toggle documents" title="Documents" data-icon="menu"></button>
+<div class=brand><svg viewBox="0 0 32 38" aria-hidden=true><path d="M19 0C23 14 1 14 3 28Q4 35 12 37C4 26 25 23 19 0M27 11C29 23 11 26 16 38Q38 33 27 11"/></svg>Ember</div>
+<span class=push id=save role=status></span><div class=actions>
+<button id=focusBtn data-icon="focus" aria-label="Toggle focus mode" title="Focus mode"><span class=wide>Focus</span></button>
+<button id=exporter data-icon="download" aria-label="Export Markdown" title="Export Markdown"><span class=wide>Export</span></button>
+<button class=solid id=review data-icon="review">Review <span id=total></span></button></div></header>
+<main><nav hidden><div class=row><small>Documents</small><button class=push id=dismissNav aria-label="Close documents">✕</button></div>
+<input type=search id=query placeholder="Find a document" aria-label="Find a document"><button id=create data-icon="add">New document</button><hr style="border:0;border-top:1px solid var(--rule);margin:16px 0"><div id=list></div><details style="margin:28px 10px;font-size:14px"><summary style="cursor:pointer">More from Ember</summary><a href="workspace.html">Workspace documents</a><a href="writer.html">Original Writer</a><a href="analyzer.html">Full analyzer</a><a href="docs.html">Documentation</a><a href="work.html">Selected work</a><a href="journal.html">Journal &amp; publishing</a></details></nav>
+<article><small id=category></small><h1 contenteditable=plaintext-only aria-label="Document title" data-placeholder="Untitled"></h1>
+<div id=paper contenteditable=true role=textbox aria-label="Document body" aria-multiline=true data-placeholder="Start writing…"></div>
+<footer><span id=words></span> · <span>Local draft</span><button class=push id=guide>Writing guide</button></footer></article>
+<aside hidden><div class=row><h2>Margin notes</h2><button id=closePanel class=push aria-label="Close review">✕</button></div><div id=notes></div><p>Checks for common wording issues. Verify technical steps yourself.</p></aside></main>
+<dialog><h2>Writing in Ember</h2><p>Edit the title and text directly. Select text and use ⌘B or Ctrl+B for bold, and ⌘I or Ctrl+I for italics.</p><p>Review catches a small set of phrases. Select a note to locate its wording. Focus hides both panels. Press Escape to leave focus mode.</p><p>Drafts stay in this browser. Export a Markdown copy before clearing site data or switching devices. Use placeholders for credentials.</p><form method=dialog><button class=solid>Close</button></form></dialog>
+<script>
+const $=s=>document.querySelector(s),paper=$('#paper'),title=$('h1'),nav=$('nav'),aside=$('aside')
+const docs=[
+['Connect to the API','Getting started','Send a request to the local server and confirm that it accepts your credentials.','Start the server on port 3001.','Enter your API key.','Click here.','curl -H "Authorization: Bearer $API_TOKEN" \\\n  http://localhost:3001/api/posts/filter','A successful request returns HTTP 200 and a JSON array.','In your terminal, set API_TOKEN to the bearer token configured on the local server.','Run the request below in the same terminal.'],
+['Filter posts','API reference','Combine a topic and a search term to narrow the list of posts.','Start the local API.','Choose a tag.','Try it.','curl "http://localhost:3001/api/posts/filter?tag=reference&q=filter"','With the sample data, the response contains the post filter-posts.','Use the lowercase tag reference. Tag matching is case-sensitive.','Run this command to search for filter within that tag.'],
+['Resolve a 401','Troubleshooting','The server rejected a write request. Check the credentials before editing the post.','Open the client that sent the request.','Check settings.','Retry.','Authorization: Bearer <token>','If the server still returns 401, check which environment the client targets.','Compare the bearer token in the client with API_TOKEN on the server.','Send the request again with the corrected header shown below.']]
+const paths={menu:'M3 4H21V20H3Z M9 4V20',focus:'M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15',download:'M12 3V16 M7 11L12 16L17 11 M4 17V21H20V17',review:'M3 4H21V17H10L5 21V17H3Z M7 9H17 M7 12H13',add:'M4 12H20 M12 4V20',doc:'M5 2H14L19 7V22H5Z M14 2V7H19 M9 12H15 M9 16H14'}
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'
+document.querySelectorAll('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)))
+const rules=docs.flatMap((d,i)=>[[d[4],['Missing prerequisite','Case sensitivity','Unclear setting'][i],d[8]],[d[5],['Unclear action','Missing command','Incomplete recovery'][i],d[9]]])
+rules.push(['as soon as possible','Vague deadline','Specify a time limit or a deadline.'],['simply','Unnecessary qualifier','Remove this word if the instruction works without it.'],['etc.','Incomplete list','Name the other items the reader needs.'])
+let drafts=docs.map(d=>{let code=document.createElement('code');code.textContent=d[6];return {title:d[0],type:d[1],body:'<p>'+d[2]+'</p><h2>'+['Make your first request','Search by topic','Check the authorization header'][docs.indexOf(d)]+'</h2><ol><li>'+d[3]+'</li><li>'+d[4]+'</li><li>'+d[5]+'</li></ol>'+code.outerHTML+'<h2>Expected result</h2><p>'+d[7]+'</p>'}})
+let id=0,key='ember-desk-v2',narrow=matchMedia('(max-width:1050px)'),left=!narrow.matches,right=false,focusMode=false
+try{let saved=JSON.parse(localStorage.getItem(key));if(saved?.drafts?.[saved.id])({drafts,id}=saved)}catch{}
+function persist(){try{localStorage.setItem(key,JSON.stringify({drafts,id}));$('#save').textContent='Saved locally'}catch{$('#save').textContent='Unsaved · export'}}
+function panels(){nav.hidden=focusMode||!left;aside.hidden=focusMode||!right;$('#menu').setAttribute('aria-expanded',!nav.hidden);$('#review').setAttribute('aria-expanded',!aside.hidden);$('#focusBtn span').textContent=focusMode?'Exit focus':'Focus';$('#focusBtn').setAttribute('aria-pressed',focusMode);inspect()}
+function toggleNav(){left=nav.hidden;focusMode=false;if(narrow.matches)right=false;panels()}
+$('#menu').onclick=$('#dismissNav').onclick=toggleNav
+$('#review').onclick=$('#closePanel').onclick=()=>{right=aside.hidden;focusMode=false;if(narrow.matches)left=false;panels()}
+$('#focusBtn').onclick=()=>{focusMode=!focusMode;panels();paper.focus({preventScroll:true})}
+narrow.onchange=()=>{left=!narrow.matches;panels()}
+document.onkeydown=e=>{if(e.key==='Escape'){if(focusMode)focusMode=false;else{right=false;if(narrow.matches)left=false}panels()}}
+function list(){let box=$('#list');box.replaceChildren();drafts.forEach((d,i)=>{if(!d.title.toLowerCase().includes($('#query').value.toLowerCase()))return;let b=document.createElement('button');b.innerHTML=icon('doc');b.append(d.title||'Untitled');b.className=i===id?'active':'';b.onclick=()=>{id=i;openDraft()};box.append(b)});if(!box.children.length)box.textContent='No documents found'}
+function openDraft(){let d=drafts[id];title.textContent=d.title;$('#category').textContent=d.type;let tmp=document.createElement('template');tmp.innerHTML=d.body;for(let el of tmp.content.querySelectorAll('*')){if(!/^(P|BR|OL|UL|LI|B|I|EM|STRONG|CODE|H[1-6]|DIV|U|SPAN|PRE)$/.test(el.tagName))el.replaceWith(el.textContent);else for(let a of [...el.attributes])el.removeAttribute(a.name)}
+paper.replaceChildren(tmp.content);if(narrow.matches)left=false;list();panels();persist();scrollTo(0,0)}
+$('#query').oninput=list
+$('#create').onclick=()=>{drafts.unshift({title:'',body:'',type:'Draft'});$('#query').value='';id=0;right=false;openDraft();title.focus()}
+title.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();paper.focus()}}
+title.oninput=()=>{drafts[id].title=title.textContent.trim();list();persist()}
+paper.onpaste=e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))};paper.ondrop=e=>e.preventDefault()
+paper.oninput=()=>{drafts[id].body=paper.innerHTML;persist();inspect()}
+function inspect(){let box=$('#notes'),ranges=[];box.replaceChildren();$('#words').textContent=(paper.innerText.match(/\S+/g)||[]).length+' words'
+let walk=document.createTreeWalker(paper,NodeFilter.SHOW_TEXT),node
+while(node=walk.nextNode()){if(node.parentElement.closest('code,pre'))continue
+rules.forEach(([phrase,heading,edit],i)=>{let start=node.data.toLowerCase().indexOf(phrase.toLowerCase());if(start<0)return
+let r=new Range();r.setStart(node,start);r.setEnd(node,start+phrase.length);ranges.push(r)
+let s=document.createElement('section');s.innerHTML='<button style="padding:0;border:0;text-align:left"></button><b></b><p></p>';s.firstChild.textContent='“'+r.toString()+'” ↗';s.firstChild.onclick=()=>{if(narrow.matches){right=false;aside.hidden=true;$('#review').setAttribute('aria-expanded',false);if(CSS.highlights)CSS.highlights.delete('issues')}r.startContainer.parentElement.scrollIntoView({block:'center'});getSelection().removeAllRanges();getSelection().addRange(r)};s.querySelector('b').textContent=heading;s.querySelector('p').textContent=edit
+if(i<6){let b=document.createElement('button');b.textContent='Apply edit';b.onclick=()=>{paper.focus({preventScroll:true});getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('insertText',false,edit);paper.oninput()};s.append(b)}box.append(s)})}
+$('#total').textContent=ranges.length;if(!ranges.length)box.textContent='No matching phrases.';if(CSS.highlights){CSS.highlights.delete('issues');if(!aside.hidden)CSS.highlights.set('issues',new Highlight(...ranges))}}
+function md(n){if(n.nodeType===3)return n.data;let t=[...n.childNodes].map(md).join('');switch(n.tagName){case 'CODE':return '\n~~~\n'+t+'\n~~~\n\n';case 'B':case 'STRONG':return '**'+t+'**';case 'I':case 'EM':return '*'+t+'*';case 'LI':return (n.parentNode.tagName==='OL'?([...n.parentNode.children].indexOf(n)+1)+'. ':'- ')+t+'\n';case 'BR':return '\n';case 'H2':return '## '+t+'\n\n';case 'P':case 'DIV':return t+'\n\n';default:return t}}
+$('#exporter').onclick=()=>{let a=document.createElement('a'),name=drafts[id].title||'Untitled';a.href=URL.createObjectURL(new Blob(['# '+name+'\n\n'+md(paper)],{type:'text/markdown'}));a.download=name+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+$('#guide').onclick=()=>$('dialog').showModal()
+openDraft()
+</script></html>

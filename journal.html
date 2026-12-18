@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arsalan Khan · Ember</title>
+<meta name="description" content="Technical writing by Arsalan Khan. Read API references, troubleshooting guides and notes from building Ember.">
+<link rel="icon" href="assets/silov.svg"><link rel="stylesheet" href="feed.css">
+<script src="feed-data.js" defer></script><script src="feed.js?v=adfff94" defer></script><link rel="stylesheet" href="publishing/editor.css">
+<script defer src="publishing/config.js"></script><script defer src="publishing/composer.js"></script></head>
+<body><a hidden id="faq" href="analyzer.html#faq">FAQ</a><a hidden id="try-review" href="analyzer.html#try-review">Analyze</a><div class="layout">
+<header>
+<a class="brand" href="#home"><img src="assets/silov.svg" width="32" alt="">Ember</a>
+<div class="profile"><span class="avatar">AK</span><strong>Arsalan Khan</strong><small>Technical writer</small></div>
+<nav aria-label="Portfolio"><a href="#home" data-i="home">Home</a><a href="work.html" data-i="layers">View my work</a><a href="analyzer.html" data-i="article">Analyzer</a><a href="#articles" data-i="article">Articles</a><a href="#projects" data-i="layers">Projects</a><a href="samples.html" data-i="book">Writing samples</a><a href="#saved" data-i="save">Bookmarks</a><a href="writer.html" target="_blank" rel="noopener" data-i="book">Writer ↗</a></nav>
+<button id="mode" data-i="moon">Dark mode</button>
+</header>
+<main><div class="top"><h1>Home</h1><a href="workspace.html">Workspace ↗</a></div>
+<div id="tabs"><a href="#home">Latest</a><a href="#threads">Threads</a><a href="#research">Research</a></div>
+<div id="list"></div><details style="margin:16px;font-size:14px"><summary style="cursor:pointer">Author tools</summary><div id="author" hidden></div></details></main>
+<aside>
+<label data-i="search"><input id="query" type="search" placeholder="Search posts" aria-label="Search posts"></label>
+<section><h2>Featured writing</h2>
+<a href="samples.html#unauthorized-write"><small>Troubleshooting</small>Resolve an unauthorized write ↗</a>
+<a href="samples.html#filter-posts"><small>API reference</small>Find posts with the local API ↗</a>
+<a href="samples.html#markdown-export"><small>How-to</small>Export a Markdown reading list ↗</a>
+</section>
+<section><h2>Topics</h2><div id="topics"></div></section>
+<section><h2>Research</h2><a href="blog-score.html">What does 100% actually mean? ↗</a><a href="blog-why.html">Why I made Ember ↗</a></section>
+<footer><a href="docs.html">Docs</a> · <a href="blog.html">Blog</a> · <a href="https://github.com/timedilationv2/silov0">GitHub ↗</a></footer>
+</aside></div>
+<output role="status" hidden></output>
+<dialog><form method="dialog"><button>Close</button></form><p>Copy this post link</p><input readonly aria-label="Post link"></dialog>
+<dialog id="compose" aria-labelledby="composer-title">
+<form id="postform">
+<div class="bar"><h2 id="composer-title">New post</h2><button type="button" id="closeEditor">Close</button></div>
+<div class="bar"><select id="kind" aria-label="Format"><option>Note</option><option>Thread</option><option>Article</option></select><input id="topic" maxlength="48" placeholder="Topic" aria-label="Topic" list="suggestions"><datalist id="suggestions"></datalist></div>
+<input id="headline" maxlength="140" placeholder="Title (optional)" aria-label="Title">
+<div id="parts"></div>
+<button type="button" id="another">+ Add to thread</button>
+<div id="draftState" role="status"></div>
+<div class="bar"><button type="button" id="discard">Discard draft</button><button type="button" id="previewPost">Preview</button><button id="publish" class="primary">Publish</button></div>
+</form></dialog>
+<dialog id="signin"><form><h2>Author sign-in</h2><p>Only approved authors can publish.</p><input type="email" required placeholder="Email" aria-label="Email"><input hidden placeholder="Email code" aria-label="Email code" autocomplete="one-time-code"><p role="status"></p><div class="bar"><button type="button" onclick="this.closest('dialog').close()">Cancel</button><button class="primary">Send sign-in email</button></div></form></dialog>
+<script src="studio.js?v=adfff94" defer></script></body></html>
