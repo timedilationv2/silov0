@@ -257,11 +257,11 @@ async function fetchPosts() {
 
 function buildMarkdownDigest(posts) {
   if (!posts || posts.length === 0) {
-    return "# silov0 digest\n\n_No posts match your filters._\n"
+    return "# Ember digest\n\n_No posts match your filters._\n"
   }
 
   const header =
-    `# silov0 digest\n\n` +
+    `# Ember digest\n\n` +
     `Generated from ${posts.length} post` +
     (posts.length === 1 ? "" : "s") +
     ".\n\n"

@@ -62,7 +62,7 @@ function render(){
  const topic=posts.find(p=>route===slug(p.topic).slice(1))?.topic;
  const title=search?'Search results':full?match?.type:topic||labels[route];
  $('h1').textContent=title||'Page unavailable';
- document.title=(full&&match?match.title:$('h1').textContent)+' · Arsalan Khan · SiloV';
+ document.title=(full&&match?match.title:$('h1').textContent)+' · Arsalan Khan · Ember';
  all('nav a,#tabs a,#topics a').forEach(a=>a.toggleAttribute('aria-current',!search&&a.hash==='#'+route));
  const items=posts.filter(p=>{
  if(search)return [p.title,p.topic,p.type,...p.parts.map(html=>new DOMParser().parseFromString(html,'text/html').body.textContent)].join(' ').toLowerCase().includes(search);

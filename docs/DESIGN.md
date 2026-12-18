@@ -1,4 +1,4 @@
-# SiloV interface design
+# Ember interface design
 
 ## Audit and direction
 
@@ -11,8 +11,8 @@ Let an evaluator see the product's value in one edit. The overview runs the same
 ### Research and hypotheses
 
 - [Young et al. on context and threat](https://pubmed.ncbi.nlm.nih.gov/22132869/) and [Wolfe and Horowitz on visual search](https://pubmed.ncbi.nlm.nih.gov/36711068/) suggest that context and goals matter when interpreting attention. Reserve alarming colors for problems and keep the reading surface quiet. Applying these findings to writing software is a design hypothesis.
-- [Ryan and Deci on motivation](https://pubmed.ncbi.nlm.nih.gov/11392867/) describe autonomy and competence. Let writers choose a format directly, inspect findings and recover drafts. [Schultz on reward prediction](https://pubmed.ncbi.nlm.nih.gov/27069377/) gives no basis for promising that a color or interaction produces a dopamine response in SiloV.
-- [Elliot and Maier on color psychology](https://pubmed.ncbi.nlm.nih.gov/23808916/) discuss the meaning of color in context. The two leaves of an open book form the V in SiloV. White and ink surfaces carry the text. Lavender and mint highlight navigation and metadata, with peach confined to the decorative glass. Check semantic text against the [WCAG contrast criterion](https://www.w3.org/TR/WCAG22/#contrast-minimum). Text labels carry status independently of hue.
+- [Ryan and Deci on motivation](https://pubmed.ncbi.nlm.nih.gov/11392867/) describe autonomy and competence. Let writers choose a format directly, inspect findings and recover drafts. [Schultz on reward prediction](https://pubmed.ncbi.nlm.nih.gov/27069377/) gives no basis for promising that a color or interaction produces a dopamine response in Ember.
+- [Elliot and Maier on color psychology](https://pubmed.ncbi.nlm.nih.gov/23808916/) discuss the meaning of color in context. The two leaves of an open book form the V in Ember. White and ink surfaces carry the text. Lavender and mint highlight navigation and metadata, with peach confined to the decorative glass. Check semantic text against the [WCAG contrast criterion](https://www.w3.org/TR/WCAG22/#contrast-minimum). Text labels carry status independently of hue.
 
 ### Evaluation before release
 

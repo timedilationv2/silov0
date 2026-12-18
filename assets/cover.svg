@@ -5,7 +5,7 @@
 <path id="sheet" d="M0 0 107 -53 226 4 119 57Z"/>
 </defs>
 <rect width="640" height="212" fill="url(#bg)"/><rect width="640" height="212" fill="url(#g)"/>
-<g fill="white" font-family="Helvetica,Arial"><text x="34" y="55" letter-spacing="3" font-size="12" fill="#c5baff">FEATURED PROJECT</text><text x="31" y="125" font-size="64" font-weight="bold" letter-spacing="-3">SiloV</text><text x="35" y="163" font-size="20" fill="#e0dbff">Documentation analyzer</text></g>
+<g fill="white" font-family="Helvetica,Arial"><text x="34" y="55" letter-spacing="3" font-size="12" fill="#c5baff">FEATURED PROJECT</text><text x="31" y="125" font-size="64" font-weight="bold" letter-spacing="-3">Ember</text><text x="35" y="163" font-size="20" fill="#e0dbff">Documentation analyzer</text></g>
 <g transform="translate(354 76)" stroke="#c5b8ff" stroke-width="1.5">
 <use href="#sheet" y="61" fill="#5544ac"/><use href="#sheet" y="31" fill="#927aff"/><use href="#sheet" fill="#f3f1ff"/>
 <path stroke="#8d72eb" stroke-width="5" d="M58 1l57 -28M76 10l75 -37M94 19l40 -20M112 28l33 -16"/>

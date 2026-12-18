@@ -1,5 +1,5 @@
 2026-12-17 | Note | APIs | A 401 is a clue
-When a write fails, start with the response. Here’s what the SiloV API returns when it rejects a token.
+When a write fails, start with the response. Here’s what the Ember API returns when it rejects a token.
 
 ```json
 {"error":"Unauthorized"}

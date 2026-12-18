@@ -14,7 +14,7 @@ A green light means the connection is ready.
 
 Now replace **green** with **red**. Imagine the device has a single status light and only one color means ready. Which draft should ship?
 
-SiloV has the same amount of evidence for both. It can see a heading and a sentence. It has no device, no manual from the manufacturer and no observation of the light.
+Ember has the same amount of evidence for both. It can see a heading and a sentence. It has no device, no manual from the manufacturer and no observation of the light.
 
 ## Behind the number
 
@@ -26,6 +26,6 @@ That distinction matters to me as a writer. Fixing one of those links is still u
 
 > Confirm the ready state on the device. Record the model, the software version and the observed color before approving this sentence.
 
-I'd like to make that kind of evidence easier to keep alongside the draft. For now, I would keep the observation in my review notes and let the [scoring reference](../manual/scoring.md) explain the much narrower question SiloV can answer.
+I'd like to make that kind of evidence easier to keep alongside the draft. For now, I would keep the observation in my review notes and let the [scoring reference](../manual/scoring.md) explain the much narrower question Ember can answer.
 
 _Written 16 December 2026_

@@ -17,9 +17,9 @@ If a change makes the guide worse, that belongs here too.
 
 ## The experiment I'd start with
 
-I'd give someone a short setup guide and a fresh account. I'd ask them to stop at the first instruction they couldn't follow without help. Before that session, I'd save SiloV's prediction about where they'd get stuck.
+I'd give someone a short setup guide and a fresh account. I'd ask them to stop at the first instruction they couldn't follow without help. Before that session, I'd save Ember's prediction about where they'd get stuck.
 
-Then I'd compare the two. The most useful result might be a sentence SiloV waved through and the reader couldn't get past.
+Then I'd compare the two. The most useful result might be a sentence Ember waved through and the reader couldn't get past.
 
 ## Where that might lead
 

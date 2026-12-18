@@ -1,4 +1,4 @@
-# Why I made SiloV
+# Why I made Ember
 
 I wanted a technical writing portfolio. Somewhere along the way, I got more interested in what happens to a sentence after I write it.
 
@@ -12,7 +12,7 @@ That's the part of technical writing I want to get better at. It's easy to forge
 
 ## What this is for right now
 
-SiloV is a portfolio entry. I want someone looking at my work to be able to read a procedure, try it, and make up their own mind about the writing.
+Ember is a portfolio entry. I want someone looking at my work to be able to read a procedure, try it, and make up their own mind about the writing.
 
 It's also my way of poking around behind the interface. When I click **Save**, where does the draft go? When a tool puts a percentage next to my work, what did it count? If I change a single sentence, can I explain why the result changed?
 

@@ -629,7 +629,7 @@ function download(content, name, type = "text/plain;charset=utf-8") {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 function visualHTML(doc) {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Exported SiloV document</title><style>body{max-width:900px;margin:40px auto;padding:0 24px;font:16px/1.7 system-ui,sans-serif;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%}td,th{border:1px solid #777;padding:8px}img{max-width:100%;height:auto}pre{white-space:pre-wrap;background:#eee;padding:16px}blockquote{border-left:3px solid #17664f;padding-left:16px}</style></head><body>${sanitizeVisual(doc.content)}</body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Exported Ember document</title><style>body{max-width:900px;margin:40px auto;padding:0 24px;font:16px/1.7 system-ui,sans-serif;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%}td,th{border:1px solid #777;padding:8px}img{max-width:100%;height:auto}pre{white-space:pre-wrap;background:#eee;padding:16px}blockquote{border-left:3px solid #17664f;padding-left:16px}</style></head><body>${sanitizeVisual(doc.content)}</body></html>`;
 }
 function exportNative() {
   if (!active) return;

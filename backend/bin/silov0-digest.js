@@ -15,7 +15,7 @@ async function main() {
   const service = createContentService()
   const posts = await service.all()
 
-  console.log("# silov0 digest (CLI)\n")
+  console.log("# Ember digest (CLI)\n")
   for (const p of posts) {
     console.log(`## ${markdownText(p.title)}`)
     console.log(p.date)

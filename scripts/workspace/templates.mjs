@@ -54,10 +54,10 @@ Before revocation, restore the old secret reference if verification fails. After
     audience: "Client developers",
     purpose: "Reference for a clearly fictional HTTP operation.",
     guidance:
-      "Harbor Queue API is fictional and is not implemented by SiloV. Adapt the route, authentication, limits, and examples together after verifying your real API.",
+      "Harbor Queue API is fictional and is not implemented by Ember. Adapt the route, authentication, limits, and examples together after verifying your real API.",
     content: `# Harbor Queue API: create a message
 
-This worked example describes the fictional Harbor Queue API v1. It is not a SiloV endpoint. All identifiers and responses are illustrative.
+This worked example describes the fictional Harbor Queue API v1. It is not a Ember endpoint. All identifiers and responses are illustrative.
 
 ## Endpoint and authentication
 \`POST https://api.harbor.example/v1/messages\`
@@ -138,7 +138,7 @@ If recovery fails, contact the Harbor service owner with the environment, worker
     audience: "First-time documentation reviewers",
     purpose: "Guide a fictional team through a complete review task.",
     guidance:
-      "Adapt visible control names to your real review tool. This is an example process, not a claim about SiloV collaboration or publishing features.",
+      "Adapt visible control names to your real review tool. This is an example process, not a claim about Ember collaboration or publishing features.",
     content: `# Review a Harbor documentation change
 
 ## What you can do
@@ -176,7 +176,7 @@ Link the reviewed revision and test evidence in the team's change record. The ow
     content: `# Harbor Queue 1.4 release notes
 
 ## Release details
-Version 1.4 was released to the fictional Harbor staging environment on 2026-10-20. These notes are a writing example; no Harbor service is provided by SiloV.
+Version 1.4 was released to the fictional Harbor staging environment on 2026-10-20. These notes are a writing example; no Harbor service is provided by Ember.
 
 ## Summary
 Operators can now filter the staging message list by delivery state. Existing message-submission requests keep their v1 request and response shapes.
@@ -257,7 +257,7 @@ The example release checklist covers filtering, cleared searches, and timestamp 
     audience: "Operators interpreting the dashboard",
     purpose: "Define lookup information using a DITA 1.3 reference topic.",
     guidance:
-      "Use refbody/section for reference information. These fictional states are not SiloV API values. Keep terms aligned with the product version you document.",
+      "Use refbody/section for reference information. These fictional states are not Ember API values. Keep terms aligned with the product version you document.",
     content: `<?xml version="1.0" encoding="UTF-8"?>
 <reference id="queue-states">
   <title>Harbor staging queue states</title>

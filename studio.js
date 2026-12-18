@@ -3,7 +3,7 @@ const one=s=>document.querySelector(s), editor=one('article[contenteditable][ari
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
 const go=path=>location.assign(path)
 function create(title,body){
- if(location.protocol==='file:'){alert('Open the hosted SiloV site to share drafts between pages.');return}
+ if(location.protocol==='file:'){alert('Open the hosted Ember site to share drafts between pages.');return}
  const id=crypto.randomUUID()
  try{localStorage.setItem(prefix+id,JSON.stringify({title,body:'',text:body,modified:Date.now()}))}
  catch{alert('Browser storage unavailable. Free up space or allow site storage.');return}
@@ -30,7 +30,7 @@ textarea,input,select{width:100%}textarea{resize:vertical}a{color:#5032b4}
 @media print{ :host{display:none} }
 </style>
 <button class="primary" id="launch">✦ AI & drafts</button>
-<dialog aria-label="SiloV writing tools"><header><b>SiloV Assistant</b><button id="close" aria-label="Close">✕</button></header>
+<dialog aria-label="Ember writing tools"><header><b>Ember Assistant</b><button id="close" aria-label="Close">✕</button></header>
 <div class="row"><button id="start">New document</button><button id="sop">SOP template</button><button id="library">Drafts</button></div>
 <div id="docs" hidden></div>
 <label for="model">Choose how to work</label>

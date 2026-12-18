@@ -45,7 +45,7 @@ export async function openStore() {
     request.onblocked = () =>
       reject(
         new Error(
-          "Storage upgrade blocked. Close other SiloV0 tabs, then retry.",
+          "Storage upgrade blocked. Close other Ember tabs, then retry.",
         ),
       );
   });

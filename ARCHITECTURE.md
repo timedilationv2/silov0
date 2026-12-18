@@ -1,4 +1,4 @@
-# SiloV architecture
+# Ember architecture
 
 See the [component map](docs/ARCHITECTURE.md) for editor, rendering and validation boundaries. The static workspace owns local documents. The optional server manages sample metadata separately.
 

@@ -40,7 +40,7 @@ const sections = [
   {
     id: "blog",
     dir: "blog",
-    title: "Building SiloV",
+    title: "Building Ember",
     intro:
       "My notes on technical writing, the code behind the editor and what I want to try next.",
     items: essays,
@@ -138,7 +138,7 @@ for (const section of sections) {
       `<!doctype html>
 <html lang="en" data-theme="light"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${pageTitle} — SiloV</title>
+<title>${pageTitle} — Ember</title>
 <meta name="description" content="${escape(article?.summary || intro)}">
 <link rel="icon" href="assets/silov.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="library.css">
 <script defer src="scripts/site.js"></script><script defer src="scripts/library.js"></script>
@@ -150,7 +150,7 @@ ${nav}
 <details open class="topics"><summary>Browse ${blog ? "posts" : "guides"}</summary>
 <nav aria-label="${label} topics">${contents}<strong>More</strong>${extra}</nav></details></aside>
 <main id="main" tabindex="-1">
-<div class="kicker">${article ? `<a href="${home}">${label}</a> / ${article.type} · ${article.number}` : blog ? "Project journal" : "SiloV / User manual"}</div>
+<div class="kicker">${article ? `<a href="${home}">${label}</a> / ${article.type} · ${article.number}` : blog ? "Project journal" : "Ember / User manual"}</div>
 <h1>${pageTitle}</h1>
 ${
   article
@@ -159,14 +159,14 @@ ${
 <a class="source" hidden download="${article.key}.md">Download Markdown ↓</a>
 <script type="application/json" id="markdown">${JSON.stringify(article.md).replaceAll("<", "\\u003c")}</script>
 <nav class="pager" aria-label="Reading order"><a href="${previous?.url || home}"><small>← ${previous ? "Previous" : "Index"}</small>${previous?.title || title}</a>
-<a href="${next?.url || (blog ? "docs.html" : "blog.html")}"><small>Next →</small>${next?.title || (blog ? "Documentation" : "Building SiloV")}</a></nav>`
+<a href="${next?.url || (blog ? "docs.html" : "blog.html")}"><small>Next →</small>${next?.title || (blog ? "Documentation" : "Building Ember")}</a></nav>`
     : `<p class="intro">${intro}</p>
 <div class="search" hidden><label for="query">Search ${blog ? "the blog" : "documentation"}</label><input type="search" id="query" placeholder="${blog ? "Try “portfolio”" : "Try “restore backup”"}" autocomplete="off"><p role="status"></p></div>
 <div class="entries">${list}</div>
 <script type="application/json" id="corpus">${JSON.stringify(items.map((a) => a.md)).replaceAll("<", "\\u003c")}</script>`
 }
 </main>
-<nav class="rail" aria-label="${article ? "On this page" : "Start here"}">${article ? "<strong>On this page</strong>" + toc : `<strong>Start here</strong><a href="${items[0].url}">${items[0].title} →</a><strong>Explore</strong><a href="${blog ? "docs.html" : "blog.html"}">${blog ? "Documentation" : "Building SiloV"}</a><a href="samples.html">Writing examples</a>`}</nav>
+<nav class="rail" aria-label="${article ? "On this page" : "Start here"}">${article ? "<strong>On this page</strong>" + toc : `<strong>Start here</strong><a href="${items[0].url}">${items[0].title} →</a><strong>Explore</strong><a href="${blog ? "docs.html" : "blog.html"}">${blog ? "Documentation" : "Building Ember"}</a><a href="samples.html">Writing examples</a>`}</nav>
 </div></body></html>
 `,
     );

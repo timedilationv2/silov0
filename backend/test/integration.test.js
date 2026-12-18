@@ -81,7 +81,7 @@ test("HTTP routes persist URLs, filter posts, and return JSON errors", async t =
 test("CLI exports sample posts and source links from another working directory", () => {
   const cli = fileURLToPath(new URL("../bin/silov0-digest.js", import.meta.url))
   const output = execFileSync(process.execPath, [cli], { cwd: tmpdir(), encoding: "utf8" })
-  assert.match(output, /# silov0 digest/)
+  assert.match(output, /# Ember digest/)
   assert.match(output, /## Preview the documentation library locally/)
   assert.match(output, /\[Source\]\(samples\.html#local-preview\)/)
 })

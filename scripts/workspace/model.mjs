@@ -134,7 +134,7 @@ export function parseBackup(text) {
     data.documents.length > MAX_DOCUMENTS
   ) {
     throw new Error(
-      "Unsupported backup. Use a version 1 or 2 SiloV backup with at most 500 documents.",
+      "Unsupported backup. Use a version 1 or 2 Ember backup with at most 500 documents.",
     );
   }
   const documents = data.documents.map(validateDocument);

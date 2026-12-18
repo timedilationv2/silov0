@@ -1,11 +1,11 @@
-# SiloV
+# Ember
 
-SiloV combines a browser-based technical-documentation editor, a searchable collection of documentation examples, and an optional local API for managing sample metadata.
+Ember combines a browser-based technical-documentation editor, a searchable collection of documentation examples, and an optional local API for managing sample metadata.
 
 - [Overview](https://timedilationv2.github.io/silov0/)
 - [Workspace](https://timedilationv2.github.io/silov0/workspace.html)
 - [User manual](docs/manual/README.md) · [Docs website](docs.html)
-- [Building SiloV — project blog](docs/blog/README.md) · [Blog website](blog.html)
+- [Building Ember — project blog](docs/blog/README.md) · [Blog website](blog.html)
 - [Developer resources](documentation.html)
 
 The links describe the intended published routes. Source changes appear on the live site only after a successful Pages deployment.
@@ -86,7 +86,7 @@ XML import accepts UTF-8. Source editing/export keeps document structure and use
 
 DITA support targets a documented **DITA 1.3 topic subset**, not the complete OASIS grammar. Custom checks cover supported children/attributes, topic IDs, required title/body, ordering, task steps/commands, unique IDs, and nonempty structures. Full OASIS grammar validation, maps, specialization, domains, conref/keyref, conditional processing, reference resolution, and DITA-OT publishing require an external toolchain and are not claimed here. Source outside the supported subset remains editable/exportable and receives unsupported-structure findings.
 
-The nine worked templates are: SOP (staging key rotation), API reference (a fictional Harbor Queue operation with coherent request/response), troubleshooting (stalled worker), user guide (documentation review), release notes (fictional Harbor 1.4), DITA concept, DITA task, DITA reference, and XML documentation release manifest. Each has audience, purpose, and adaptation guidance outside exportable content. The five prose templates can initialize Markdown or visual copies. Harbor's API and dashboard are fictional and are not SiloV functionality.
+The nine worked templates are: SOP (staging key rotation), API reference (a fictional Harbor Queue operation with coherent request/response), troubleshooting (stalled worker), user guide (documentation review), release notes (fictional Harbor 1.4), DITA concept, DITA task, DITA reference, and XML documentation release manifest. Each has audience, purpose, and adaptation guidance outside exportable content. The five prose templates can initialize Markdown or visual copies. Harbor's API and dashboard are fictional and are not Ember functionality.
 
 The stable `workspace.html` route and `silov0-workspace` IndexedDB database name remain. Version 2 adds a `legacy-v1` archive of original version 1 records without rewriting them. Existing documents open as Markdown with original IDs, source, names, timestamps, collection, and revision. Normal edits save typed version 2 records. Theme/view/active-document preference keys remain unchanged.
 

@@ -1,8 +1,8 @@
-# Building SiloV
+# Building Ember
 
 My notes on technical writing, the code behind the editor and what I want to try next.
 
-## [Why I made SiloV](why.md)
+## [Why I made Ember](why.md)
 
 I wanted a technical writing portfolio. Somewhere along the way, I got more interested in what happens to a sentence after I write it.
 
